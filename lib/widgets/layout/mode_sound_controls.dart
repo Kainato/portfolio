@@ -82,7 +82,11 @@ class _ModeSoundControlsState extends State<ModeSoundControls> {
       ),
       child: Text(
         label,
-        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
+        style: TextStyle(
+          fontSize: 10,
+          fontWeight: FontWeight.bold,
+          color: active ? AppColors.background : AppColors.textSecondary,
+        ),
       ),
     ),
   );
