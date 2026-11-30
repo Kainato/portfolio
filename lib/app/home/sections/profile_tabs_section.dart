@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kainato_portfolio/app/home/sections/experience_timeline.dart';
+import 'package:kainato_portfolio/app/home/sections/education_section.dart';
+import 'package:kainato_portfolio/app/home/sections/languages_section.dart';
 import 'package:kainato_portfolio/core/data/portfolio_data.dart';
 import 'package:kainato_portfolio/core/extension/context_extension.dart';
 import 'package:kainato_portfolio/core/models/portfolio_project.dart';
@@ -45,7 +47,7 @@ class _ProfileTabsSectionState extends State<ProfileTabsSection>
 
   @override
   Widget build(BuildContext context) => ProfileCard(
-    padding: const EdgeInsets.fromLTRB(20, 12, 20, 22),
+    padding: const EdgeInsets.fromLTRB(30, 20, 30, 30),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -56,7 +58,7 @@ class _ProfileTabsSectionState extends State<ProfileTabsSection>
           onTap: (index) => setState(() => _selectedTab = index),
           tabs: [
             Tab(text: tr('Experiências')),
-            Tab(text: tr('Projetos')),
+            Tab(text: tr('Meus projetos')),
             Tab(text: tr('Sobre mim')),
             Tab(text: tr('Stack')),
           ],
@@ -76,7 +78,7 @@ class _ProfileTabsSectionState extends State<ProfileTabsSection>
   );
 
   Widget _buildTab(BuildContext context, int index) => switch (index) {
-    0 => const ExperienceTimeline(),
+    0 => const _ExperienceTab(),
     1 => const _ProjectsTab(),
     2 => const _AboutTab(),
     _ => const _StackTab(),
@@ -96,6 +98,20 @@ class _ProjectsTab extends StatelessWidget {
         ),
     ],
   );
+}
+
+class _ExperienceTab extends StatelessWidget {
+  const _ExperienceTab();
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
+    final apps = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(tr('Apps desenvolvidos'), style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+      const SizedBox(height: 10),
+      for (final item in const [('TiTa Therapy', 'Plataforma clínica multiplataforma para equipes terapêuticas.'), ('Mundos Portaria', 'Organização das listas diárias e status de atendimento nas unidades.'), ('Mundos Mobile', 'Aplicativo de uso diário com autenticação e evolução terapêutica.')])
+        Card(child: ListTile(title: Text(item.$1), subtitle: Text(item.$2))),
+    ]);
+    return box.maxWidth < 760 ? Column(children: [const ExperienceTimeline(), const SizedBox(height: 24), apps]) : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [const Expanded(flex: 3, child: ExperienceTimeline()), const SizedBox(width: 24), Expanded(flex: 2, child: apps)]);
+  });
 }
 
 class _ProjectCard extends StatelessWidget {
@@ -235,6 +251,10 @@ class _AboutTab extends StatelessWidget {
         tr(PortfolioData.profile.summary),
         style: context.bodyMedium?.copyWith(height: 1.55),
       ),
+      const SizedBox(height: 24),
+      const EducationSection(),
+      const SizedBox(height: 16),
+      const LanguagesSection(),
     ],
   );
 }

@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:kainato_portfolio/app/home/sections/contact_form_section.dart';
-import 'package:kainato_portfolio/app/home/sections/education_section.dart';
-import 'package:kainato_portfolio/app/home/sections/languages_section.dart';
 import 'package:kainato_portfolio/app/home/sections/profile_header.dart';
 import 'package:kainato_portfolio/app/home/sections/profile_tabs_section.dart';
 import 'package:kainato_portfolio/app/home/sections/share_footer.dart';
-import 'package:kainato_portfolio/app/home/sections/skills_chips_section.dart';
 import 'package:kainato_portfolio/core/localization/app_language.dart';
 import 'package:kainato_portfolio/core/theme/theme_mode_controller.dart';
 import 'package:kainato_portfolio/widgets/base/scroll_reveal.dart';
@@ -18,7 +15,6 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final _contactKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +36,7 @@ class _HomePageState extends State<HomePage> {
                 padding: const EdgeInsets.fromLTRB(16, 6, 16, 28),
                 child: Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 720),
+                    constraints: const BoxConstraints(maxWidth: 1120),
                     child: Column(
                       children: [
                         Align(
@@ -52,20 +48,10 @@ class _HomePageState extends State<HomePage> {
                         ),
                         const SizedBox(height: 4),
                         ScrollReveal(
-                          child: ProfileHeader(onContactTap: _scrollToContact),
-                        ),
-                        const SizedBox(height: 16),
-                        ScrollReveal(
-                          child: ContactFormSection(key: _contactKey),
+                          child: ProfileHeader(onContactTap: _openContact),
                         ),
                         const SizedBox(height: 16),
                         const ScrollReveal(child: ProfileTabsSection()),
-                        const SizedBox(height: 16),
-                        const ScrollReveal(child: EducationSection()),
-                        const SizedBox(height: 16),
-                        const ScrollReveal(child: SkillsChipsSection()),
-                        const SizedBox(height: 16),
-                        const ScrollReveal(child: LanguagesSection()),
                         const SizedBox(height: 16),
                         const ScrollReveal(child: ShareFooter()),
                       ],
@@ -80,17 +66,11 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Future<void> _scrollToContact() async {
-    final target = _contactKey.currentContext;
-    if (target == null) return;
-    await Scrollable.ensureVisible(
-      target,
-      duration: const Duration(milliseconds: 450),
-      curve: Curves.easeInOut,
-      alignment: 0.08,
-    );
+  Future<void> _openContact() => showDialog<void>(
+    context: context,
+    builder: (_) => const Dialog(child: ContactFormSection()),
+  );
   }
-}
 
 class _ProfileToolbar extends StatelessWidget {
   const _ProfileToolbar({required this.onThemeModeChanged});

@@ -17,8 +17,8 @@ abstract final class PortfolioData {
   static const String certificationsUrl =
       'https://www.linkedin.com/in/kainato/details/certifications/';
   static const Profile profile = Profile(
-    name: 'Caio “Kainato” Calado',
-    role: 'Gerente de Projetos de TI',
+    name: 'Caio Calado de Araújo',
+    role: 'Desenvolvedor de software',
     location: 'Jaboatão dos Guararapes, PE',
     availability: 'Disponível',
     workPreference: 'Aceita remoto',
@@ -252,57 +252,6 @@ abstract final class PortfolioData {
       solution:
           'Desenvolvi a aplicação em Flutter Web com Riverpod, tema claro/escuro e pipelines no GitHub Actions.',
       impact: 'Publicado em kainato.github.io/portfolio.',
-    ),
-    PortfolioProject(
-      order: '03',
-      title: 'Teatec — Amigo Tech & Clínica Mundos',
-      subtitle:
-          'Plataforma web para digitalizar processos e unificar sistemas da Clínica Mundos.',
-      stack: 'Web • Laravel • Filament PHP',
-      description:
-          'Na atuação junto à Amigo Tech e à Clínica Mundos, colaborei no desenvolvimento da '
-          'Teatec, migrando processos em papel e centralizando 3 sistemas antigos em uma única '
-          'solução. A unificação acelerou a geração de relatórios e métricas da clínica.',
-      period: 'Nov/2024 – Mai/2026',
-      url:
-          'https://sites.google.com/view/portifolio-caio-calado/projetos/teatec-amigo-tech',
-      tags: ['Laravel', 'Filament PHP', 'Web', 'Digitalização de processos'],
-      challenge:
-          'Processos em papel e informações distribuídas em três sistemas antigos dificultavam a operação e a geração de relatórios.',
-      solution:
-          'Colaboração no desenvolvimento de uma plataforma web que centralizou os sistemas e digitalizou os processos da clínica.',
-      impact:
-          'A centralização acelerou a geração de relatórios e métricas para a Clínica Mundos.',
-    ),
-    PortfolioProject(
-      order: '04',
-      title: 'App Corporativo — Clínica Mundos',
-      subtitle: 'Aplicativo mobile das filiais integrado à plataforma Teatech.',
-      stack: 'Flutter • GetX • REST API',
-      description:
-          'Na Amigo Tech / Clínica Mundos, construí e implementei funcionalidades mobile para '
-          'o aplicativo corporativo usado pelas filiais. A integração com a Teatech é feita via '
-          'APIs REST, com GetX para gerenciamento de estado e navegação.',
-    ),
-    PortfolioProject(
-      order: '05',
-      title: 'TiTa Therapy',
-      subtitle: 'Plataforma cross-platform para redes de clínicas de terapia.',
-      stack: 'Flutter • MobX • Provider',
-      description:
-          'Construção e manutenção da plataforma principal da startup para mobile e web, usada '
-          'diariamente por mais de 10 redes de clínicas e suas filiais. Arquitetura reativa com '
-          'MobX e Provider, integração com APIs REST e publicação nas lojas Google Play e App Store.',
-      period: 'Fev/2020 – Nov/2024',
-      url:
-          'https://sites.google.com/view/portifolio-caio-calado/projetos/tita-therapy',
-      tags: ['Flutter', 'Dart', 'MobX', 'Provider', 'REST API', 'Figma'],
-      challenge:
-          'Manter uma plataforma de atendimento usada diariamente por múltiplas redes de clínicas em dispositivos móveis e web.',
-      solution:
-          'Construção e manutenção do produto cross-platform em Flutter, com arquitetura reativa, integração REST e rotinas de publicação nas lojas.',
-      impact:
-          'A plataforma atendia mais de 10 redes de clínicas e suas filiais.',
     ),
     PortfolioProject(
       order: '06',
