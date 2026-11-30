@@ -29,7 +29,7 @@ class MainApp extends StatelessWidget {
     ]),
     builder: (context, _) => MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Caio “Kainato” Calado — Gerente de Projetos de TI',
+      title: 'Caio Calado de Araújo — Desenvolvedor de software',
       routes: allAppRoutes,
       initialRoute: KpRoutes.home.path,
       theme: AppTheme.light,

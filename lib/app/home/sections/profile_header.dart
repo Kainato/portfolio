@@ -44,15 +44,18 @@ class ProfileHeader extends StatelessWidget {
             _ProfileChip(
               icon: Icons.location_on_outlined,
               label: tr(PortfolioData.profile.location),
+              onTap: () => openExternalUrl(context, 'https://maps.google.com/?q=${Uri.encodeComponent(PortfolioData.profile.location)}'),
             ),
             _ProfileChip(
               icon: Icons.verified_outlined,
               label: tr(PortfolioData.profile.availability),
               highlighted: true,
+              onTap: onContactTap,
             ),
             _ProfileChip(
               icon: Icons.home_work_outlined,
               label: tr(PortfolioData.profile.workPreference),
+              onTap: onContactTap,
             ),
           ],
         ),
@@ -63,8 +66,12 @@ class ProfileHeader extends StatelessWidget {
           runSpacing: 7,
           children: [
             for (final link in ContactLink.contactLinks)
-              _ProfileChip(icon: link.icon, label: link.type == ContactLinkType.phone ? 'WhatsApp: ${link.value}' : '${link.label}: ${link.value}', onTap: () => openExternalUrl(context, link.url)),
-            _ProfileChip(icon: Icons.language, label: 'Portfólio: kainato.github.io/portfolio', onTap: () => openExternalUrl(context, PortfolioData.profile.website)),
+              _ProfileChip(
+                icon: link.icon,
+                label: '${tr(link.type == ContactLinkType.phone ? 'WhatsApp' : link.label)}: ${link.value}',
+                onTap: () => openExternalUrl(context, link.url),
+              ),
+            _ProfileChip(icon: Icons.language, label: '${tr('Portfólio')}: kainato.github.io/portfolio', onTap: () => openExternalUrl(context, PortfolioData.profile.website)),
           ],
         ),
       ],

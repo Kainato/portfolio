@@ -7,6 +7,7 @@ import 'package:kainato_portfolio/core/extension/context_extension.dart';
 import 'package:kainato_portfolio/core/models/portfolio_project.dart';
 import 'package:kainato_portfolio/core/models/skill_category.dart';
 import 'package:kainato_portfolio/core/utils/kp_launcher.dart';
+import 'package:kainato_portfolio/core/utils/tab_transition_sound.dart';
 import 'package:kainato_portfolio/widgets/base/profile_card.dart';
 
 import '../../../core/localization/app_language.dart';
@@ -34,6 +35,7 @@ class _ProfileTabsSectionState extends State<ProfileTabsSection>
     if (!_tabController.indexIsChanging &&
         _selectedTab != _tabController.index) {
       setState(() => _selectedTab = _tabController.index);
+      playTabTransitionSound();
     }
   }
 
@@ -58,9 +60,9 @@ class _ProfileTabsSectionState extends State<ProfileTabsSection>
           onTap: (index) => setState(() => _selectedTab = index),
           tabs: [
             Tab(text: tr('Experiências')),
-            Tab(text: tr('Meus projetos')),
+          Tab(text: tr('Meus projetos')),
             Tab(text: tr('Stack')),
-            Tab(text: tr('Licenças e certificações')),
+          Tab(text: tr('Licenças e certificações')),
           ],
         ),
         const SizedBox(height: 20),
@@ -305,7 +307,7 @@ class _TextSkillGroup extends StatelessWidget {
   final String title;
   final List<String> items;
   @override
-  Widget build(BuildContext context) => SizedBox(width: double.infinity, child: Card(margin: const EdgeInsets.only(bottom: 10), child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)), const SizedBox(height: 10), Wrap(alignment: WrapAlignment.start, spacing: 8, runSpacing: 8, children: [for (final item in items) Chip(label: Text(item))])]))));
+  Widget build(BuildContext context) => SizedBox(width: double.infinity, child: Card(margin: const EdgeInsets.only(bottom: 10), child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(tr(title), style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)), const SizedBox(height: 10), Wrap(alignment: WrapAlignment.start, spacing: 8, runSpacing: 8, children: [for (final item in items) Chip(label: Text(tr(item)))])]))));
 }
 
 class _CertificationsTab extends StatelessWidget {

@@ -15,6 +15,21 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  @override
+  void initState() {
+    super.initState();
+    AppLanguageController.instance.addListener(_onLanguageChanged);
+  }
+
+  @override
+  void dispose() {
+    AppLanguageController.instance.removeListener(_onLanguageChanged);
+    super.dispose();
+  }
+
+  void _onLanguageChanged() {
+    if (mounted) setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +49,17 @@ class _HomePageState extends State<HomePage> {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [colors.primary, colors.primaryContainer],
+                  colors: Theme.of(context).brightness == Brightness.dark
+                      ? const [
+                          Color(0xFF0B1633),
+                          Color(0xFF123B61),
+                          Color(0xFF172554),
+                        ]
+                      : [
+                          colors.primary,
+                          Color.lerp(colors.primary, colors.tertiary, .22)!,
+                          colors.primaryContainer,
+                        ],
                 ),
               ),
             ),
@@ -57,12 +82,19 @@ class _HomePageState extends State<HomePage> {
                         ),
                         const SizedBox(height: 4),
                         ScrollReveal(
+                          key: ValueKey('header-${AppLanguageController.instance.language}'),
                           child: ProfileHeader(onContactTap: _openContact),
                         ),
                         const SizedBox(height: 16),
-                        const ScrollReveal(child: ProfileTabsSection()),
+                        ScrollReveal(
+                          key: ValueKey('tabs-${AppLanguageController.instance.language}'),
+                          child: const ProfileTabsSection(),
+                        ),
                         const SizedBox(height: 16),
-                        const ScrollReveal(child: ShareFooter()),
+                        ScrollReveal(
+                          key: ValueKey('share-${AppLanguageController.instance.language}'),
+                          child: const ShareFooter(),
+                        ),
                       ],
                     ),
                   ),
@@ -153,7 +185,6 @@ class _ProfileToolbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -168,7 +199,15 @@ class _ProfileToolbar extends StatelessWidget {
             };
             onThemeModeChanged(next);
           },
-          color: colors.onPrimary,
+          style: IconButton.styleFrom(
+            backgroundColor: Colors.white,
+            foregroundColor: const Color(0xFF123B61),
+            hoverColor: const Color(0xFFE2F7FF),
+            shadowColor: const Color(0x5500182E),
+            elevation: 4,
+            enabledMouseCursor: SystemMouseCursors.click,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          ),
           icon: Icon(
             switch (ThemeModeController.instance.mode) {
               ThemeMode.system => Icons.brightness_auto_outlined,
@@ -177,9 +216,19 @@ class _ProfileToolbar extends StatelessWidget {
             },
           ),
         ),
+        const SizedBox(width: 14),
         PopupMenuButton<AppLanguage>(
           tooltip: tr('Selecionar idioma'),
-          icon: Icon(Icons.language, color: colors.onPrimary),
+          icon: const Icon(Icons.language),
+          style: IconButton.styleFrom(
+            backgroundColor: Colors.white,
+            foregroundColor: const Color(0xFF123B61),
+            hoverColor: const Color(0xFFE2F7FF),
+            shadowColor: const Color(0x5500182E),
+            elevation: 4,
+            enabledMouseCursor: SystemMouseCursors.click,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          ),
           initialValue: AppLanguageController.instance.language,
           onSelected: AppLanguageController.instance.setLanguage,
           itemBuilder: (context) => [

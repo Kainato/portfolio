@@ -51,6 +51,9 @@ abstract final class AppTheme {
           mouseCursor: WidgetStatePropertyAll(SystemMouseCursors.click),
         ),
       ),
+      tabBarTheme: TabBarThemeData(
+        mouseCursor: const WidgetStatePropertyAll(SystemMouseCursors.click),
+      ),
       cardTheme: CardThemeData(
         color: colorScheme.surfaceContainer,
         elevation: 0,

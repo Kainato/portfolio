@@ -223,7 +223,7 @@ abstract final class PortfolioData {
 
   static const List<PortfolioProject> projects = [
     PortfolioProject(
-      order: '01',
+      order: '1',
       title: 'Anti-UX Quest',
       subtitle: 'Jogo Flutter com 12 fases publicado para Web.',
       stack: 'Flutter • Dart • Clean Architecture',
@@ -237,7 +237,7 @@ abstract final class PortfolioData {
       impact: 'Jogo publicado na Web com 12 fases.',
     ),
     PortfolioProject(
-      order: '06',
+      order: '2',
       title: 'Dart Lab',
       subtitle:
           'Laboratório de programação dedicado a algoritmos, estruturas de dados e performance em Dart.',
@@ -248,7 +248,7 @@ abstract final class PortfolioData {
       url: 'https://github.com/Kainato/dart_lab',
     ),
     PortfolioProject(
-      order: '07',
+      order: '3',
       title: 'Bibliotech',
       subtitle:
           'Plataforma de documentação técnica que organiza cursos, aprendizados e boas práticas.',
@@ -259,7 +259,7 @@ abstract final class PortfolioData {
       url: 'https://bibliotech-three.vercel.app/',
     ),
     PortfolioProject(
-      order: '08',
+      order: '4',
       title: 'Este portfólio',
       subtitle:
           'Portfólio profissional responsivo que reúne trajetória, projetos e métricas de impacto.',
