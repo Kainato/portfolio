@@ -1,7 +1,7 @@
 name: kainato_portfolio
-description: "Portfólio de Caio Calado, desenvolvedor Flutter sênior."
+description: "Portfólio de Caio Kainato Calado, desenvolvedor Flutter."
 publish_to: "none"
-version: 1.1.1
+version: 1.2.0
 
 environment:
   sdk: ^3.11.1
@@ -12,6 +12,7 @@ dependencies:
   flutter_web_plugins:
     sdk: flutter
   font_awesome_flutter: ^11.0.0
+  qr_flutter: ^4.1.0
   url_launcher: ^6.1.0
 
 dev_dependencies:
@@ -25,6 +26,6 @@ flutter:
     - assets/home/
 
 scripts:
-  build_web: flutter build web # Cria o aplicativo na versão web
+  build_web: flutter build web --release # Cria o aplicativo na versão web
   docs: mkdir docs # Cria o diretório onde será armazenado o código fonte web do projeto
   copy: xcopy /E /H /Y build\web\* docs\ # Copia todo o conteúdo para a pasta de documentos.

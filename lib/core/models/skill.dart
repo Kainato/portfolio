@@ -6,17 +6,17 @@ import 'package:flutter/material.dart';
 /// - `name`: nome da tecnologia ou habilidade.
 /// - `color`: cor de fundo associada à marca.
 /// - `onColor`: cor do texto sobre o fundo; por padrão, é branca.
-/// - `url`: endereço de referência aberto ao tocar no chip.
+/// - `url`: endereço de referência opcional aberto ao tocar no chip.
 class Skill {
   final String name;
   final Color color;
   final Color onColor;
-  final String url;
+  final String? url;
 
   const Skill({
     required this.name,
     required this.color,
     this.onColor = Colors.white,
-    required this.url,
+    this.url,
   });
 }

@@ -29,6 +29,13 @@ class ContactLink {
   // Links de contato exibidos na seção de contato do aplicativo
   static const List<ContactLink> contactLinks = [
     ContactLink(
+      type: ContactLinkType.phone,
+      label: 'Telefone / WhatsApp',
+      value: '+55 (81) 99211-3718',
+      url: 'https://wa.me/5581992113718',
+      icon: Icons.phone_outlined,
+    ),
+    ContactLink(
       type: ContactLinkType.email,
       label: 'E-mail',
       value: 'caiocaladaraujo@gmail.com',
@@ -38,8 +45,8 @@ class ContactLink {
     ContactLink(
       type: ContactLinkType.linkedin,
       label: 'LinkedIn',
-      value: 'linkedin.com/in/caio-calado',
-      url: 'https://linkedin.com/in/caio-calado',
+      value: 'linkedin.com/in/kainato',
+      url: 'https://www.linkedin.com/in/kainato',
       icon: Icons.business_center_outlined,
     ),
     ContactLink(
