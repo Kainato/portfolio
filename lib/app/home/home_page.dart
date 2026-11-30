@@ -24,6 +24,21 @@ class _HomePageState extends State<HomePage> {
       body: Stack(
         children: [
           const Positioned.fill(child: _AmbientBackground()),
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 154,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [colors.primary, colors.primaryContainer],
+                ),
+              ),
+            ),
+          ),
           SafeArea(
             child: SelectionArea(
               child: SingleChildScrollView(

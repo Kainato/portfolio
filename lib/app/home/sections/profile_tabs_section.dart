@@ -108,9 +108,23 @@ class _ExperienceTab extends StatelessWidget {
       Text(tr(PortfolioData.profile.quote), style: Theme.of(context).textTheme.titleMedium?.copyWith(fontStyle: FontStyle.italic, color: Theme.of(context).colorScheme.primary)),
       const SizedBox(height: 12),
       Text(tr(PortfolioData.profile.summary), style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.55)),
-      const SizedBox(height: 24), const EducationSection(), const SizedBox(height: 16), const LanguagesSection(),
     ]);
-    return box.maxWidth < 760 ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [const ExperienceTimeline(), const SizedBox(height: 24), summary]) : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [const Expanded(flex: 3, child: ExperienceTimeline()), const SizedBox(width: 28), Expanded(flex: 2, child: summary)]);
+    final educationAndLanguages = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      const EducationSection(), const SizedBox(height: 16), const LanguagesSection(),
+    ]);
+    return box.maxWidth < 760
+        ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            summary,
+            const SizedBox(height: 24),
+            const ExperienceTimeline(),
+            const SizedBox(height: 24),
+            educationAndLanguages,
+          ])
+        : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Expanded(flex: 3, child: ExperienceTimeline()),
+            const SizedBox(width: 28),
+            Expanded(flex: 2, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [summary, const SizedBox(height: 24), educationAndLanguages])),
+          ]);
   });
 }
 
