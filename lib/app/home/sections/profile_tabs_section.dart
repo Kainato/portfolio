@@ -5,7 +5,6 @@ import 'package:kainato_portfolio/app/home/sections/languages_section.dart';
 import 'package:kainato_portfolio/core/data/portfolio_data.dart';
 import 'package:kainato_portfolio/core/extension/context_extension.dart';
 import 'package:kainato_portfolio/core/models/portfolio_project.dart';
-import 'package:kainato_portfolio/core/models/skill_category.dart';
 import 'package:kainato_portfolio/core/utils/kp_launcher.dart';
 import 'package:kainato_portfolio/core/utils/tab_transition_sound.dart';
 import 'package:kainato_portfolio/widgets/base/profile_card.dart';
@@ -247,34 +246,6 @@ class _ProjectCard extends StatelessWidget {
   }
 }
 
-class _AboutTab extends StatelessWidget {
-  const _AboutTab();
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        tr(PortfolioData.profile.quote),
-        style: context.titleMedium?.copyWith(
-          color: Theme.of(context).colorScheme.primary,
-          fontStyle: FontStyle.italic,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-      const SizedBox(height: 14),
-      Text(
-        tr(PortfolioData.profile.summary),
-        style: context.bodyMedium?.copyWith(height: 1.55),
-      ),
-      const SizedBox(height: 24),
-      const EducationSection(),
-      const SizedBox(height: 16),
-      const LanguagesSection(),
-    ],
-  );
-}
-
 class _StackTab extends StatelessWidget {
   const _StackTab();
 
@@ -319,46 +290,6 @@ class _CertificationsTab extends StatelessWidget {
   };
   @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [for (final group in courses.entries) _TextSkillGroup(title: group.key, items: group.value)]);
-}
-
-class _SkillGroup extends StatelessWidget {
-  const _SkillGroup({required this.category});
-  final SkillCategory category;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(15),
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            tr(category.name),
-            style: context.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 3),
-          Text(
-            tr(category.description),
-            style: context.bodySmall?.copyWith(color: colors.onSurfaceVariant),
-          ),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 7,
-            runSpacing: 7,
-            children: [
-              for (final skill in category.skills) _Tag(label: tr(skill.name)),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 class _Tag extends StatelessWidget {
