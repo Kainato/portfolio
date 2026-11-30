@@ -1,5 +1,5 @@
 name: kainato_portfolio
-description: "Portfólio de Caio Calado, desenvolvedor Flutter sênior."
+description: "Portfólio de Caio Kainato Calado, desenvolvedor Flutter."
 publish_to: "none"
 version: 1.1.1
 
@@ -12,6 +12,7 @@ dependencies:
   flutter_web_plugins:
     sdk: flutter
   font_awesome_flutter: ^11.0.0
+  qr_flutter: ^4.1.0
   url_launcher: ^6.1.0
 
 dev_dependencies:

@@ -1,0 +1,392 @@
+import 'package:flutter/material.dart';
+import 'package:kainato_portfolio/app/home/sections/experience_timeline.dart';
+import 'package:kainato_portfolio/core/data/portfolio_data.dart';
+import 'package:kainato_portfolio/core/extension/context_extension.dart';
+import 'package:kainato_portfolio/core/models/portfolio_project.dart';
+import 'package:kainato_portfolio/core/models/skill_category.dart';
+import 'package:kainato_portfolio/core/utils/kp_launcher.dart';
+import 'package:kainato_portfolio/widgets/base/profile_card.dart';
+
+import '../../../core/localization/app_language.dart';
+
+class ProfileTabsSection extends StatefulWidget {
+  const ProfileTabsSection({super.key});
+
+  @override
+  State<ProfileTabsSection> createState() => _ProfileTabsSectionState();
+}
+
+class _ProfileTabsSectionState extends State<ProfileTabsSection>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
+  int _selectedTab = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 4, vsync: this)
+      ..addListener(_onTabChanged);
+  }
+
+  void _onTabChanged() {
+    if (!_tabController.indexIsChanging &&
+        _selectedTab != _tabController.index) {
+      setState(() => _selectedTab = _tabController.index);
+    }
+  }
+
+  @override
+  void dispose() {
+    _tabController
+      ..removeListener(_onTabChanged)
+      ..dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ProfileCard(
+    padding: const EdgeInsets.fromLTRB(20, 12, 20, 22),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TabBar(
+          controller: _tabController,
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
+          onTap: (index) => setState(() => _selectedTab = index),
+          tabs: [
+            Tab(text: tr('Experiências')),
+            Tab(text: tr('Projetos')),
+            Tab(text: tr('Sobre mim')),
+            Tab(text: tr('Stack')),
+          ],
+        ),
+        const SizedBox(height: 20),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeInOut,
+          alignment: Alignment.topCenter,
+          child: KeyedSubtree(
+            key: ValueKey(_selectedTab),
+            child: _buildTab(context, _selectedTab),
+          ),
+        ),
+      ],
+    ),
+  );
+
+  Widget _buildTab(BuildContext context, int index) => switch (index) {
+    0 => const ExperienceTimeline(),
+    1 => const _ProjectsTab(),
+    2 => const _AboutTab(),
+    _ => const _StackTab(),
+  };
+}
+
+class _ProjectsTab extends StatelessWidget {
+  const _ProjectsTab();
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      for (final project in PortfolioData.projects)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _ProjectCard(project: project),
+        ),
+    ],
+  );
+}
+
+class _ProjectCard extends StatelessWidget {
+  const _ProjectCard({required this.project});
+  final PortfolioProject project;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: colors.outlineVariant.withValues(alpha: .35)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: colors.primaryContainer,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  project.order,
+                  style: TextStyle(color: colors.onPrimaryContainer),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      tr(project.title),
+                      style: context.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      tr(project.subtitle),
+                      style: context.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                    if (project.period != null) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        tr(project.period!),
+                        style: context.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final tag
+                  in project.tags.isEmpty
+                      ? project.stack.split(' • ')
+                      : project.tags)
+                _Tag(label: tr(tag)),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            tr(project.description),
+            style: context.bodyMedium?.copyWith(height: 1.45),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
+              TextButton.icon(
+                onPressed: () => _showProjectDetails(context, project),
+                icon: const Icon(Icons.article_outlined, size: 17),
+                label: Text(tr('Ver detalhes')),
+              ),
+              if (project.repositoryUrl != null)
+                TextButton.icon(
+                  onPressed: () =>
+                      openExternalUrl(context, project.repositoryUrl!),
+                  icon: const Icon(Icons.code, size: 17),
+                  label: Text(tr('Repositório')),
+                ),
+              if (project.demoUrl != null)
+                TextButton.icon(
+                  onPressed: () => openExternalUrl(context, project.demoUrl!),
+                  icon: const Icon(Icons.open_in_new, size: 17),
+                  label: Text(tr('Demo')),
+                ),
+              if (project.url != null)
+                TextButton.icon(
+                  onPressed: () => openExternalUrl(context, project.url!),
+                  icon: const Icon(Icons.launch, size: 17),
+                  label: Text(tr('Ver case')),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AboutTab extends StatelessWidget {
+  const _AboutTab();
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        tr(PortfolioData.profile.quote),
+        style: context.titleMedium?.copyWith(
+          color: Theme.of(context).colorScheme.primary,
+          fontStyle: FontStyle.italic,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      const SizedBox(height: 14),
+      Text(
+        tr(PortfolioData.profile.summary),
+        style: context.bodyMedium?.copyWith(height: 1.55),
+      ),
+    ],
+  );
+}
+
+class _StackTab extends StatelessWidget {
+  const _StackTab();
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      for (var i = 0; i < PortfolioData.skillsCategories.length; i++) ...[
+        _SkillGroup(category: PortfolioData.skillsCategories[i]),
+        if (i != PortfolioData.skillsCategories.length - 1)
+          const SizedBox(height: 14),
+      ],
+      Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          onPressed: () =>
+              openExternalUrl(context, PortfolioData.certificationsUrl),
+          icon: const Icon(Icons.verified_outlined, size: 18),
+          label: Text(tr('Certificações no LinkedIn')),
+        ),
+      ),
+    ],
+  );
+}
+
+class _SkillGroup extends StatelessWidget {
+  const _SkillGroup({required this.category});
+  final SkillCategory category;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            tr(category.name),
+            style: context.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            tr(category.description),
+            style: context.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 7,
+            runSpacing: 7,
+            children: [
+              for (final skill in category.skills) _Tag(label: tr(skill.name)),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Tag extends StatelessWidget {
+  const _Tag({required this.label});
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        border: Border.all(color: colors.outlineVariant.withValues(alpha: .45)),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Text(label, style: context.labelSmall),
+    );
+  }
+}
+
+Future<void> _showProjectDetails(
+  BuildContext context,
+  PortfolioProject project,
+) => showDialog<void>(
+  context: context,
+  builder: (context) => AlertDialog(
+    title: Text(tr(project.title)),
+    content: SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (project.period != null) ...[
+            Text(tr(project.period!)),
+            const SizedBox(height: 14),
+          ],
+          _Detail(
+            title: tr('Contexto e desafio'),
+            body: project.challenge ?? project.subtitle,
+          ),
+          _Detail(
+            title: tr('Solução'),
+            body: project.solution ?? project.description,
+          ),
+          if (project.impact != null)
+            _Detail(title: tr('Impacto'), body: project.impact!),
+          _Detail(
+            title: tr('Tecnologias'),
+            body:
+                (project.tags.isEmpty
+                        ? project.stack.split(' • ')
+                        : project.tags)
+                    .map(tr)
+                    .join(' · '),
+          ),
+        ],
+      ),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.of(context).pop(),
+        child: Text(tr('Fechar')),
+      ),
+    ],
+  ),
+);
+
+class _Detail extends StatelessWidget {
+  const _Detail({required this.title, required this.body});
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 14),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: context.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 4),
+        Text(tr(body), style: context.bodyMedium?.copyWith(height: 1.45)),
+      ],
+    ),
+  );
+}
