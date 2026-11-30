@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kainato_portfolio/core/data/portfolio_data.dart';
+import 'package:kainato_portfolio/core/data/contact_link.dart';
 import 'package:kainato_portfolio/core/utils/kp_launcher.dart';
 import 'package:kainato_portfolio/widgets/base/profile_card.dart';
 
@@ -55,6 +56,17 @@ class ProfileHeader extends StatelessWidget {
             ),
           ],
         ),
+        const SizedBox(height: 8),
+        Wrap(
+          alignment: isNarrow ? WrapAlignment.center : WrapAlignment.start,
+          spacing: 7,
+          runSpacing: 7,
+          children: [
+            for (final link in ContactLink.contactLinks)
+              _ProfileChip(icon: link.icon, label: link.type == ContactLinkType.phone ? 'WhatsApp: ${link.value}' : '${link.label}: ${link.value}', onTap: () => openExternalUrl(context, link.url)),
+            _ProfileChip(icon: Icons.language, label: 'Portfólio: kainato.github.io/portfolio', onTap: () => openExternalUrl(context, PortfolioData.profile.website)),
+          ],
+        ),
       ],
     );
     return ProfileCard(
@@ -101,16 +113,21 @@ class _ProfileChip extends StatelessWidget {
     required this.icon,
     required this.label,
     this.highlighted = false,
+    this.onTap,
   });
 
   final IconData icon;
   final String label;
   final bool highlighted;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return Container(
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
       decoration: BoxDecoration(
         color: highlighted ? colors.primary : colors.surfaceContainerHighest,
@@ -132,6 +149,7 @@ class _ProfileChip extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

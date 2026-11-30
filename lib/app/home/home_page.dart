@@ -23,13 +23,7 @@ class _HomePageState extends State<HomePage> {
       backgroundColor: colors.surfaceContainerLow,
       body: Stack(
         children: [
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 154,
-            child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(colors: [colors.primary, colors.primaryContainer], begin: Alignment.topLeft, end: Alignment.bottomRight))),
-          ),
+          const Positioned.fill(child: _AmbientBackground()),
           SafeArea(
             child: SelectionArea(
               child: SingleChildScrollView(
@@ -68,6 +62,73 @@ class _HomePageState extends State<HomePage> {
 
   void _openContact() =>
       openExternalUrl(context, 'mailto:caiocaladaraujo@gmail.com');
+}
+
+/// Static gradients add depth without image assets, animation, or opacity layers.
+class _AmbientBackground extends StatelessWidget {
+  const _AmbientBackground();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final tint = colors.primary.withValues(alpha: dark ? .12 : .10);
+    final secondary = colors.tertiary.withValues(alpha: dark ? .08 : .07);
+    return Stack(
+      children: [
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color.lerp(colors.surface, colors.primary, dark ? .08 : .035)!,
+                colors.surface,
+                Color.lerp(colors.surface, colors.tertiary, dark ? .045 : .025)!,
+              ],
+              stops: const [0, .52, 1],
+            ),
+          ),
+        ),
+        Positioned(
+          top: -210,
+          left: -170,
+          child: _Glow(size: 560, color: tint),
+        ),
+        Positioned(
+          top: 180,
+          right: -250,
+          child: _Glow(size: 600, color: secondary),
+        ),
+        Positioned(
+          bottom: -300,
+          left: 100,
+          child: _Glow(size: 650, color: tint.withValues(alpha: .55)),
+        ),
+      ],
+    );
+  }
+}
+
+class _Glow extends StatelessWidget {
+  const _Glow({required this.size, required this.color});
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: SizedBox.square(
+      dimension: size,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [color, color.withValues(alpha: 0)],
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _ProfileToolbar extends StatelessWidget {

@@ -26,7 +26,7 @@ class _ProfileTabsSectionState extends State<ProfileTabsSection>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 5, vsync: this)
+    _tabController = TabController(length: 4, vsync: this)
       ..addListener(_onTabChanged);
   }
 
@@ -59,7 +59,6 @@ class _ProfileTabsSectionState extends State<ProfileTabsSection>
           tabs: [
             Tab(text: tr('Experiências')),
             Tab(text: tr('Meus projetos')),
-            Tab(text: tr('Sobre mim')),
             Tab(text: tr('Stack')),
             Tab(text: tr('Licenças e certificações')),
           ],
@@ -81,8 +80,7 @@ class _ProfileTabsSectionState extends State<ProfileTabsSection>
   Widget _buildTab(BuildContext context, int index) => switch (index) {
     0 => const _ExperienceTab(),
     1 => const _ProjectsTab(),
-    2 => const _AboutTab(),
-    3 => const _StackTab(),
+    2 => const _StackTab(),
     _ => const _CertificationsTab(),
   };
 }
@@ -106,13 +104,13 @@ class _ExperienceTab extends StatelessWidget {
   const _ExperienceTab();
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
-    final apps = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(tr('Apps desenvolvidos'), style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-      const SizedBox(height: 10),
-      for (final item in const [('TiTa Therapy', 'Plataforma clínica multiplataforma para equipes terapêuticas.'), ('Mundos Portaria', 'Organização das listas diárias e status de atendimento nas unidades.'), ('Mundos Mobile', 'Aplicativo de uso diário com autenticação e evolução terapêutica.')])
-        Card(child: ListTile(title: Text(item.$1), subtitle: Text(item.$2))),
+    final summary = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(tr(PortfolioData.profile.quote), style: Theme.of(context).textTheme.titleMedium?.copyWith(fontStyle: FontStyle.italic, color: Theme.of(context).colorScheme.primary)),
+      const SizedBox(height: 12),
+      Text(tr(PortfolioData.profile.summary), style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.55)),
+      const SizedBox(height: 24), const EducationSection(), const SizedBox(height: 16), const LanguagesSection(),
     ]);
-    return box.maxWidth < 760 ? Column(children: [const ExperienceTimeline(), const SizedBox(height: 24), apps]) : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [const Expanded(flex: 3, child: ExperienceTimeline()), const SizedBox(width: 24), Expanded(flex: 2, child: apps)]);
+    return box.maxWidth < 760 ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [const ExperienceTimeline(), const SizedBox(height: 24), summary]) : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [const Expanded(flex: 3, child: ExperienceTimeline()), const SizedBox(width: 28), Expanded(flex: 2, child: summary)]);
   });
 }
 
