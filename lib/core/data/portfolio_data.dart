@@ -26,7 +26,7 @@ abstract final class PortfolioData {
     phone: '+55 (81) 99211-3718',
     website: 'https://kainato.github.io/portfolio',
     summary:
-        'Sou desenvolvedor Flutter com mais de 6 anos criando aplicações para Android, iOS e Web. Contribuí para produtos clínicos usados em 9 unidades, liderei equipes de 4 a 6 pessoas e ajudei a reduzir a geração de relatórios de uma semana para menos de 5 minutos. Tenho experiência com arquitetura, APIs REST, testes, publicação mobile e gestão ágil.',
+        'Desenvolvedor Flutter com mais de 6 anos entregando apps Android, iOS e Web em produção para redes de clínicas de saúde, com mais de 5 mil downloads na Google Play e uso diário em 9 unidades clínicas. Propus e conduzi a reestruturação da arquitetura de um app clínico antes do lançamento, liderei um time de 4 a 6 pessoas como Gerente de Projetos de TI e mentorei desenvolvedores júnior e estagiários. Stack: Flutter/Dart, Riverpod, Provider, MobX, GetX, Clean Architecture, Dio e APIs REST, Firebase, testes unitários e de widget e CI/CD com GitHub Actions, além de backend com Laravel. Uso desenvolvimento assistido por IA (Claude Code e Codex) com revisão crítica e validação do código gerado.',
     resumeAsset: 'assets/home/curriculo_caio_calado.pdf',
     shareTitle: 'Perfil de Caio “Kainato” Calado',
     quote: '“A arte de fazer o complexo parecer fácil no primeiro clique.”',
@@ -235,23 +235,6 @@ abstract final class PortfolioData {
       solution:
           'Implementei 12 fases em Flutter, organizando cada feature com separação entre domínio, dados e apresentação.',
       impact: 'Jogo publicado na Web com 12 fases.',
-    ),
-    PortfolioProject(
-      order: '02',
-      title: 'Portfólio Flutter Web',
-      subtitle: 'Portfólio responsivo com Riverpod e temas claro e escuro.',
-      stack: 'Flutter Web • Riverpod • GitHub Actions',
-      description:
-          'Aplicação publicada no GitHub Pages para apresentar experiência, projetos e competências, com automação de build e publicação e testes unitários e de widget.',
-      period: 'Jun/2026 – atual',
-      repositoryUrl: 'https://github.com/Kainato/kainato_portfolio',
-      demoUrl: 'https://kainato.github.io/portfolio',
-      tags: ['Flutter Web', 'Riverpod', 'GitHub Actions', 'Testes'],
-      challenge:
-          'Apresentar trajetória e projetos em uma experiência web acessível, responsiva e fácil de manter.',
-      solution:
-          'Desenvolvi a aplicação em Flutter Web com Riverpod, tema claro/escuro e pipelines no GitHub Actions.',
-      impact: 'Publicado em kainato.github.io/portfolio.',
     ),
     PortfolioProject(
       order: '06',

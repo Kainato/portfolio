@@ -26,7 +26,7 @@ class _ProfileTabsSectionState extends State<ProfileTabsSection>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 4, vsync: this)
+    _tabController = TabController(length: 5, vsync: this)
       ..addListener(_onTabChanged);
   }
 
@@ -61,6 +61,7 @@ class _ProfileTabsSectionState extends State<ProfileTabsSection>
             Tab(text: tr('Meus projetos')),
             Tab(text: tr('Sobre mim')),
             Tab(text: tr('Stack')),
+            Tab(text: tr('Licenças e certificações')),
           ],
         ),
         const SizedBox(height: 20),
@@ -81,7 +82,8 @@ class _ProfileTabsSectionState extends State<ProfileTabsSection>
     0 => const _ExperienceTab(),
     1 => const _ProjectsTab(),
     2 => const _AboutTab(),
-    _ => const _StackTab(),
+    3 => const _StackTab(),
+    _ => const _CertificationsTab(),
   };
 }
 
@@ -264,23 +266,45 @@ class _StackTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      for (var i = 0; i < PortfolioData.skillsCategories.length; i++) ...[
-        _SkillGroup(category: PortfolioData.skillsCategories[i]),
-        if (i != PortfolioData.skillsCategories.length - 1)
-          const SizedBox(height: 14),
-      ],
-      Align(
-        alignment: Alignment.centerLeft,
-        child: TextButton.icon(
-          onPressed: () =>
-              openExternalUrl(context, PortfolioData.certificationsUrl),
-          icon: const Icon(Icons.verified_outlined, size: 18),
-          label: Text(tr('Certificações no LinkedIn')),
-        ),
-      ),
+      for (final entry in const <String, List<String>>{
+        'Mobile': ['Flutter', 'Dart', 'Android e iOS', 'build e publicação nas lojas'],
+        'Web': ['Flutter Web', 'HTML', 'CSS'],
+        'Gerência de estado': ['Riverpod', 'Provider', 'MobX', 'GetX'],
+        'Arquitetura': ['Clean Architecture', 'MVVM', 'MVC', 'SOLID', 'Clean Code'],
+        'Integração': ['APIs REST', 'Dio', 'WebSockets', 'deep links'],
+        'Firebase e BaaS': ['Firebase (Firestore, Realtime Database)', 'Supabase'],
+        'Armazenamento local': ['Hive', 'SharedPreferences'],
+        'Testes': ['Testes unitários', 'Testes de widget'],
+        'Versionamento e CI/CD': ['Git', 'GitHub', 'pull requests', 'code review', 'GitHub Actions', 'Google Play Console', 'App Store Connect'],
+        'Backend': ['PHP', 'Laravel', 'Filament', 'MySQL', 'Docker (básico)'],
+        'IA no desenvolvimento': ['Claude Code', 'Codex', 'revisão e validação de código gerado'],
+        'Ferramentas': ['Android Studio', 'Xcode', 'VS Code', 'Figma', 'Postman', 'Insomnia', 'FlutterFlow'],
+        'Metodologias e gestão': ['Scrum', 'Kanban', 'Jira', 'Trello', 'ClickUp'],
+      }.entries)
+        _TextSkillGroup(title: entry.key, items: entry.value),
     ],
   );
+}
+
+class _TextSkillGroup extends StatelessWidget {
+  const _TextSkillGroup({required this.title, required this.items});
+  final String title;
+  final List<String> items;
+  @override
+  Widget build(BuildContext context) => SizedBox(width: double.infinity, child: Card(margin: const EdgeInsets.only(bottom: 10), child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)), const SizedBox(height: 10), Wrap(alignment: WrapAlignment.start, spacing: 8, runSpacing: 8, children: [for (final item in items) Chip(label: Text(item))])]))));
+}
+
+class _CertificationsTab extends StatelessWidget {
+  const _CertificationsTab();
+  static const courses = <String, List<String>>{
+    'Desenvolvimento e QA': ['Desenvolvimento Android e iOS com Flutter (Udemy, 2025)', 'O Futuro do QA na Era da IA: Como Testar Software na Prática (EBAC, 2024)'],
+    'Inteligência artificial': ['Workshop Claude Code (PM3, 2026)', 'Imersão Inteligência Artificial na Prática (Daxus, 2026)', 'Dados na Prática: Analise um Negócio com IA (EBAC, 2026)', 'IA Escreve. Mas Ela Sabe Contar uma Boa História? (EBAC, 2026)', 'Imersão Dev: Agentes de IA (Alura, 2025)'],
+    'Produto e design': ['Product Manager na Prática: da Ideia à Decisão de Produto (EBAC, 2026)', 'Figma na Prática: Crie seu Primeiro Protótipo do Zero com IA (EBAC, 2026)', 'Sprint Design: Identidade Visual (EBAC, 2026)', 'Design Gráfico: Como Transformar seu Portfólio em Renda (EBAC, 2026)', 'Missão Portfólio Design no Behance (EBAC, 2026)'],
+  };
+  @override
+  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [for (final group in courses.entries) _TextSkillGroup(title: group.key, items: group.value)]);
 }
 
 class _SkillGroup extends StatelessWidget {

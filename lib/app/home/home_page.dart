@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kainato_portfolio/app/home/sections/contact_form_section.dart';
+import 'package:kainato_portfolio/core/utils/kp_launcher.dart';
 import 'package:kainato_portfolio/app/home/sections/profile_header.dart';
 import 'package:kainato_portfolio/app/home/sections/profile_tabs_section.dart';
 import 'package:kainato_portfolio/app/home/sections/share_footer.dart';
@@ -28,7 +28,7 @@ class _HomePageState extends State<HomePage> {
             left: 0,
             right: 0,
             height: 154,
-            child: ColoredBox(color: colors.primary),
+            child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(colors: [colors.primary, colors.primaryContainer], begin: Alignment.topLeft, end: Alignment.bottomRight))),
           ),
           SafeArea(
             child: SelectionArea(
@@ -66,11 +66,9 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Future<void> _openContact() => showDialog<void>(
-    context: context,
-    builder: (_) => const Dialog(child: ContactFormSection()),
-  );
-  }
+  void _openContact() =>
+      openExternalUrl(context, 'mailto:caiocaladaraujo@gmail.com');
+}
 
 class _ProfileToolbar extends StatelessWidget {
   const _ProfileToolbar({required this.onThemeModeChanged});
@@ -87,16 +85,20 @@ class _ProfileToolbar extends StatelessWidget {
           tooltip: tr('Mudar tema'),
           onPressed: () {
             final current = ThemeModeController.instance.mode;
-            final next = current == ThemeMode.dark
-                ? ThemeMode.light
-                : ThemeMode.dark;
+            final next = switch (current) {
+              ThemeMode.system => ThemeMode.light,
+              ThemeMode.light => ThemeMode.dark,
+              ThemeMode.dark => ThemeMode.system,
+            };
             onThemeModeChanged(next);
           },
           color: colors.onPrimary,
           icon: Icon(
-            ThemeModeController.instance.mode == ThemeMode.dark
-                ? Icons.light_mode_outlined
-                : Icons.dark_mode_outlined,
+            switch (ThemeModeController.instance.mode) {
+              ThemeMode.system => Icons.brightness_auto_outlined,
+              ThemeMode.light => Icons.light_mode_outlined,
+              ThemeMode.dark => Icons.dark_mode_outlined,
+            },
           ),
         ),
         PopupMenuButton<AppLanguage>(
