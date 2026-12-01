@@ -14,7 +14,7 @@
     This is a placeholder for base href that will be replaced by the value of
     the `--base-href` argument provided to `flutter build`.
   -->
-    <!-- <base href="$FLUTTER_BASE_HREF"> -->
+    <base href="$FLUTTER_BASE_HREF" />
 
     <meta charset="UTF-8" />
     <meta content="IE=Edge" http-equiv="X-UA-Compatible" />
@@ -49,6 +49,16 @@
     <link rel="manifest" href="manifest.json" />
   </head>
   <body>
+    <script>
+      // The GitHub Pages 404 page carries the requested path through this query.
+      // Restore it before Flutter reads the browser URL.
+      const restoredPath = new URLSearchParams(window.location.search).get('route');
+      if (restoredPath) {
+        const base = new URL(document.querySelector('base').href).pathname.replace(/\/$/, '');
+        const destination = `${base}${restoredPath}`;
+        window.history.replaceState(null, '', destination);
+      }
+    </script>
     <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

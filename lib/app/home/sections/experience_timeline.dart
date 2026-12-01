@@ -72,7 +72,7 @@ class _TimelineItem extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    '${tr(experience.company)} · ${tr(experience.period)} (${tr(experience.duration)})',
+                    '${tr(experience.company)} · ${tr(experience.period)}',
                     style: textTheme.bodySmall?.copyWith(
                       color: colors.onSurfaceVariant,
                     ),

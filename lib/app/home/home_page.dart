@@ -8,7 +8,9 @@ import 'package:kainato_portfolio/core/theme/theme_mode_controller.dart';
 import 'package:kainato_portfolio/widgets/base/scroll_reveal.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({super.key, this.initialTabIndex = 0});
+
+  final int initialTabIndex;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -88,7 +90,9 @@ class _HomePageState extends State<HomePage> {
                         const SizedBox(height: 16),
                         ScrollReveal(
                           key: ValueKey('tabs-${AppLanguageController.instance.language}'),
-                          child: const ProfileTabsSection(),
+                          child: ProfileTabsSection(
+                            initialTabIndex: widget.initialTabIndex,
+                          ),
                         ),
                         const SizedBox(height: 16),
                         ScrollReveal(

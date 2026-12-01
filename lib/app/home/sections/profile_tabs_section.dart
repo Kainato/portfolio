@@ -12,7 +12,9 @@ import 'package:kainato_portfolio/widgets/base/profile_card.dart';
 import '../../../core/localization/app_language.dart';
 
 class ProfileTabsSection extends StatefulWidget {
-  const ProfileTabsSection({super.key});
+  const ProfileTabsSection({super.key, this.initialTabIndex = 0});
+
+  final int initialTabIndex;
 
   @override
   State<ProfileTabsSection> createState() => _ProfileTabsSectionState();
@@ -21,12 +23,17 @@ class ProfileTabsSection extends StatefulWidget {
 class _ProfileTabsSectionState extends State<ProfileTabsSection>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
-  int _selectedTab = 0;
+  late int _selectedTab;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 4, vsync: this)
+    _selectedTab = widget.initialTabIndex.clamp(0, 3).toInt();
+    _tabController = TabController(
+      length: 4,
+      vsync: this,
+      initialIndex: _selectedTab,
+    )
       ..addListener(_onTabChanged);
   }
 
@@ -59,9 +66,9 @@ class _ProfileTabsSectionState extends State<ProfileTabsSection>
           onTap: (index) => setState(() => _selectedTab = index),
           tabs: [
             Tab(text: tr('Experiências')),
-          Tab(text: tr('Meus projetos')),
+            Tab(text: tr('Meus projetos')),
             Tab(text: tr('Stack')),
-          Tab(text: tr('Licenças e certificações')),
+            Tab(text: tr('Licenças e certificações')),
           ],
         ),
         const SizedBox(height: 20),
@@ -104,29 +111,58 @@ class _ProjectsTab extends StatelessWidget {
 class _ExperienceTab extends StatelessWidget {
   const _ExperienceTab();
   @override
-  Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
-    final summary = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(tr(PortfolioData.profile.quote), style: Theme.of(context).textTheme.titleMedium?.copyWith(fontStyle: FontStyle.italic, color: Theme.of(context).colorScheme.primary)),
-      const SizedBox(height: 12),
-      Text(tr(PortfolioData.profile.summary), style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.55)),
-    ]);
-    final educationAndLanguages = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      const EducationSection(), const SizedBox(height: 16), const LanguagesSection(),
-    ]);
-    return box.maxWidth < 760
-        ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            summary,
-            const SizedBox(height: 24),
-            const ExperienceTimeline(),
-            const SizedBox(height: 24),
-            educationAndLanguages,
-          ])
-        : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Expanded(flex: 3, child: ExperienceTimeline()),
-            const SizedBox(width: 28),
-            Expanded(flex: 2, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [summary, const SizedBox(height: 24), educationAndLanguages])),
-          ]);
-  });
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final summary = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            tr(PortfolioData.profile.summary),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(height: 1.55),
+          ),
+        ],
+      );
+      final educationAndLanguages = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const EducationSection(),
+          const SizedBox(height: 16),
+          const LanguagesSection(),
+        ],
+      );
+      return box.maxWidth < 760
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                summary,
+                const SizedBox(height: 24),
+                const ExperienceTimeline(),
+                const SizedBox(height: 24),
+                educationAndLanguages,
+              ],
+            )
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Expanded(flex: 3, child: ExperienceTimeline()),
+                const SizedBox(width: 28),
+                Expanded(
+                  flex: 2,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      summary,
+                      const SizedBox(height: 24),
+                      educationAndLanguages,
+                    ],
+                  ),
+                ),
+              ],
+            );
+    },
+  );
 }
 
 class _ProjectCard extends StatelessWidget {
@@ -253,21 +289,7 @@ class _StackTab extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      for (final entry in const <String, List<String>>{
-        'Mobile': ['Flutter', 'Dart', 'Android e iOS', 'build e publicação nas lojas'],
-        'Web': ['Flutter Web', 'HTML', 'CSS'],
-        'Gerência de estado': ['Riverpod', 'Provider', 'MobX', 'GetX'],
-        'Arquitetura': ['Clean Architecture', 'MVVM', 'MVC', 'SOLID', 'Clean Code'],
-        'Integração': ['APIs REST', 'Dio', 'WebSockets', 'deep links'],
-        'Firebase e BaaS': ['Firebase (Firestore, Realtime Database)', 'Supabase'],
-        'Armazenamento local': ['Hive', 'SharedPreferences'],
-        'Testes': ['Testes unitários', 'Testes de widget'],
-        'Versionamento e CI/CD': ['Git', 'GitHub', 'pull requests', 'code review', 'GitHub Actions', 'Google Play Console', 'App Store Connect'],
-        'Backend': ['PHP', 'Laravel', 'Filament', 'MySQL', 'Docker (básico)'],
-        'IA no desenvolvimento': ['Claude Code', 'Codex', 'revisão e validação de código gerado'],
-        'Ferramentas': ['Android Studio', 'Xcode', 'VS Code', 'Figma', 'Postman', 'Insomnia', 'FlutterFlow'],
-        'Metodologias e gestão': ['Scrum', 'Kanban', 'Jira', 'Trello', 'ClickUp'],
-      }.entries)
+      for (final entry in PortfolioData.stackCategories.entries)
         _TextSkillGroup(title: entry.key, items: entry.value),
     ],
   );
@@ -278,18 +300,65 @@ class _TextSkillGroup extends StatelessWidget {
   final String title;
   final List<String> items;
   @override
-  Widget build(BuildContext context) => SizedBox(width: double.infinity, child: Card(margin: const EdgeInsets.only(bottom: 10), child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(tr(title), style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)), const SizedBox(height: 10), Wrap(alignment: WrapAlignment.start, spacing: 8, runSpacing: 8, children: [for (final item in items) Chip(label: Text(tr(item)))])]))));
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              tr(title),
+              style: Theme.of(
+                context,
+              ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              alignment: WrapAlignment.start,
+              spacing: 8,
+              runSpacing: 8,
+              children: [for (final item in items) Chip(label: Text(tr(item)))],
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 class _CertificationsTab extends StatelessWidget {
   const _CertificationsTab();
   static const courses = <String, List<String>>{
-    'Desenvolvimento e QA': ['Desenvolvimento Android e iOS com Flutter (Udemy, 2025)', 'O Futuro do QA na Era da IA: Como Testar Software na Prática (EBAC, 2024)'],
-    'Inteligência artificial': ['Workshop Claude Code (PM3, 2026)', 'Imersão Inteligência Artificial na Prática (Daxus, 2026)', 'Dados na Prática: Analise um Negócio com IA (EBAC, 2026)', 'IA Escreve. Mas Ela Sabe Contar uma Boa História? (EBAC, 2026)', 'Imersão Dev: Agentes de IA (Alura, 2025)'],
-    'Produto e design': ['Product Manager na Prática: da Ideia à Decisão de Produto (EBAC, 2026)', 'Figma na Prática: Crie seu Primeiro Protótipo do Zero com IA (EBAC, 2026)', 'Sprint Design: Identidade Visual (EBAC, 2026)', 'Design Gráfico: Como Transformar seu Portfólio em Renda (EBAC, 2026)', 'Missão Portfólio Design no Behance (EBAC, 2026)'],
+    'Desenvolvimento e QA': [
+      'Desenvolvimento Android e iOS com Flutter (Udemy, 2025)',
+      'O Futuro do QA na Era da IA: Como Testar Software na Prática (EBAC, 2024)',
+    ],
+    'Inteligência artificial': [
+      'Workshop Claude Code (PM3, 2026)',
+      'Imersão Inteligência Artificial na Prática (Daxus, 2026)',
+      'Dados na Prática: Analise um Negócio com IA (EBAC, 2026)',
+      'IA Escreve. Mas Ela Sabe Contar uma Boa História? (EBAC, 2026)',
+      'Imersão Dev: Agentes de IA (Alura, 2025)',
+    ],
+    'Produto e design': [
+      'Product Manager na Prática: da Ideia à Decisão de Produto (EBAC, 2026)',
+      'Figma na Prática: Crie seu Primeiro Protótipo do Zero com IA (EBAC, 2026)',
+      'Sprint Design: Identidade Visual (EBAC, 2026)',
+      'Design Gráfico: Como Transformar seu Portfólio em Renda (EBAC, 2026)',
+      'Missão Portfólio Design no Behance (EBAC, 2026)',
+    ],
   };
   @override
-  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [for (final group in courses.entries) _TextSkillGroup(title: group.key, items: group.value)]);
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      for (final group in courses.entries)
+        _TextSkillGroup(title: group.key, items: group.value),
+    ],
+  );
 }
 
 class _Tag extends StatelessWidget {

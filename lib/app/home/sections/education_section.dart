@@ -23,7 +23,9 @@ class EducationSection extends StatelessWidget {
           ),
           const SizedBox(height: 3),
           Text(
-            '${tr(PortfolioData.education[i].institution)} · ${tr('Início em')} ${PortfolioData.education[i].startYear}',
+            '${tr(PortfolioData.education[i].institution)} · '
+            '${PortfolioData.education[i].startYear}–${PortfolioData.education[i].endYear} · '
+            '${tr(PortfolioData.education[i].status)}',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),

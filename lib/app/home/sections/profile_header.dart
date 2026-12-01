@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kainato_portfolio/core/data/portfolio_data.dart';
 import 'package:kainato_portfolio/core/data/contact_link.dart';
+import 'package:kainato_portfolio/app/shared/widgets/metric_card.dart';
 import 'package:kainato_portfolio/core/utils/kp_launcher.dart';
 import 'package:kainato_portfolio/widgets/base/profile_card.dart';
 
@@ -44,7 +45,10 @@ class ProfileHeader extends StatelessWidget {
             _ProfileChip(
               icon: Icons.location_on_outlined,
               label: tr(PortfolioData.profile.location),
-              onTap: () => openExternalUrl(context, 'https://maps.google.com/?q=${Uri.encodeComponent(PortfolioData.profile.location)}'),
+              onTap: () => openExternalUrl(
+                context,
+                'https://maps.google.com/?q=${Uri.encodeComponent(PortfolioData.profile.location)}',
+              ),
             ),
             _ProfileChip(
               icon: Icons.verified_outlined,
@@ -68,10 +72,16 @@ class ProfileHeader extends StatelessWidget {
             for (final link in ContactLink.contactLinks)
               _ProfileChip(
                 icon: link.icon,
-                label: '${tr(link.type == ContactLinkType.phone ? 'WhatsApp' : link.label)}: ${link.value}',
+                label:
+                    '${tr(link.type == ContactLinkType.phone ? 'WhatsApp' : link.label)}: ${link.value}',
                 onTap: () => openExternalUrl(context, link.url),
               ),
-            _ProfileChip(icon: Icons.language, label: '${tr('Portfólio')}: kainato.github.io/portfolio', onTap: () => openExternalUrl(context, PortfolioData.profile.website)),
+            _ProfileChip(
+              icon: Icons.language,
+              label: '${tr('Portfólio')}: kainato.github.io/portfolio',
+              onTap: () =>
+                  openExternalUrl(context, PortfolioData.profile.website),
+            ),
           ],
         ),
       ],
@@ -88,7 +98,7 @@ class ProfileHeader extends StatelessWidget {
             children: [
               Semantics(
                 image: true,
-                label: tr('Foto de Caio “Kainato” Calado'),
+                label: tr('Foto de Caio Calado de Araújo'),
                 child: CircleAvatar(
                   radius: 43,
                   backgroundColor: colors.primaryContainer,
@@ -109,6 +119,29 @@ class ProfileHeader extends StatelessWidget {
             const SizedBox(height: 18),
             _ProfileActions(onContactTap: onContactTap, horizontal: true),
           ],
+          const SizedBox(height: 16),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              const spacing = 8.0;
+              final columns = constraints.maxWidth >= 760 ? 5 : 2;
+              final cardWidth =
+                  (constraints.maxWidth - spacing * (columns - 1)) / columns;
+              return Wrap(
+                spacing: spacing,
+                runSpacing: spacing,
+                children: [
+                  for (final metric in PortfolioData.topMetrics)
+                    SizedBox(
+                      width: cardWidth,
+                      child: MetricCard(
+                        value: tr(metric.value),
+                        label: tr(metric.label),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
         ],
       ),
     );
@@ -135,28 +168,28 @@ class _ProfileChip extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(20),
       child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-      decoration: BoxDecoration(
-        color: highlighted ? colors.primary : colors.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            icon,
-            size: 13,
-            color: highlighted ? colors.onPrimary : colors.onSurfaceVariant,
-          ),
-          const SizedBox(width: 4),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+        decoration: BoxDecoration(
+          color: highlighted ? colors.primary : colors.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              size: 13,
               color: highlighted ? colors.onPrimary : colors.onSurfaceVariant,
             ),
-          ),
-        ],
-      ),
+            const SizedBox(width: 4),
+            Text(
+              label,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: highlighted ? colors.onPrimary : colors.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Redirecting…</title>
+    <script>
+      // Preserve a GitHub Pages project-site path and send it through the app shell.
+      const base = '/portfolio/';
+      const requestedPath = window.location.pathname.startsWith(base)
+        ? window.location.pathname.slice(base.length)
+        : window.location.pathname.replace(/^\//, '');
+      const route = `/${requestedPath}${window.location.search}${window.location.hash}`;
+      window.location.replace(`${base}?route=${encodeURIComponent(route)}`);
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to the portfolio…</p>
+  </body>
+</html>

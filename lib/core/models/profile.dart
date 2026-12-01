@@ -11,7 +11,6 @@ class Profile {
     required this.summary,
     required this.resumeAsset,
     required this.shareTitle,
-    required this.quote,
   });
 
   final String name;
@@ -25,5 +24,4 @@ class Profile {
   final String summary;
   final String resumeAsset;
   final String shareTitle;
-  final String quote;
 }

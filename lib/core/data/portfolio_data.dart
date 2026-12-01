@@ -1,223 +1,188 @@
-import 'package:flutter/material.dart';
-
 import '../models/education.dart';
 import '../models/experience.dart';
 import '../models/language.dart';
+import '../models/portfolio_metric.dart';
 import '../models/portfolio_project.dart';
 import '../models/profile.dart';
-import '../models/skill.dart';
-import '../models/skill_category.dart';
 
-/// Fonte central de dados usados pelas telas do projeto.
-///
-/// Essas informações são utilizadas para popular as diferentes seções do aplicativo e raramente precisam ser alteradas, apenas quando há atualizações relevantes no portfólio ou nos dados pessoais do desenvolvedor.
-///
-/// Parâmetros: esta classe de dados não recebe parâmetros.
+/// CV-backed content used by the portfolio sections.
 abstract final class PortfolioData {
-  static const String certificationsUrl =
-      'https://www.linkedin.com/in/kainato/details/certifications/';
   static const Profile profile = Profile(
     name: 'Caio Calado de Araújo',
-    role: 'Desenvolvedor de software',
-    location: 'Jaboatão dos Guararapes, PE',
+    role: 'Desenvolvedor Flutter',
+    location: 'Jaboatão dos Guararapes - PE',
     availability: 'Disponível',
-    workPreference: 'Aceita remoto',
+    workPreference: 'Remoto e híbrido',
     email: 'caiocaladaraujo@gmail.com',
     phone: '+55 (81) 99211-3718',
     website: 'https://kainato.github.io/portfolio',
     summary:
-        'Desenvolvedor Flutter com mais de 6 anos entregando apps Android, iOS e Web em produção para redes de clínicas de saúde, com mais de 5 mil downloads na Google Play e uso diário em 9 unidades clínicas. Propus e conduzi a reestruturação da arquitetura de um app clínico antes do lançamento, liderei um time de 4 a 6 pessoas como Gerente de Projetos de TI e mentorei desenvolvedores júnior e estagiários. Stack: Flutter/Dart, Riverpod, Provider, MobX, GetX, Clean Architecture, Dio e APIs REST, Firebase, testes unitários e de widget e CI/CD com GitHub Actions, além de backend com Laravel. Uso desenvolvimento assistido por IA (Claude Code e Codex) com revisão crítica e validação do código gerado.',
+        'Desenvolvedor Flutter com mais de 6 anos entregando apps Android, iOS e Web em produção para redes de clínicas de saúde, com mais de 5 mil downloads na Google Play e uso diário em 9 unidades clínicas. Liderei um time de 4 a 6 pessoas como Gerente de Projetos de TI e, antes disso, sem cargo de liderança, propus e conduzi a reestruturação da arquitetura de um app clínico antes do lançamento. Comunico decisões técnicas para públicos do júnior à diretoria e atuo na mentoria de desenvolvedores. Stack: Flutter/Dart, Riverpod, MobX, Clean Architecture, APIs REST, Firebase, testes unitários e de widget e CI/CD com GitHub Actions.',
     resumeAsset: 'assets/home/curriculo_caio_calado.pdf',
-    shareTitle: 'Perfil de Caio “Kainato” Calado',
-    quote: '“A arte de fazer o complexo parecer fácil no primeiro clique.”',
+    shareTitle: 'Perfil de Caio Calado de Araújo',
   );
+
+  static const List<PortfolioMetric> topMetrics = [
+    PortfolioMetric(value: '6+', label: 'anos com Flutter'),
+    PortfolioMetric(value: '5 mil+', label: 'downloads na Google Play'),
+    PortfolioMetric(value: '9', label: 'unidades clínicas'),
+    PortfolioMetric(value: '4 a 6', label: 'pessoas lideradas'),
+    PortfolioMetric(
+      value: '1 semana → < 5 min',
+      label: 'para gerar relatórios',
+    ),
+  ];
 
   static const List<Education> education = [
     Education(
       course: 'Análise e Desenvolvimento de Sistemas',
-      institution: 'Universidade Tiradentes',
-      startYear: 2022,
+      institution: 'UNIT',
+      startYear: 2024,
+      endYear: 2025,
+      status: 'incompleto',
     ),
     Education(
       course: 'Ciência da Computação',
-      institution: 'CESAR School',
+      institution: 'Cesar School',
       startYear: 2020,
+      endYear: 2021,
+      status: 'incompleto',
     ),
   ];
 
   static const List<Language> languages = [
     Language(name: 'Português', level: 'Nativo'),
-    Language(name: 'Inglês', level: 'Intermediário'),
+    Language(name: 'Inglês', level: 'Intermediário (B1)'),
     Language(name: 'Espanhol', level: 'Básico'),
   ];
+
+  static const Map<String, List<String>> stackCategories = {
+    'Mobile': [
+      'Flutter',
+      'Dart',
+      'Android e iOS',
+      'build',
+      'configuração nativa',
+      'publicação nas lojas',
+    ],
+    'Web': ['Flutter Web', 'HTML', 'CSS'],
+    'Gerência de estado': ['Riverpod', 'Provider', 'MobX', 'GetX'],
+    'Arquitetura': ['Clean Architecture', 'MVVM', 'MVC', 'SOLID', 'Clean Code'],
+    'Integração': ['APIs REST', 'Dio', 'WebSockets', 'deep links'],
+    'Firebase e BaaS': ['Firebase (Firestore, Realtime Database)', 'Supabase'],
+    'Armazenamento local': ['Hive', 'SharedPreferences'],
+    'Testes': ['testes unitários', 'testes de widget'],
+    'Versionamento': ['Git', 'GitHub', 'pull requests', 'code review'],
+    'CI/CD e publicação': [
+      'GitHub Actions',
+      'Google Play Console',
+      'App Store Connect',
+    ],
+    'Backend': ['PHP', 'Laravel', 'Filament', 'MySQL', 'Docker (básico)'],
+    'IA no desenvolvimento': [
+      'Claude Code',
+      'Codex',
+      'revisão e validação do código gerado',
+    ],
+    'Ferramentas': [
+      'Android Studio',
+      'Xcode',
+      'VS Code',
+      'Figma',
+      'Postman',
+      'Insomnia',
+      'FlutterFlow',
+    ],
+    'Metodologias e gestão': ['Scrum', 'Kanban', 'Jira', 'Trello', 'ClickUp'],
+  };
 
   static const List<String> profileSkills = [
     'Flutter',
     'Dart',
+    'Android e iOS',
+    'Flutter Web',
+    'HTML',
+    'CSS',
+    'Riverpod',
+    'Provider',
+    'MobX',
+    'GetX',
+    'Clean Architecture',
+    'MVVM',
+    'MVC',
+    'SOLID',
+    'Clean Code',
+    'APIs REST',
+    'Dio',
+    'WebSockets',
+    'deep links',
+    'Firebase (Firestore, Realtime Database)',
+    'Supabase',
+    'Hive',
+    'SharedPreferences',
+    'Git',
+    'GitHub',
+    'pull requests',
+    'code review',
+    'GitHub Actions',
+    'Google Play Console',
+    'App Store Connect',
     'PHP',
     'Laravel',
     'Filament',
-    'React',
-    'Docusaurus',
-    'Android',
-    'iOS',
-    'Web',
-    'Clean Architecture',
-    'APIs REST',
-  ];
-
-  static const List<SkillCategory> skillsCategories = [
-    SkillCategory(
-      name: 'Mobile & Frontend',
-      description: 'Desenvolvimento multiplataforma e interfaces modernas',
-      icon: Icons.phone_iphone_rounded,
-      skills: [
-        Skill(
-          name: 'Flutter',
-          color: Color(0xFF02569B),
-          url: 'https://flutter.dev',
-        ),
-        Skill(name: 'Dart', color: Color(0xFF0175C2), url: 'https://dart.dev'),
-        Skill(
-          name: 'Provider',
-          color: Color(0xFF13B9FD),
-          url: 'https://pub.dev/packages/provider',
-        ),
-        Skill(
-          name: 'MobX',
-          color: Color(0xFFFF9955),
-          url: 'https://pub.dev/packages/mobx',
-        ),
-        Skill(
-          name: 'GetX',
-          color: Color(0xFF8A2BE2),
-          url: 'https://pub.dev/packages/get',
-        ),
-        Skill(
-          name: 'Riverpod',
-          color: Color(0xFF1565C0),
-          url: 'https://riverpod.dev',
-        ),
-        Skill(name: 'Android & iOS', color: Color(0xFF3DDC84)),
-        Skill(name: 'Flutter Web', color: Color(0xFF02569B)),
-      ],
-    ),
-    SkillCategory(
-      name: 'Backend & Dashboards',
-      description: 'Servidores, APIs e painéis administrativos',
-      icon: Icons.storage_rounded,
-      skills: [
-        Skill(name: 'Clean Architecture', color: Color(0xFF455A64)),
-        Skill(name: 'MVVM', color: Color(0xFF607D8B)),
-        Skill(name: 'SOLID & Clean Code', color: Color(0xFF546E7A)),
-        Skill(
-          name: 'Laravel',
-          color: Color(0xFFFF2D20),
-          url: 'https://laravel.com',
-        ),
-        Skill(
-          name: 'Filament',
-          color: Color(0xFFE38A01),
-          url: 'https://filamentphp.com',
-        ),
-        Skill(
-          name: 'PHP',
-          color: Color(0xFF777BB4),
-          url: 'https://www.php.net',
-        ),
-        Skill(
-          name: 'REST API',
-          color: Color(0xFF6A1B9A),
-          url: 'https://restfulapi.net',
-        ),
-        Skill(
-          name: 'MySQL',
-          color: Color(0xFF00758F),
-          url: 'https://www.mysql.com',
-        ),
-      ],
-    ),
-    SkillCategory(
-      name: 'Dados & Cloud',
-      description: 'Armazenamento, autenticação e infraestrutura em nuvem',
-      icon: Icons.cloud_rounded,
-      skills: [
-        Skill(
-          name: 'Firebase',
-          color: Color(0xFFFFCA28),
-          onColor: Colors.black,
-          url: 'https://firebase.google.com',
-        ),
-        Skill(
-          name: 'Supabase',
-          color: Color(0xFF3ECF8E),
-          onColor: Colors.black,
-          url: 'https://supabase.com',
-        ),
-      ],
-    ),
-    SkillCategory(
-      name: 'Publicação & Ferramentas',
-      description: 'Versionamento, CI/CD e ferramentas de desenvolvimento',
-      icon: Icons.construction_rounded,
-      skills: [
-        Skill(
-          name: 'Git',
-          color: Color(0xFFF05032),
-          url: 'https://git-scm.com',
-        ),
-        Skill(
-          name: 'GitHub',
-          color: Color(0xFF333333),
-          url: 'https://github.com',
-        ),
-        Skill(
-          name: 'Figma',
-          color: Color(0xFFF24E1E),
-          url: 'https://www.figma.com',
-        ),
-        Skill(name: 'Testes unitários e de widget', color: Color(0xFF00897B)),
-        Skill(
-          name: 'GitHub Actions',
-          color: Color(0xFF333333),
-          url: 'https://github.com/features/actions',
-        ),
-      ],
-    ),
+    'MySQL',
+    'Docker (básico)',
+    'Claude Code',
+    'Codex',
+    'Android Studio',
+    'Xcode',
+    'VS Code',
+    'Figma',
+    'Postman',
+    'Insomnia',
+    'FlutterFlow',
+    'Scrum',
+    'Kanban',
+    'Jira',
+    'Trello',
+    'ClickUp',
   ];
 
   static const List<Experience> experiences = [
     Experience(
+      role: 'Desenvolvedor Flutter',
+      company: 'Projetos independentes',
+      period: '06/2026 – atual',
+      description:
+          'Desenvolvi o Anti-UX Quest, jogo em Flutter com 12 fases, Clean Architecture por feature e publicado na Web. Desenvolvi meu portfólio em Flutter Web com Riverpod e tema claro/escuro. Automatizei builds e publicações com pipelines de CI/CD no GitHub Actions, aplicando testes unitários e expandindo a cobertura com testes de widget. Uso Claude Code e Codex com revisão crítica e validação do código gerado.',
+    ),
+    Experience(
+      role: 'Desenvolvedor de Software',
+      company: 'Amigo Tech / Clínica Mundos',
+      period: '07/2025 – 05/2026',
+      description:
+          'Evoluí os apps Flutter Mundos Mobile e Mundos Portaria (GetX e Dio), entregando anamneses integradas ao registro de evoluções terapêuticas, usadas em 9 unidades. Implementei deep links (App Links no Android e Universal Links no iOS) para conectar os apps mobile ao ecossistema TeaTech. Colaborei na implantação do TeaTech, que unificou 3 sistemas legados e substituiu processos em papel em 9 unidades, com mais de 3.000 perfis ativos e relatórios reduzidos de cerca de 1 semana para menos de 5 minutos. Desenvolvi views Blade e consultas SQL em MySQL, trabalhando com Docker, e introduzi testes unitários e code review via pull requests.',
+    ),
+    Experience(
       role: 'Gerente de Projetos de TI',
       company: 'Amigo Tech / Clínica Mundos',
-      period: '07/2025 até 05/2026',
-      duration: '10 meses',
+      period: '11/2024 – 07/2025',
       description:
-          'Liderei o planejamento, o escopo e a entrega dos projetos de desenvolvimento Flutter Mundos Portaria e Mundos Mobile para a rede de clínicas. Desenvolvi o app Mundos Portaria, automatizando a consulta das listas diárias de pacientes e o registro de status de atendimento (chegada, recepção, falta e pendência). Implementei fluxos de autenticação e de registro de evoluções terapêuticas no Mundos Mobile, aplicativo de uso diário nas unidades.',
-    ),
-    Experience(
-      role: 'Desenvolvedor de Software',
-      company: 'Amigo Tech / Clínica Mundos',
-      period: '11/2024 até 05/2026',
-      duration: '1 ano e 6 meses',
-      description:
-          'Colaborei e desenvolvi o TeaTech, plataforma web unificada em Laravel e Filament que substituiu processos em papel por uma solução digital usada em 9 unidades, com mais de 3.000 perfis ativos. Reduzi o tempo de geração de relatórios financeiros e terapêuticos de cerca de uma semana para menos de 5 minutos com a implementação do TeaTech. Realizei manutenções evolutivas e corretivas nos apps Flutter Mundos Mobile e Mundos Portaria, criando a funcionalidade de anamneses integrada ao registro de evoluções terapêuticas.',
-    ),
-    Experience(
-      role: 'Desenvolvedor de Software',
-      company: 'TiTa Therapy',
-      period: '11/2021 até 11/2024',
-      duration: '3 anos',
-      description:
-          'Desenvolvi soluções em Flutter para uma plataforma clínica voltada ao atendimento de pessoas autistas, atuando no frontend e na integração com APIs REST. Implementei formulários complexos com regras avançadas de validação para evoluções terapêuticas, anamneses, prontuários, PDIs e planejamentos de terapia. Estruturei as operações iniciais de cadastro e manutenção de registros com Dart, Provider e MobX, em colaboração com equipes multidisciplinares.',
+          'Desenvolvi o app Flutter Mundos Portaria para automatizar a consulta das listas diárias de pacientes e o registro de status de atendimento. Entreguei fluxos de autenticação com sessão persistida via SharedPreferences e de registro de evoluções terapêuticas no Mundos Mobile. Liderei planejamento, escopo e entrega dos projetos Flutter de um time de 4 a 6 pessoas, com Scrum e Kanban no Jira. Apliquei práticas Lean que aceleraram as entregas e trouxeram mais previsibilidade aos prazos, e mentorei um desenvolvedor júnior em Flutter, arquitetura e boas práticas.',
     ),
     Experience(
       role: 'Programador de Sistemas da Informação',
       company: 'TiTa Therapy',
-      period: '02/2020 até 11/2024',
-      duration: '4 anos e 9 meses',
+      period: '11/2021 – 11/2024',
       description:
-          'Conduzi a reescrita da lógica, do frontend e da arquitetura do sistema completo, eliminando dívidas técnicas e estruturando fluxos de UI/UX utilizados até hoje. Desenvolvi, mantive e publiquei aplicações multiplataforma (Android, iOS e web) para cerca de 10 clínicas, com mais de 2.000 usuários ativos, reduzindo o tempo de geração de relatórios de 2 semanas para 1 dia. Estabeleci rotinas de versionamento com entregas quinzenais cadenciadas de novas funcionalidades e correções, e implementei formulários complexos para fluxos clínicos.',
+          'Sem cargo de liderança, propus à diretoria e conduzi a reestruturação da lógica, do frontend e da arquitetura do app Flutter com MVVM, MobX e Provider antes do lançamento. Criei um design system no Figma que segue em uso e prototipei telas no FlutterFlow para validação com a gestão. Desenvolvi e publiquei apps Android, iOS e Web para cerca de 10 clínicas e mais de 2.000 usuários ativos, reduzindo relatórios de 2 semanas para 1 dia; o app segue na Google Play com mais de 5 mil downloads. Implantei releases quinzenais, mentorei estagiário e novos desenvolvedores, fiz code review e implementei notificações com Firebase Cloud Messaging e persistência local com Hive e SharedPreferences.',
+    ),
+    Experience(
+      role: 'Desenvolvedor de Software',
+      company: 'TiTa Therapy',
+      period: '02/2020 – 11/2021',
+      description:
+          'Desenvolvi telas e fluxos Flutter para uma plataforma clínica voltada ao atendimento de pessoas autistas, integrando APIs REST via Dio com tratamento de erros e estados de falha. Estruturei operações de cadastro e manutenção de registros com Dart, Provider e MobX, e implementei formulários para evoluções terapêuticas, anamneses, prontuários, PDIs e planejamentos de terapia.',
     ),
   ];
 
@@ -225,49 +190,65 @@ abstract final class PortfolioData {
     PortfolioProject(
       order: '1',
       title: 'Anti-UX Quest',
-      subtitle: 'Jogo Flutter com 12 fases publicado para Web.',
-      stack: 'Flutter • Dart • Clean Architecture',
+      subtitle: 'Jogo Flutter com 12 fases, publicado na Web.',
+      stack: 'Flutter • Dart • Clean Architecture • Web',
       description:
-          'Jogo independente estruturado por feature em camadas de domínio, dados e apresentação, com build publicado na Web.',
-      tags: ['Flutter', 'Dart', 'Clean Architecture', 'Flutter Web'],
-      challenge:
-          'Criar um jogo completo com escopo organizado e estrutura preparada para evoluir por fases.',
+          'Jogo em Flutter com 12 fases, organizado em Clean Architecture por feature e publicado na Web.',
+      tags: ['Flutter', 'Dart', 'Clean Architecture', 'Web'],
       solution:
-          'Implementei 12 fases em Flutter, organizando cada feature com separação entre domínio, dados e apresentação.',
+          'Estruturei o jogo em Clean Architecture por feature, com 12 fases em Flutter.',
       impact: 'Jogo publicado na Web com 12 fases.',
     ),
     PortfolioProject(
       order: '2',
-      title: 'Dart Lab',
+      title: 'Ecossistema Mundos / TeaTech',
       subtitle:
-          'Laboratório de programação dedicado a algoritmos, estruturas de dados e performance em Dart.',
-      stack: 'Dart • Algoritmos • Estruturas de dados',
+          'Apps Mundos Mobile e Mundos Portaria conectados à plataforma TeaTech.',
+      stack: 'Flutter • GetX • Dio • Laravel • Filament • MySQL • Docker',
       description:
-          'Ambiente de pesquisa e prática em engenharia de software no ecossistema Dart, com '
-          'implementações de algoritmos avançados e estruturas de dados otimizadas.',
-      url: 'https://github.com/Kainato/dart_lab',
+          'Evoluí os apps Mundos Mobile e Mundos Portaria e colaborei na plataforma web TeaTech, conectando fluxos mobile ao registro de evoluções terapêuticas e aos processos das unidades.',
+      tags: [
+        'Flutter',
+        'GetX',
+        'Dio',
+        'Laravel',
+        'Filament',
+        'MySQL',
+        'Docker',
+        'deep links',
+      ],
+      challenge:
+          'Unificar 3 sistemas legados, substituir processos em papel e conectar os apps mobile à plataforma web.',
+      solution:
+          'Evoluí Mundos Mobile e Mundos Portaria, integrei anamneses ao registro de evoluções terapêuticas e colaborei na implantação do TeaTech com Laravel e Filament.',
+      impact:
+          'TeaTech unificou 3 sistemas e substituiu processos em papel em 9 unidades, com mais de 3.000 perfis ativos. Relatórios passaram de cerca de 1 semana para menos de 5 minutos.',
     ),
     PortfolioProject(
       order: '3',
-      title: 'Bibliotech',
+      title: 'TiTa Therapy',
       subtitle:
-          'Plataforma de documentação técnica que organiza cursos, aprendizados e boas práticas.',
-      stack: 'Docusaurus • React • Markdown • Vercel',
+          'Apps Android, iOS e Web para plataforma clínica usada em cerca de 10 clínicas.',
+      stack: 'Flutter • MVVM • MobX • Provider • Firebase • Hive',
       description:
-          'Documentação escalável publicada em produção para catalogar cursos, aprendizados, '
-          'notas de desenvolvimento e boas práticas. O versionamento segue conceitos de GitOps.',
-      url: 'https://bibliotech-three.vercel.app/',
-    ),
-    PortfolioProject(
-      order: '4',
-      title: 'Este portfólio',
-      subtitle:
-          'Portfólio profissional responsivo que reúne trajetória, projetos e métricas de impacto.',
-      stack: 'Flutter Web • HTML/CSS • Git • GitHub Pages',
-      description:
-          'Aplicação web responsiva desenvolvida para centralizar o histórico profissional, os '
-          'projetos e seus resultados, com publicação contínua via GitHub Pages.',
-      url: 'https://github.com/Kainato/kainato_portfolio',
+          'Desenvolvi, mantive e publiquei aplicações Android, iOS e Web para cerca de 10 clínicas, com mais de 2.000 usuários ativos.',
+      tags: [
+        'Flutter',
+        'Dart',
+        'MVVM',
+        'MobX',
+        'Provider',
+        'Dio',
+        'Firebase Cloud Messaging',
+        'Hive',
+        'SharedPreferences',
+      ],
+      challenge:
+          'Desenvolver fluxos e formulários para evoluções terapêuticas, anamneses, prontuários, PDIs e planejamentos de terapia.',
+      solution:
+          'Propus e conduzi a reestruturação da arquitetura Flutter com MVVM, MobX e Provider antes do lançamento, criei um design system no Figma e implementei persistência local e notificações push.',
+      impact:
+          'Apps publicados para cerca de 10 clínicas e mais de 2.000 usuários ativos; relatórios de 2 semanas para 1 dia; mais de 5 mil downloads na Google Play.',
     ),
   ];
 }
