@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>Caio Calado (Kainato) | Senior Flutter Developer</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.tech-grid-bg{background-color:#0f131c;background-image:linear-gradient(to right,rgba(60,73,76,0.15) 1px,transparent 1px),linear-gradient(to bottom,rgba(60,73,76,0.15) 1px,transparent 1px);background-size:32px 32px;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface-variant":"#31353e","secondary-fixed-dim":"#98da27","on-secondary":"#213600","on-primary":"#00363e","error":"#ffb4ab","inverse-on-surface":"#2c3039","error-container":"#93000a","inverse-primary":"#006877","tertiary-fixed-dim":"#7bd0ff","surface-container":"#1c2028","on-primary-fixed-variant":"#004e5a","outline":"#859397","outline-variant":"#3c494c","tertiary":"#b6e2ff","on-background":"#dfe2ee","on-error":"#690005","on-primary-fixed":"#001f25","surface-container-highest":"#31353e","on-secondary-fixed":"#121f00","on-secondary-container":"#304b00","on-tertiary-fixed-variant":"#004c69","primary-fixed":"#a2eeff","surface-container-low":"#181c24","on-secondary-fixed-variant":"#334f00","surface-dim":"#0f131c","secondary-fixed":"#b2f746","tertiary-fixed":"#c4e7ff","secondary":"#9ddf2e","surface-container-lowest":"#0a0e16","on-primary-container":"#005763","primary":"#8aebff","primary-fixed-dim":"#2fd9f4","on-surface":"#dfe2ee","inverse-surface":"#dfe2ee","on-error-container":"#ffdad6","on-tertiary-fixed":"#001e2c","background":"#0f131c","surface-bright":"#353942","surface":"#0f131c","on-surface-variant":"#bbc9cd","surface-tint":"#2fd9f4","on-tertiary-container":"#005574","secondary-container":"#83c300","surface-container-high":"#262a33","on-tertiary":"#00354a","primary-container":"#22d3ee","tertiary-container":"#68cbff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"3rem","space-lg":"1.5rem","space-xl":"2.5rem","space-xs":"0.25rem","gutter":"1.5rem","gutter-mobile":"1rem","space-sm":"0.5rem","space-md":"1rem","margin-mobile":"1.25rem"},"fontFamily":{"headline-xl-mobile":["Space Grotesk"],"headline-lg-mobile":["Space Grotesk"],"label-code":["JetBrains Mono"],"body-sm":["Inter"],"headline-md":["Space Grotesk"],"headline-sm":["Space Grotesk"],"body-lg":["Inter"],"code-lg":["JetBrains Mono"],"headline-xl":["Space Grotesk"],"body-md":["Inter"],"headline-lg":["Space Grotesk"],"code-sm":["JetBrains Mono"]},"fontSize":{"headline-xl-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-code":["11px",{"lineHeight":"16px","letterSpacing":"0.08em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"code-lg":["14px",{"lineHeight":"22px","fontWeight":"500"}],"headline-xl":["48px",{"lineHeight":"56px","letterSpacing":"-0.03em","fontWeight":"700"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.025em","fontWeight":"700"}],"code-sm":["12px",{"lineHeight":"18px","letterSpacing":"0.02em","fontWeight":"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface tech-grid-bg min-h-screen selection:bg-primary selection:text-on-primary"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-dim/85 backdrop-blur-xl border-b border-outline-variant/40"><div class="h-16 max-w-7xl mx-auto px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-xs font-code-lg text-code-lg tracking-tight text-on-surface group" data-path="projects" href="#"><span class="text-primary font-bold">~</span><span class="font-semibold group-hover:text-primary transition-colors">kainato</span><span class="inline-block w-2 h-4 bg-primary-container animate-pulse ml-0.5"></span></a><div class="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-container-low border border-secondary/30"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span></span><span class="font-label-code text-label-code text-secondary uppercase">Available for hire</span></div></div><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-primary border-b-2 border-primary"><a aria-current="page" class="font-code-sm py-1 transition-colors text-primary border-b-2 border-primary" data-path="projects" href="#">Projects</a><a class="font-code-sm text-code-sm text-on-surface-variant hover:text-on-surface py-1 transition-colors" data-path="experience" href="#">Experience</a><a class="font-code-sm text-code-sm text-on-surface-variant hover:text-on-surface py-1 transition-colors" data-path="about" href="#">About</a><a class="font-code-sm text-code-sm text-on-surface-variant hover:text-on-surface py-1 transition-colors" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-sm"><div class="flex items-center bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-0.5 font-label-code text-label-code"><button class="px-2 py-1 rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button">PT</button><span class="text-outline-variant">/</span><button class="px-2 py-1 rounded bg-surface-container-high text-primary font-bold shadow-sm" type="button">EN</button></div><button aria-label="Toggle theme" class="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface-variant hover:text-primary hover:border-primary/40 transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">dark_mode</span></button><a class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary-container text-on-primary-container font-code-sm text-code-sm font-semibold hover:bg-primary transition-all shadow-[0_0_15px_rgba(34,211,238,0.25)]" data-path="contact" href="#"><span class="material-symbols-outlined text-[16px]">terminal</span><span>Hire Me</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16"><div class="flex flex-col w-full">
+<div class="max-w-7xl mx-auto w-full px-gutter-mobile md:px-gutter py-space-md md:py-space-xl flex flex-col gap-space-xl">
+<!-- BREADCRUMB & HEADER -->
+<header class="flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<a class="group inline-flex items-center gap-2 font-code-sm text-code-sm text-outline hover:text-primary transition-colors" data-path="projects" href="#">
+<span class="material-symbols-outlined text-[16px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+<span class="text-primary font-bold">~</span>
+<span class="text-on-surface-variant group-hover:text-primary">projects</span>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface">tita-therapy</span>
+</a>
+<!-- Availability / Status Pill -->
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-secondary/30 shadow-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+<span class="font-label-code text-label-code text-secondary tracking-wider uppercase">Shipped to Production (Android · iOS · Web)</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-2">
+<div class="flex items-baseline gap-3 flex-wrap">
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-bold">
+            TiTa Therapy
+          </h1>
+<span class="font-label-code text-label-code px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">[v2.4.0-prod]</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+          Cross-platform pediatric ABA therapy system deployed across ~10 clinical centers, completely re-architected 6 weeks prior to multi-store public release.
+        </p>
+</div>
+</header>
+<!-- HERO SECTION: CTAs + DUAL DEVICE PREVIEW (MOBILE + BROWSER) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+<!-- Left Column: Context Brief & Actions -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container border border-outline-variant/40 flex flex-col gap-space-sm shadow-md">
+<span class="font-label-code text-label-code text-primary uppercase tracking-widest">// rescue-summary</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Zero Data Loss in High-Stress Clinical Scenarios</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Rescued an unstable launch-candidate code base plagued by state leaks, unhandled offline transitions, and tightly-coupled widgets. Implemented reactive state pipelines and resilient dual-tier offline queues.
+          </p>
+<div class="pt-2 flex flex-col gap-2">
+<div class="flex items-center justify-between text-body-sm text-outline font-label-code">
+<span>DEPLOY TARGETS</span>
+<span class="text-on-surface">10 Clinics / 3 Stores</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-outline font-label-code">
+<span>CODEBASE STATUS</span>
+<span class="text-secondary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 99.94% Crash-free
+              </span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap sm:flex-nowrap gap-space-sm">
+<a class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-primary-container text-on-primary-container font-code-sm text-code-sm font-semibold hover:bg-primary transition-all shadow-[0_0_20px_rgba(34,211,238,0.25)] group" href="https://play.google.com" rel="noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">shop</span>
+<span>Google Play</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 transition-transform">open_in_new</span>
+</a>
+<a class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant/60 text-on-surface hover:text-primary hover:border-primary/50 transition-all font-code-sm text-code-sm" href="https://github.com" rel="noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+<span>GitHub Spec</span>
+</a>
+</div>
+</div>
+<!-- Right Column: Visual Mockup Showcase (Phone + Desktop Browser side-by-side) -->
+<div class="lg:col-span-8 flex flex-col md:flex-row items-center justify-center gap-space-md p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant/30 overflow-hidden relative">
+<div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-primary/5 blur-3xl pointer-events-none"></div>
+<!-- Smartphone Mockup -->
+<div class="w-full max-w-[280px] shrink-0 rounded-[28px] bg-surface-container-highest p-2.5 border border-outline-variant/60 shadow-2xl relative">
+<!-- Speaker Notch & Sensor -->
+<div class="flex justify-center items-center gap-1.5 mb-2">
+<div class="w-10 h-1.5 rounded-full bg-surface-variant"></div>
+<div class="w-2 h-2 rounded-full bg-surface-variant"></div>
+</div>
+<!-- Phone Screen Container -->
+<div class="rounded-[20px] bg-surface-container-lowest border border-outline-variant/40 p-3 flex flex-col gap-3 font-code-sm overflow-hidden text-on-surface">
+<!-- App Bar Mockup -->
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[14px]">psychology</span>
+<span class="font-headline-sm text-[12px] font-bold">TiTa // Session</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-secondary/10 text-secondary text-[10px] font-label-code">OFFLINE QUEUE (2)</span>
+</div>
+<!-- Patient Info Strip -->
+<div class="p-2 rounded-lg bg-surface-container flex items-center justify-between">
+<div>
+<p class="text-[12px] font-bold text-on-surface">Patient #4092</p>
+<p class="text-[10px] text-outline">Protocol: Mand Training</p>
+</div>
+<div class="flex items-center gap-1 text-primary font-bold text-[13px]">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+<span>14:28</span>
+</div>
+</div>
+<!-- Trials Counter Matrix -->
+<div class="grid grid-cols-2 gap-2">
+<div class="p-2 rounded-lg bg-surface-container-low border border-primary/20 flex flex-col items-center">
+<span class="text-[10px] text-outline">SUCCESSFUL</span>
+<span class="text-headline-md text-[20px] text-primary font-bold mt-1">18</span>
+<span class="text-[9px] text-secondary">+4 from last run</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-low border border-outline-variant/40 flex flex-col items-center">
+<span class="text-[10px] text-outline">PROMPTED</span>
+<span class="text-headline-md text-[20px] text-on-surface-variant font-bold mt-1">05</span>
+<span class="text-[9px] text-outline">-2 target band</span>
+</div>
+</div>
+<!-- Active Form Field -->
+<div class="p-2 rounded-lg bg-surface-container-high border border-outline-variant/50 text-[11px] flex flex-col gap-1">
+<span class="text-primary font-semibold">// Clinical Observation</span>
+<p class="text-on-surface-variant text-[10px] leading-tight">Spontaneous vocal request achieved with zero tactile latency during reinforcement step 3.</p>
+</div>
+<button class="w-full py-2 rounded-lg bg-secondary text-on-secondary font-bold text-[11px] flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">done_all</span> Commit Trial
+            </button>
+</div>
+</div>
+<!-- Desktop Browser Mockup Frame -->
+<div class="w-full min-w-0 flex-1 rounded-xl bg-surface-container-low border border-outline-variant/60 shadow-xl overflow-hidden flex flex-col">
+<!-- Window Controls Bar -->
+<div class="flex items-center justify-between px-3 py-2 bg-surface-container-lowest border-b border-outline-variant/40">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-error inline-block"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-0.5 rounded-md bg-surface-container font-label-code text-[11px] text-on-surface-variant truncate max-w-xs border border-outline-variant/30">
+<span class="material-symbols-outlined text-[12px] text-secondary">lock</span>
+<span class="truncate">tita-portal.health/clinic/dashboard</span>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<span class="material-symbols-outlined text-[14px]">sync</span>
+</div>
+</div>
+<!-- Browser Body: Clinic Dashboard -->
+<div class="p-4 flex flex-col gap-3 font-code-sm bg-surface-container">
+<div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/20 pb-2">
+<div>
+<div class="text-[11px] font-label-code text-outline uppercase">// CLINIC DASHBOARD // REGION LATAM</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Behavioral Velocity Trends</h3>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">LIVE WEBSOCKET: CONNECTED</span>
+</div>
+</div>
+<!-- Mini Visual SVG Sparkline Chart -->
+<div class="p-3 rounded-lg bg-surface-container-lowest border border-outline-variant/30 flex flex-col gap-2">
+<div class="flex items-center justify-between text-[11px]">
+<span class="text-on-surface-variant">Trial Retention Index (Weekly Aggregate)</span>
+<span class="text-primary font-bold">+28.4% efficiency</span>
+</div>
+<!-- SVG Line Graph with Area Gradient Fill -->
+<svg class="w-full h-24 text-primary" fill="none" preserveaspectratio="none" viewbox="0 0 400 90">
+<defs>
+<lineargradient id="cyanGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#22D3EE" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#22D3EE" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<path d="M0 70 Q 50 65, 100 50 T 200 42 T 300 25 T 400 12 L 400 90 L 0 90 Z" fill="url(#cyanGradient)"></path>
+<path d="M0 70 Q 50 65, 100 50 T 200 42 T 300 25 T 400 12" stroke="#22D3EE" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Reference nodes -->
+<circle cx="100" cy="50" fill="#22D3EE" r="3"></circle>
+<circle cx="200" cy="42" fill="#22D3EE" r="3"></circle>
+<circle cx="300" cy="25" fill="#9ddf2e" r="3"></circle>
+<circle cx="400" cy="12" fill="#22D3EE" r="3.5" stroke="#0B0F17" stroke-width="1.5"></circle>
+</svg>
+<div class="flex justify-between text-[9px] text-outline font-label-code">
+<span>WEEK 01 (BASELINE)</span>
+<span>WEEK 04</span>
+<span>WEEK 08</span>
+<span>WEEK 12 (OPTIMIZED)</span>
+</div>
+</div>
+<!-- Mini Clinical Notes Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+<div class="p-2 rounded bg-surface-container-high border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface">Dr. Mendez, BCBA</span>
+<span class="text-secondary font-label-code text-[10px]">SYNCED · 3m ago</span>
+</div>
+<div class="p-2 rounded bg-surface-container-high border border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface">Diagnostic Intake #102</span>
+<span class="text-primary font-label-code text-[10px]">REPORT EXPORTED</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- INFO META ROW (4 CARDS) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container border border-outline-variant/40 flex flex-col gap-1 shadow-sm">
+<span class="font-label-code text-label-code text-outline uppercase">// ROLE</span>
+<p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Software Dev → Systems Programmer</p>
+<span class="text-body-sm text-primary font-code-sm">Promoted during codebase rescue</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container border border-outline-variant/40 flex flex-col gap-1 shadow-sm">
+<span class="font-label-code text-label-code text-outline uppercase">// PERIOD</span>
+<p class="font-headline-sm text-headline-sm text-on-surface font-semibold">2020 – 2024</p>
+<span class="text-body-sm text-on-surface-variant font-code-sm">4 years multi-version delivery</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container border border-outline-variant/40 flex flex-col gap-1 shadow-sm">
+<span class="font-label-code text-label-code text-outline uppercase">// PLATFORMS</span>
+<p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Android · iOS · Web</p>
+<span class="text-body-sm text-secondary font-code-sm">Single Flutter responsive repo</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container border border-outline-variant/40 flex flex-col gap-1 shadow-sm">
+<span class="font-label-code text-label-code text-outline uppercase">// CORE STACK</span>
+<p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Flutter, MobX, Hive</p>
+<span class="text-body-sm text-on-surface-variant font-code-sm">Provider, Firebase Firestore, Fastlane</span>
+</div>
+</section>
+<!-- THE CHALLENGE -->
+<section class="flex flex-col gap-space-md p-space-lg rounded-xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code text-primary uppercase tracking-widest">// the challenge</span>
+<span class="h-px flex-1 bg-outline-variant/30"></span>
+</div>
+<div class="flex flex-col gap-space-sm max-w-4xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold">
+          Inherited Architectural Fragility on the Eve of Clinical Launch
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Six weeks before clinical trials across regional therapy centers, the inherited application state was unmaintainable. Business calculations, Firebase reads, and view rendering lived directly inside stateful widgets. A single network interruption inside clinic basement therapy rooms would null-pointer crash active trial collections, permanently corrupting clinical records for children on the autism spectrum.
+        </p>
+</div>
+<!-- Vulnerability breakdown metrics -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mt-2">
+<div class="p-4 rounded-xl bg-surface-container border border-error/20 flex flex-col gap-2">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<span class="font-label-code text-label-code uppercase font-bold">Unchecked Coupling</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Widgets held direct references to mutable data classes, causing catastrophic re-render cascades and frame drops under high-frequency tap sequences.</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container border border-error/20 flex flex-col gap-2">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined text-[18px]">wifi_off</span>
+<span class="font-label-code text-label-code uppercase font-bold">Zero Offline Resilience</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Uncommitted therapist assessments were saved strictly in transient memory. Loss of 4G/Wi-Fi during behavioral prompts destroyed diagnostic trial sets.</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container border border-error/20 flex flex-col gap-2">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined text-[18px]">speed</span>
+<span class="font-label-code text-label-code uppercase font-bold">Latency Choke points</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Every tap triggered unbatched write operations over cloud databases, exceeding read/write quotas within 30 minutes of peak morning therapy sessions.</p>
+</div>
+</div>
+</section>
+<!-- KEY DECISIONS -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code text-primary uppercase tracking-widest">// key decisions</span>
+<span class="h-px flex-1 bg-outline-variant/30"></span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Decision Card 1 -->
+<div class="p-space-lg rounded-xl bg-surface-container border border-outline-variant/40 hover:border-primary/40 transition-colors flex flex-col justify-between gap-space-md group">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/20">ARCH-DECISION-01</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">account_tree</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">MVVM with MobX + Provider</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Proposed and presented an architectural overhaul directly to stakeholders and non-technical board members without holding a formal title. Decoupled UI widgets from state mutation using observable stores, computed properties, and explicit actions.
+            </p>
+</div>
+<div class="pt-3 border-t border-outline-variant/30 font-label-code text-[11px] text-outline flex items-center justify-between">
+<span>IMPACT</span>
+<span class="text-secondary font-bold">100% UI / State Decoupling</span>
+</div>
+</div>
+<!-- Decision Card 2 -->
+<div class="p-space-lg rounded-xl bg-surface-container border border-outline-variant/40 hover:border-primary/40 transition-colors flex flex-col justify-between gap-space-md group">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/20">ARCH-DECISION-02</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">palette</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Design System in Figma</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Authored a complete token-based component library bridging clinical psychology leads and engineers. Standardized accessible high-contrast touch targets, color scales for autistic stimulus control, and responsive web/tablet layout breakpoints.
+            </p>
+</div>
+<div class="pt-3 border-t border-outline-variant/30 font-label-code text-[11px] text-outline flex items-center justify-between">
+<span>STATUS</span>
+<span class="text-primary font-bold">Actively in use across org</span>
+</div>
+</div>
+<!-- Decision Card 3 -->
+<div class="p-space-lg rounded-xl bg-surface-container border border-outline-variant/40 hover:border-primary/40 transition-colors flex flex-col justify-between gap-space-md group">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/20">ARCH-DECISION-03</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">save</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Offline-Safe Forms</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Engineered a resilient dual-layer caching subsystem combining fast Hive binary key-value boxes with persistent write-ahead synchronization journals. Guaranteed zero therapy data loss during deep clinic signal cutouts.
+            </p>
+</div>
+<div class="pt-3 border-t border-outline-variant/30 font-label-code text-[11px] text-outline flex items-center justify-between">
+<span>RESILIENCE</span>
+<span class="text-secondary font-bold">Zero lost clinical trials</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ARCHITECTURE DIAGRAM SECTION -->
+<section class="flex flex-col gap-space-md p-space-lg rounded-xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code text-primary uppercase tracking-widest">// architecture</span>
+<span class="font-label-code text-label-code text-outline">// reactive decoupled pipeline</span>
+</div>
+<span class="font-label-code text-label-code text-on-surface-variant">FLUTTER ENGINE // CLEAN ARCHITECTURE REFRACT</span>
+</div>
+<!-- Visual Clean Pipeline Schematic -->
+<div class="flex flex-col items-center gap-3 w-full py-4 max-w-4xl mx-auto">
+<!-- Layer 1 -->
+<div class="w-full p-4 rounded-xl bg-surface-container border border-outline-variant/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-code-sm">L1</div>
+<div>
+<div class="font-headline-sm text-[16px] text-on-surface font-semibold">Presentation / View Layer</div>
+<p class="font-code-sm text-[12px] text-outline">Flutter Widgets · Responsive Scaffold · Custom Gesture Canvas · Micro-Animations</p>
+</div>
+</div>
+<div class="flex gap-1.5 flex-wrap">
+<span class="font-label-code text-[10px] px-2 py-0.5 rounded bg-surface-container-highest text-primary">StatelessWidget</span>
+<span class="font-label-code text-[10px] px-2 py-0.5 rounded bg-surface-container-highest text-on-surface">Observer</span>
+</div>
+</div>
+<!-- Connector Arrow -->
+<div class="flex flex-col items-center text-primary/70">
+<span class="font-label-code text-[11px] tracking-widest text-outline">ACTIONS &amp; EVENT DISPATCH</span>
+<span class="material-symbols-outlined text-[20px] -mt-1 text-primary">arrow_downward</span>
+</div>
+<!-- Layer 2 -->
+<div class="w-full p-4 rounded-xl bg-surface-container border border-primary/30 shadow-[0_0_15px_rgba(34,211,238,0.08)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold text-code-sm">L2</div>
+<div>
+<div class="font-headline-sm text-[16px] text-primary font-semibold">ViewModel &amp; State Orchestration</div>
+<p class="font-code-sm text-[12px] text-on-surface-variant">MobX Observable Stores · Computed State Derived Values · Provider DI</p>
+</div>
+</div>
+<div class="flex gap-1.5 flex-wrap">
+<span class="font-label-code text-[10px] px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-semibold">@observable</span>
+<span class="font-label-code text-[10px] px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-semibold">@action</span>
+</div>
+</div>
+<!-- Connector Arrow -->
+<div class="flex flex-col items-center text-primary/70">
+<span class="font-label-code text-[11px] tracking-widest text-outline">INTERACTORS &amp; REPOSITORIES</span>
+<span class="material-symbols-outlined text-[20px] -mt-1 text-primary">arrow_downward</span>
+</div>
+<!-- Layer 3 -->
+<div class="w-full p-4 rounded-xl bg-surface-container border border-outline-variant/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-code-sm">L3</div>
+<div>
+<div class="font-headline-sm text-[16px] text-on-surface font-semibold">Domain &amp; Use-Case Contracts</div>
+<p class="font-code-sm text-[12px] text-outline">Clean Architecture Interactors · Cache Invalidation Policies · Data Transformations</p>
+</div>
+</div>
+<div class="flex gap-1.5 flex-wrap">
+<span class="font-label-code text-[10px] px-2 py-0.5 rounded bg-surface-container-highest text-on-surface">Pure Dart</span>
+<span class="font-label-code text-[10px] px-2 py-0.5 rounded bg-surface-container-highest text-secondary">Zero Framework Deps</span>
+</div>
+</div>
+<!-- Bifurcated Connector -->
+<div class="flex flex-col items-center text-primary/70">
+<span class="font-label-code text-[11px] tracking-widest text-outline">FALLBACK DISPATCH / SYNC BUS</span>
+<span class="material-symbols-outlined text-[20px] -mt-1 text-primary">call_split</span>
+</div>
+<!-- Layer 4: Storage Bifurcation -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md w-full">
+<div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/50 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-[14px] text-primary font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">cloud_sync</span> Remote Data Provider
+              </span>
+<span class="font-label-code text-[10px] text-outline">ONLINE PASS</span>
+</div>
+<p class="font-code-sm text-[12px] text-on-surface-variant">Cloud Firestore distributed collections + Cloud Functions for automated pediatric assessment compiling.</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-lowest border border-secondary/30 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-[14px] text-secondary font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">database</span> Local Offline Box Engine
+              </span>
+<span class="font-label-code text-[10px] text-secondary font-bold">OFFLINE BUFFER</span>
+</div>
+<p class="font-code-sm text-[12px] text-on-surface-variant">Hive Binary Key-Value Store with write-ahead persistent transaction journals for guaranteed offline reconciliation.</p>
+</div>
+</div>
+</div>
+<!-- Takeaway Note -->
+<div class="p-4 rounded-lg bg-surface-container-lowest border border-outline-variant/30 flex items-start gap-3 mt-2">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">terminal</span>
+<div class="text-body-sm text-on-surface-variant">
+<strong class="text-on-surface">Architectural Outcome:</strong> Strict decoupling eliminated race conditions caused by rapid physical interactions during tantrums or sensory overload testing, decreasing app state desynchronization crashes to zero.
+        </div>
+</div>
+</section>
+<!-- RESULTS -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code text-primary uppercase tracking-widest">// results</span>
+<span class="h-px flex-1 bg-outline-variant/30"></span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Metric 1 -->
+<div class="p-space-lg rounded-xl bg-surface-container border border-outline-variant/40 flex flex-col justify-between gap-space-md shadow-sm">
+<div class="flex flex-col gap-1">
+<span class="font-label-code text-label-code text-outline">// ADOPTION</span>
+<div class="font-headline-xl text-[42px] leading-tight text-primary font-bold">5k+</div>
+<p class="font-headline-sm text-[16px] text-on-surface font-semibold">Store Downloads</p>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Organic clinical team adoption across Google Play Store &amp; Apple App Store.</p>
+</div>
+<!-- Metric 2 -->
+<div class="p-space-lg rounded-xl bg-surface-container border border-outline-variant/40 flex flex-col justify-between gap-space-md shadow-sm">
+<div class="flex flex-col gap-1">
+<span class="font-label-code text-label-code text-secondary">// CONCURRENCY</span>
+<div class="font-headline-xl text-[42px] leading-tight text-secondary font-bold">2,000+</div>
+<p class="font-headline-sm text-[16px] text-on-surface font-semibold">Active Daily Users</p>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Certified behavioral therapists, clinic supervisors, and neurodevelopmental pediatricians.</p>
+</div>
+<!-- Metric 3 -->
+<div class="p-space-lg rounded-xl bg-surface-container border border-outline-variant/40 flex flex-col justify-between gap-space-md shadow-sm">
+<div class="flex flex-col gap-1">
+<span class="font-label-code text-label-code text-primary">// CYCLE COMPRESSION</span>
+<div class="font-headline-xl text-[42px] leading-tight text-primary font-bold">2w → 1d</div>
+<p class="font-headline-sm text-[16px] text-on-surface font-semibold">Clinical Report Cycles</p>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Compressed turnaround time for official insurance-grade diagnostic clinical evaluations from 14 days to under 24 hours.</p>
+</div>
+<!-- Metric 4 -->
+<div class="p-space-lg rounded-xl bg-surface-container border border-outline-variant/40 flex flex-col justify-between gap-space-md shadow-sm">
+<div class="flex flex-col gap-1">
+<span class="font-label-code text-label-code text-on-surface-variant">// VELOCITY</span>
+<div class="font-headline-xl text-[42px] leading-tight text-on-surface font-bold">Biweekly</div>
+<p class="font-headline-sm text-[16px] text-on-surface font-semibold">Dual-Store Releases</p>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Predictable release cadence enabled by custom Fastlane lanes and automated multi-platform CI/CD scripts.</p>
+</div>
+</div>
+</section>
+<!-- DELIVERY TIMELINE -->
+<section class="flex flex-col gap-space-md p-space-lg rounded-xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code text-primary uppercase tracking-widest">// delivery</span>
+<span class="h-px flex-1 bg-outline-variant/30"></span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md relative">
+<!-- Milestone 1 -->
+<div class="flex flex-col gap-2 p-3 rounded-lg bg-surface-container border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code text-primary font-bold">STAGE 01</span>
+<span class="material-symbols-outlined text-[16px] text-outline">tune</span>
+</div>
+<h4 class="font-headline-sm text-[15px] text-on-surface font-semibold">Prototypes in FlutterFlow</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Rapid visual validation of ergonomic tap sizes and session timers conducted in direct observation with clinic therapists.
+          </p>
+</div>
+<!-- Milestone 2 -->
+<div class="flex flex-col gap-2 p-3 rounded-lg bg-surface-container border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code text-primary font-bold">STAGE 02</span>
+<span class="material-symbols-outlined text-[16px] text-outline">code_blocks</span>
+</div>
+<h4 class="font-headline-sm text-[15px] text-on-surface font-semibold">Production Dev</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Replaced prototype code with native Flutter codebase using MobX reactive stores, Hive offline persistence, and typed API clients.
+          </p>
+</div>
+<!-- Milestone 3 -->
+<div class="flex flex-col gap-2 p-3 rounded-lg bg-surface-container border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code text-secondary font-bold">STAGE 03</span>
+<span class="material-symbols-outlined text-[16px] text-outline">rocket_launch</span>
+</div>
+<h4 class="font-headline-sm text-[15px] text-on-surface font-semibold">Release Pipeline</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Configured Fastlane and GitHub Actions matrix targeting automated TestFlight distributions and Play Console Internal testing tracks.
+          </p>
+</div>
+<!-- Milestone 4 -->
+<div class="flex flex-col gap-2 p-3 rounded-lg bg-surface-container border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<span class="font-label-code text-label-code text-primary font-bold">STAGE 04</span>
+<span class="material-symbols-outlined text-[16px] text-outline">notifications_active</span>
+</div>
+<h4 class="font-headline-sm text-[15px] text-on-surface font-semibold">FCM Push Subsystem</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Architected low-latency Firebase Cloud Messaging for urgent multi-therapist updates, emergency handoffs, and synchronized patient notes.
+          </p>
+</div>
+</div>
+</section>
+<!-- PROJECT NAVIGATION FOOTER -->
+<nav class="pt-space-md border-t border-outline-variant/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-space-md">
+<!-- Previous Project -->
+<a class="group flex items-center gap-3 p-4 rounded-xl bg-surface-container border border-outline-variant/40 hover:border-primary/40 transition-colors" data-path="projects" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[24px]">west</span>
+<div class="flex flex-col">
+<span class="font-label-code text-[11px] text-outline uppercase">// PREVIOUS ARTIFACT</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-primary transition-colors">Anti-UX Quest</span>
+</div>
+</a>
+<!-- Next Project Prominent Card CTA -->
+<a class="group flex items-center justify-between gap-4 p-space-md rounded-xl bg-surface-container-high border border-primary/30 hover:border-primary transition-all shadow-[0_0_25px_rgba(34,211,238,0.1)] flex-1 max-w-xl" data-path="projects" href="#">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-[11px] text-primary uppercase">// NEXT ARTIFACT</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold group-hover:text-primary transition-colors truncate">
+            Mundos Ecosystem →
+          </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+            Unified 3 legacy clinical systems into a synchronized Flutter tablet &amp; mobile platform.
+          </p>
+</div>
+<div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">east</span>
+</div>
+</a>
+</nav>
+</div>
+</div></main><footer class="w-full bg-surface-container-lowest border-t border-outline-variant/40 mt-space-xl"><div class="max-w-7xl mx-auto px-gutter py-space-lg"><div class="grid grid-cols-1 md:grid-cols-3 gap-space-md items-center"><div class="flex flex-col gap-1"><div class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">flutter</span><span>Built with Flutter Web</span><span class="text-outline-variant">·</span><a class="text-on-surface hover:text-primary underline decoration-outline-variant underline-offset-4 transition-colors" href="https://github.com/kainato" rel="noreferrer" target="_blank">source on GitHub</a></div><p class="font-body-sm text-body-sm text-outline">© 2025 Caio Calado (Kainato). All rights reserved.</p></div><div class="flex md:justify-center items-center gap-space-md"><a class="flex items-center gap-1.5 font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors" href="https://github.com" rel="noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">code</span><span>GitHub</span></a><a class="flex items-center gap-1.5 font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors" href="https://linkedin.com" rel="noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">share</span><span>LinkedIn</span></a><a class="flex items-center gap-1.5 font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors" href="mailto:caio@kainato.dev"><span class="material-symbols-outlined text-[16px]">alternate_email</span><span>caio@kainato.dev</span></a></div><div class="flex md:justify-end items-center"><div class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-surface-container border border-outline-variant/30 font-label-code text-label-code text-on-surface-variant"><span class="inline-block w-1.5 h-1.5 rounded-full bg-primary"></span><span>LATENCY: 24ms</span><span class="text-outline-variant">|</span><span class="text-primary">v3.2.0</span></div></div></div></div></footer></body></html>
