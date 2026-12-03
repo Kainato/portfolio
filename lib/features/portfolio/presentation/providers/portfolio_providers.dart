@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,12 +8,7 @@ import '../../data/cv_repository.dart';
 import '../../domain/entities/cv_profile.dart';
 
 /// Available tabs/sections in the Aincrad HUD portfolio.
-enum HudSection {
-  profile,
-  quests,
-  projects,
-  skills,
-}
+enum HudSection { profile, quests, projects, skills }
 
 class ThemeModeNotifier extends Notifier<ThemeMode> {
   @override
@@ -28,7 +25,13 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
 
 class LocaleNotifier extends Notifier<AppLocale> {
   @override
-  AppLocale build() => AppLocale.pt;
+  AppLocale build() {
+    final locales = PlatformDispatcher.instance.locales;
+    final locale = locales.isNotEmpty ? locales.first : null;
+    if (locale == null) return AppLocale.pt;
+    if (locale.languageCode.toLowerCase() == 'en') return AppLocale.en;
+    return AppLocale.pt;
+  }
 
   void setLocale(AppLocale locale) {
     state = locale;
@@ -44,16 +47,18 @@ class SelectedSectionNotifier extends Notifier<HudSection> {
   }
 }
 
-final themeModeProvider =
-    NotifierProvider<ThemeModeNotifier, ThemeMode>(ThemeModeNotifier.new);
+final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(
+  ThemeModeNotifier.new,
+);
 
-final localeProvider =
-    NotifierProvider<LocaleNotifier, AppLocale>(LocaleNotifier.new);
+final localeProvider = NotifierProvider<LocaleNotifier, AppLocale>(
+  LocaleNotifier.new,
+);
 
 final selectedSectionProvider =
     NotifierProvider<SelectedSectionNotifier, HudSection>(
-  SelectedSectionNotifier.new,
-);
+      SelectedSectionNotifier.new,
+    );
 
 final cvRepositoryProvider = Provider<CvRepository>((ref) {
   return CvRepository();
