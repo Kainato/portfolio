@@ -15,7 +15,7 @@ class KainatoPortfolioApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Caio Calado — Aincrad HUD Portfolio',
+      title: 'Caio Calado — Portfolio',
       debugShowCheckedModeBanner: false,
       theme: HudTheme.light,
       darkTheme: HudTheme.dark,
