@@ -4,6 +4,7 @@ import 'package:kainato_portfolio/core/localization/app_locale.dart';
 import 'package:kainato_portfolio/core/theme/hud_theme.dart';
 import 'package:kainato_portfolio/core/theme/hud_tokens.dart';
 import 'package:kainato_portfolio/features/portfolio/domain/entities/cv_profile.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/providers/portfolio_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/preferences_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/widgets/hud_cards.dart';
 
@@ -21,7 +22,10 @@ class ProfilePanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.hudColors;
     final text = context.hudText;
-    final strings = HudStrings(ref.watch(localeProvider));
+    final strings = HudStrings(
+      ref.watch(localeProvider),
+      ref.watch(cvEnTranslationsProvider),
+    );
 
     final titleStyle = text.titleLg.copyWith(color: colors.primary);
     final stackCategory = profile.technicalSkills.firstWhere(

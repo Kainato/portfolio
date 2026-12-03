@@ -14,6 +14,12 @@ final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
 const _themeModeKey = 'theme_mode';
 const _localeKey = 'locale';
 
+bool isDarkFor(ThemeMode mode, Brightness platformBrightness) => switch (mode) {
+  ThemeMode.dark => true,
+  ThemeMode.light => false,
+  ThemeMode.system => platformBrightness == Brightness.dark,
+};
+
 class ThemeModeNotifier extends Notifier<ThemeMode> {
   @override
   ThemeMode build() {
@@ -25,7 +31,11 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
   }
 
   void toggle() {
-    setMode(state == ThemeMode.light ? ThemeMode.dark : ThemeMode.light);
+    final isDark = isDarkFor(
+      state,
+      PlatformDispatcher.instance.platformBrightness,
+    );
+    setMode(isDark ? ThemeMode.light : ThemeMode.dark);
   }
 
   void setMode(ThemeMode mode) {

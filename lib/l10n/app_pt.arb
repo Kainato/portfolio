@@ -52,5 +52,13 @@
   "portfolioLinkLabel": "Portfólio",
   "phoneLinkLabel": "Telefone",
   "activeQuestLabel": "ACTIVE QUEST",
-  "questClearedLabel": "QUEST CLEARED"
+  "questClearedLabel": "QUEST CLEARED",
+  "cvLoadError": "Falha ao carregar o CV: {error}",
+  "@cvLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
 }

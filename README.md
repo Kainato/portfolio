@@ -61,8 +61,6 @@ flutter test
 flutter build web --release --base-href /portfolio/
 ```
 
-Para atualizar a versão publicada pelo GitHub Pages, copie o conteúdo de `build/web/` para `docs/`.
-
 ## 📬 Contato
 
 - GitHub: [@Kainato](https://github.com/Kainato)

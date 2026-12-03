@@ -331,6 +331,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'QUEST CLEARED'**
   String get questClearedLabel;
+
+  /// No description provided for @cvLoadError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falha ao carregar o CV: {error}'**
+  String cvLoadError(String error);
 }
 
 class _AppLocalizationsDelegate

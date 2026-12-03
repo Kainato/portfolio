@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Typography scale matching the HTML Tailwind config:
 /// - Rajdhani for display & headline tokens
@@ -46,105 +45,120 @@ class HudTypography extends ThemeExtension<HudTypography> {
     required Color onSurfaceVariant,
   }) {
     return HudTypography(
-      displayLg: GoogleFonts.rajdhani(
+      displayLg: TextStyle(
+        fontFamily: 'Rajdhani',
         fontSize: 44,
         height: 48 / 44,
         letterSpacing: -0.5,
         fontWeight: FontWeight.w700,
         color: onSurface,
       ),
-      displayLgMobile: GoogleFonts.rajdhani(
+      displayLgMobile: TextStyle(
+        fontFamily: 'Rajdhani',
         fontSize: 30,
         height: 34 / 30,
         letterSpacing: -0.25,
         fontWeight: FontWeight.w700,
         color: onSurface,
       ),
-      headlineLg: GoogleFonts.rajdhani(
+      headlineLg: TextStyle(
+        fontFamily: 'Rajdhani',
         fontSize: 32,
         height: 36 / 32,
         letterSpacing: 0,
         fontWeight: FontWeight.w700,
         color: onSurface,
       ),
-      headlineLgMobile: GoogleFonts.rajdhani(
+      headlineLgMobile: TextStyle(
+        fontFamily: 'Rajdhani',
         fontSize: 24,
         height: 28 / 24,
         letterSpacing: 0,
         fontWeight: FontWeight.w700,
         color: onSurface,
       ),
-      headlineMd: GoogleFonts.rajdhani(
+      headlineMd: TextStyle(
+        fontFamily: 'Rajdhani',
         fontSize: 22,
         height: 28 / 22,
         letterSpacing: 0.25,
         fontWeight: FontWeight.w600,
         color: onSurface,
       ),
-      titleLg: GoogleFonts.rajdhani(
+      titleLg: TextStyle(
+        fontFamily: 'Rajdhani',
         fontSize: 18,
         height: 24 / 18,
         letterSpacing: 0.25,
         fontWeight: FontWeight.w700,
         color: onSurface,
       ),
-      titleMd: GoogleFonts.inter(
+      titleMd: TextStyle(
+        fontFamily: 'Inter',
         fontSize: 16,
         height: 22 / 16,
         letterSpacing: 0,
         fontWeight: FontWeight.w600,
         color: onSurface,
       ),
-      bodyLg: GoogleFonts.inter(
+      bodyLg: TextStyle(
+        fontFamily: 'Inter',
         fontSize: 16,
         height: 24 / 16,
         letterSpacing: 0,
         fontWeight: FontWeight.w400,
         color: onSurfaceVariant,
       ),
-      bodyMd: GoogleFonts.inter(
+      bodyMd: TextStyle(
+        fontFamily: 'Inter',
         fontSize: 14,
         height: 21 / 14,
         letterSpacing: 0,
         fontWeight: FontWeight.w400,
         color: onSurfaceVariant,
       ),
-      bodySm: GoogleFonts.inter(
+      bodySm: TextStyle(
+        fontFamily: 'Inter',
         fontSize: 12,
         height: 18 / 12,
         letterSpacing: 0.1,
         fontWeight: FontWeight.w400,
         color: onSurfaceVariant,
       ),
-      labelLg: GoogleFonts.inter(
+      labelLg: TextStyle(
+        fontFamily: 'Inter',
         fontSize: 14,
         height: 20 / 14,
         letterSpacing: 0.1,
         fontWeight: FontWeight.w600,
         color: onSurface,
       ),
-      labelMd: GoogleFonts.inter(
+      labelMd: TextStyle(
+        fontFamily: 'Inter',
         fontSize: 12,
         height: 16 / 12,
         letterSpacing: 0.25,
         fontWeight: FontWeight.w600,
         color: onSurface,
       ),
-      labelSm: GoogleFonts.inter(
+      labelSm: TextStyle(
+        fontFamily: 'Inter',
         fontSize: 11,
         height: 14 / 11,
         letterSpacing: 0.4,
         fontWeight: FontWeight.w600,
         color: onSurface,
       ),
-      monoMd: GoogleFonts.jetBrainsMono(
+      monoMd: TextStyle(
+        fontFamily: 'JetBrainsMono',
         fontSize: 13,
         height: 18 / 13,
         letterSpacing: 0,
         fontWeight: FontWeight.w500,
         color: onSurfaceVariant,
       ),
-      monoSm: GoogleFonts.jetBrainsMono(
+      monoSm: TextStyle(
+        fontFamily: 'JetBrainsMono',
         fontSize: 11,
         height: 16 / 11,
         letterSpacing: 0.25,
@@ -196,11 +210,17 @@ class HudTypography extends ThemeExtension<HudTypography> {
     if (other is! HudTypography) return this;
     return HudTypography(
       displayLg: TextStyle.lerp(displayLg, other.displayLg, t)!,
-      displayLgMobile:
-          TextStyle.lerp(displayLgMobile, other.displayLgMobile, t)!,
+      displayLgMobile: TextStyle.lerp(
+        displayLgMobile,
+        other.displayLgMobile,
+        t,
+      )!,
       headlineLg: TextStyle.lerp(headlineLg, other.headlineLg, t)!,
-      headlineLgMobile:
-          TextStyle.lerp(headlineLgMobile, other.headlineLgMobile, t)!,
+      headlineLgMobile: TextStyle.lerp(
+        headlineLgMobile,
+        other.headlineLgMobile,
+        t,
+      )!,
       headlineMd: TextStyle.lerp(headlineMd, other.headlineMd, t)!,
       titleLg: TextStyle.lerp(titleLg, other.titleLg, t)!,
       titleMd: TextStyle.lerp(titleMd, other.titleMd, t)!,

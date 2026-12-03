@@ -5,7 +5,9 @@ import 'package:kainato_portfolio/core/localization/app_locale.dart';
 import 'package:kainato_portfolio/core/theme/hud_theme.dart';
 import 'package:kainato_portfolio/core/theme/hud_tokens.dart';
 import 'package:kainato_portfolio/features/portfolio/domain/entities/cv_profile.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/providers/portfolio_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/preferences_providers.dart';
+import 'package:url_launcher/link.dart';
 
 class HudPill extends StatelessWidget {
   const HudPill({super.key, required this.text});
@@ -62,7 +64,10 @@ class HeroDossierCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.hudColors;
     final text = context.hudText;
-    final strings = HudStrings(ref.watch(localeProvider));
+    final strings = HudStrings(
+      ref.watch(localeProvider),
+      ref.watch(cvEnTranslationsProvider),
+    );
 
     return Container(
       padding: const EdgeInsets.all(HudTokens.gutterMd),
@@ -122,27 +127,27 @@ class HeroDossierCard extends ConsumerWidget {
               QuickLinkButton(
                 label: 'LinkedIn',
                 icon: Icons.badge_outlined,
-                onTap: () => launchExternal(profile.contact.linkedInUrl),
+                uri: externalUri(profile.contact.linkedInUrl),
               ),
               QuickLinkButton(
                 label: 'GitHub',
                 icon: Icons.code,
-                onTap: () => launchExternal(profile.contact.githubUrl),
+                uri: externalUri(profile.contact.githubUrl),
               ),
               QuickLinkButton(
                 label: strings.portfolioLinkLabel,
                 icon: Icons.public,
-                onTap: () => launchExternal(profile.contact.portfolioUrl),
+                uri: externalUri(profile.contact.portfolioUrl),
               ),
               QuickLinkButton(
                 label: strings.phoneLinkLabel,
                 icon: Icons.phone,
-                onTap: () => launchPhone(profile.contact.phone),
+                uri: phoneUri(profile.contact.phone),
               ),
               QuickLinkButton(
                 label: 'E-mail',
                 icon: Icons.mail_outline,
-                onTap: () => launchMail(profile.contact.email),
+                uri: mailUri(profile.contact.email),
               ),
             ],
           ),
@@ -168,7 +173,10 @@ class StatusDossierCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.hudColors;
     final text = context.hudText;
-    final strings = HudStrings(ref.watch(localeProvider));
+    final strings = HudStrings(
+      ref.watch(localeProvider),
+      ref.watch(cvEnTranslationsProvider),
+    );
 
     final stats = [
       (strings.statYearsLabel, profile.metrics.yearsExperience),
@@ -243,38 +251,45 @@ class QuickLinkButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.icon,
-    required this.onTap,
+    required this.uri,
   });
 
   final String label;
   final IconData icon;
-  final VoidCallback onTap;
+  final Uri? uri;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.hudColors;
     final text = context.hudText;
 
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(HudTokens.radiusSm),
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: HudTokens.gutterSm,
-          vertical: HudTokens.gutterSm,
-        ),
-        decoration: BoxDecoration(
-          color: colors.surfaceContainerHighest,
-          borderRadius: BorderRadius.circular(HudTokens.radiusSm),
-          border: Border.all(color: colors.outlineVariant),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 15, color: colors.primary),
-            const SizedBox(width: HudTokens.gutterXs),
-            Text(label, style: text.labelMd.copyWith(color: colors.onSurface)),
-          ],
+    return Link(
+      uri: uri,
+      target: linkTargetFor(uri),
+      builder: (context, followLink) => InkWell(
+        onTap: followLink,
+        borderRadius: BorderRadius.circular(HudTokens.radiusSm),
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: HudTokens.gutterSm,
+            vertical: HudTokens.gutterSm,
+          ),
+          decoration: BoxDecoration(
+            color: colors.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(HudTokens.radiusSm),
+            border: Border.all(color: colors.outlineVariant),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 15, color: colors.primary),
+              const SizedBox(width: HudTokens.gutterXs),
+              Text(
+                label,
+                style: text.labelMd.copyWith(color: colors.onSurface),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -305,7 +320,10 @@ class QuestLogCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.hudColors;
     final text = context.hudText;
-    final strings = HudStrings(ref.watch(localeProvider));
+    final strings = HudStrings(
+      ref.watch(localeProvider),
+      ref.watch(cvEnTranslationsProvider),
+    );
 
     return Container(
       padding: const EdgeInsets.all(HudTokens.gutterMd),
@@ -396,7 +414,7 @@ class InventoryCard extends StatelessWidget {
     required this.summary,
     required this.bullets,
     required this.actionLabel,
-    required this.onTap,
+    required this.uri,
   });
 
   final String title;
@@ -404,7 +422,7 @@ class InventoryCard extends StatelessWidget {
   final String summary;
   final List<String> bullets;
   final String actionLabel;
-  final VoidCallback? onTap;
+  final Uri? uri;
 
   @override
   Widget build(BuildContext context) {
@@ -451,13 +469,17 @@ class InventoryCard extends StatelessWidget {
             ),
           ],
           const SizedBox(height: HudTokens.gutterSm),
-          if (onTap != null)
+          if (uri != null)
             Align(
               alignment: Alignment.bottomRight,
-              child: OutlinedButton.icon(
-                onPressed: onTap,
-                icon: const Icon(Icons.open_in_new, size: 16),
-                label: Text(actionLabel),
+              child: Link(
+                uri: uri,
+                target: linkTargetFor(uri),
+                builder: (context, followLink) => OutlinedButton.icon(
+                  onPressed: followLink,
+                  icon: const Icon(Icons.open_in_new, size: 16),
+                  label: Text(actionLabel),
+                ),
               ),
             ),
         ],
@@ -543,7 +565,10 @@ class MobilePlayerCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.hudColors;
     final text = context.hudText;
-    final strings = HudStrings(ref.watch(localeProvider));
+    final strings = HudStrings(
+      ref.watch(localeProvider),
+      ref.watch(cvEnTranslationsProvider),
+    );
 
     return Container(
       padding: const EdgeInsets.all(HudTokens.gutterMd),
@@ -620,7 +645,7 @@ class MobilePortalTile extends StatelessWidget {
     final colors = context.hudColors;
     final text = context.hudText;
 
-    return InkWell(
+    final control = InkWell(
       key: ValueKey('mobile-portal-$label'),
       borderRadius: BorderRadius.circular(HudTokens.radiusDefault),
       onTap: onTap,
@@ -654,5 +679,6 @@ class MobilePortalTile extends StatelessWidget {
         ),
       ),
     );
+    return Semantics(button: true, child: control);
   }
 }

@@ -13,10 +13,12 @@ enum AppLocale {
 /// Provides bilingual HUD chrome labels and English counterparts for
 /// Portuguese strings parsed from `assets/cv.md`.
 class HudStrings {
-  HudStrings(this.locale) : _l10n = lookupAppLocalizations(Locale(locale.name));
+  HudStrings(this.locale, this._cvEn)
+    : _l10n = lookupAppLocalizations(Locale(locale.name));
 
   final AppLocale locale;
   final AppLocalizations _l10n;
+  final Map<String, String> _cvEn;
 
   bool get isPt => locale == AppLocale.pt;
 
@@ -82,46 +84,6 @@ class HudStrings {
   /// is selected.
   String translateCvText(String ptText) {
     if (isPt) return ptText;
-    return _enCvMap[ptText] ?? ptText;
+    return _cvEn[ptText] ?? ptText;
   }
-
-  static const Map<String, String> _enCvMap = {
-    'Desenvolvedor Flutter': 'Flutter Developer',
-    'Disponível para trabalho remoto e híbrido':
-        'Available for remote and hybrid work',
-    'Desenvolvedor Flutter com mais de 6 anos entregando apps Android, iOS e Web em produção para redes de clínicas de saúde, com mais de 5 mil downloads na Google Play e uso diário em 9 unidades clínicas. Liderei um time de 4 a 6 pessoas como Gerente de Projetos de TI e, antes disso, sem cargo de liderança, propus e conduzi a reestruturação da arquitetura de um app clínico antes do lançamento. Comunico decisões técnicas para públicos do júnior à diretoria e atuo na mentoria de desenvolvedores. Stack: Flutter/Dart, Riverpod, MobX, Clean Architecture, APIs REST, Firebase, testes unitários e de widget e CI/CD com GitHub Actions.':
-        'Flutter Developer with 6+ years shipping production Android, iOS, and Web apps for healthcare clinic networks, achieving 5,000+ Google Play downloads and daily usage across 9 clinics. Led a 4–6 person team as IT Project Manager and previously proposed and led a pre-launch clinical app architecture overhaul. Communicates technical decisions from junior engineers to executive leadership and mentors developers. Stack: Flutter/Dart, Riverpod, MobX, Clean Architecture, REST APIs, Firebase, unit & widget tests, and GitHub Actions CI/CD.',
-    'Projetos independentes': 'Independent Projects',
-    '06/2026 – atual': '06/2026 – present',
-    'Gerente de Projetos de TI': 'IT Project Manager',
-    'Programador de Sistemas da Informação': 'Information Systems Programmer',
-    'Desenvolvedor de Software': 'Software Developer',
-    'Portfólio interativo': 'Interactive Portfolio',
-    'Português': 'Portuguese',
-    'Nativo': 'Native',
-    'Inglês': 'English',
-    'Intermediário (B1)': 'Intermediate (B1)',
-    'Espanhol': 'Spanish',
-    'Básico': 'Basic',
-    'Comunicação estratégica e adaptável':
-        'Strategic & Adaptable Communication',
-    'Influência sem autoridade hierárquica':
-        'Influence Without Formal Authority',
-    'Autonomia na execução': 'Execution Ownership',
-    'Clareza e documentação técnica': 'Clarity & Technical Documentation',
-    'Mentoria e desenvolvimento de pessoas': 'Mentorship & People Development',
-    'Desenvolvimento e QA': 'Development & QA',
-    'Inteligência artificial': 'Artificial Intelligence',
-    'Produto e design': 'Product & Design',
-    'Armazenamento local': 'Local Storage',
-    'Gerência de estado': 'State Management',
-    'Arquitetura': 'Architecture',
-    'Integração': 'Integrations',
-    'Testes': 'Testing',
-    'Versionamento': 'Version Control',
-    'CI/CD e publicação': 'CI/CD & Publishing',
-    'IA no desenvolvimento': 'AI in Development',
-    'Ferramentas': 'Tools',
-    'Metodologias e gestão': 'Methodologies & Management',
-  };
 }

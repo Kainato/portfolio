@@ -1,24 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <base href="$FLUTTER_BASE_HREF">
+  <head>
+    <base href="$FLUTTER_BASE_HREF" />
 
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Portfólio de Caio Calado — Desenvolvedor Flutter.">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta content="IE=Edge" http-equiv="X-UA-Compatible" />
+    <meta
+      name="description"
+      content="Portfólio de Caio Calado, desenvolvedor Flutter com 6+ anos de experiência em apps Android, iOS e Web."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#00B7F0" />
 
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Caio Calado — Aincrad HUD Portfolio">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Caio Calado — Portfólio de Desenvolvedor Flutter"
+    />
+    <meta
+      property="og:description"
+      content="Portfólio de Caio Calado, desenvolvedor Flutter com 6+ anos de experiência em apps Android, iOS e Web."
+    />
+    <meta property="og:url" content="https://kainato.github.io/portfolio/" />
+    <meta
+      property="og:image"
+      content="https://kainato.github.io/portfolio/assets/home/caio_portrait.jpg"
+    />
+    <meta property="og:locale" content="pt_BR" />
 
-  <link rel="icon" type="image/png" href="icons/Icon-192.png"/>
-  <title>Caio Calado — Aincrad HUD Portfolio</title>
-  <link rel="manifest" href="manifest.json">
-</head>
-<body>
-  <script src="flutter_bootstrap.js" async></script>
-</body>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Caio Calado — Portfólio de Desenvolvedor Flutter"
+    />
+    <meta
+      name="twitter:description"
+      content="Portfólio de Caio Calado, desenvolvedor Flutter com 6+ anos de experiência em apps Android, iOS e Web."
+    />
+    <meta
+      name="twitter:image"
+      content="https://kainato.github.io/portfolio/assets/home/caio_portrait.jpg"
+    />
+
+    <!-- iOS meta tags & icons -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Caio Calado — Portfólio" />
+    <link rel="apple-touch-icon" href="icons/Icon-192.png" />
+
+    <link rel="icon" type="image/png" href="icons/Icon-192.png" />
+    <title>Caio Calado — Portfólio de Desenvolvedor Flutter</title>
+    <link rel="manifest" href="manifest.json" />
+    <style>
+      #app-loader {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #09101f;
+        z-index: 9999;
+        transition: opacity 0.3s ease;
+      }
+      #app-loader.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #app-loader .spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba(0, 183, 240, 0.2);
+        border-top-color: #00b7f0;
+        border-radius: 50%;
+        animation: app-loader-spin 0.9s linear infinite;
+      }
+      @keyframes app-loader-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app-loader" aria-hidden="true">
+      <div class="spinner"></div>
+    </div>
+    <script>
+      window.addEventListener(
+        "flutter-first-frame",
+        function () {
+          var loader = document.getElementById("app-loader");
+          if (loader) {
+            loader.classList.add("hidden");
+            loader.addEventListener("transitionend", function () {
+              loader.remove();
+            });
+          }
+        },
+        { once: true },
+      );
+    </script>
+    <script src="flutter_bootstrap.js" async></script>
+  </body>
 </html>

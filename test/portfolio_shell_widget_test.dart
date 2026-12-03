@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kainato_portfolio/app/app.dart';
@@ -167,6 +168,27 @@ Future<void> _pumpPortfolioApp(
   await tester.pumpAndSettle();
 }
 
+Future<void> _loadBrandFonts() async {
+  const families = {
+    'Rajdhani': [
+      'assets/fonts/Rajdhani-SemiBold.ttf',
+      'assets/fonts/Rajdhani-Bold.ttf',
+    ],
+    'Inter': [
+      'assets/fonts/Inter-Regular.ttf',
+      'assets/fonts/Inter-SemiBold.ttf',
+    ],
+    'JetBrainsMono': ['assets/fonts/JetBrainsMono-Medium.ttf'],
+  };
+  for (final family in families.entries) {
+    final loader = FontLoader(family.key);
+    for (final path in family.value) {
+      loader.addFont(rootBundle.load(path));
+    }
+    await loader.load();
+  }
+}
+
 void main() {
   testWidgets('troca de tema Light/Dark no desktop', (tester) async {
     await _pumpPortfolioApp(tester, size: const Size(1280, 900));
@@ -305,5 +327,23 @@ void main() {
         }
       }
     }
+  });
+
+  testWidgets('golden: desktop 1280x900', (tester) async {
+    await tester.runAsync(_loadBrandFonts);
+    await _pumpPortfolioApp(tester, size: const Size(1280, 900));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/desktop_1280x900.png'),
+    );
+  });
+
+  testWidgets('golden: mobile hub 390x844', (tester) async {
+    await tester.runAsync(_loadBrandFonts);
+    await _pumpPortfolioApp(tester, size: const Size(390, 844));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/mobile_390x844.png'),
+    );
   });
 }

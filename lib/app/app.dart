@@ -14,7 +14,7 @@ class KainatoPortfolioApp extends ConsumerWidget {
     final themeMode = ref.watch(themeModeProvider);
     final locale = ref.watch(localeProvider);
     return MaterialApp(
-      title: 'Caio Calado — Portfolio',
+      title: 'Caio Calado — Portfólio de Desenvolvedor Flutter',
       debugShowCheckedModeBanner: false,
       theme: HudTheme.light,
       darkTheme: HudTheme.dark,
@@ -22,7 +22,7 @@ class KainatoPortfolioApp extends ConsumerWidget {
       locale: Locale(locale.name),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const PortfolioShellPage(),
+      home: const SelectionArea(child: PortfolioShellPage()),
     );
   }
 }

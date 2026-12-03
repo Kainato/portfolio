@@ -11,3 +11,8 @@ final cvRepositoryProvider = Provider<CvRepository>((ref) {
 final cvProfileProvider = FutureProvider<CvProfile>((ref) async {
   return ref.read(cvRepositoryProvider).loadProfile();
 });
+
+/// Overridden in `main.dart` with the loaded PT → EN CV map.
+final cvEnTranslationsProvider = Provider<Map<String, String>>(
+  (ref) => const {},
+);

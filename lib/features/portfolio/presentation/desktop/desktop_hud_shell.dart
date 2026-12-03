@@ -8,6 +8,7 @@ import 'package:kainato_portfolio/features/portfolio/domain/entities/cv_profile.
 import 'package:kainato_portfolio/features/portfolio/presentation/helpers/section_labels.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/panels/section_panel.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/navigation_providers.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/providers/portfolio_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/preferences_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/widgets/hud_cards.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/widgets/hud_controls.dart';
@@ -58,8 +59,8 @@ class _DesktopHudShellState extends ConsumerState<DesktopHudShell> {
     final colors = context.hudColors;
     final text = context.hudText;
     final locale = ref.watch(localeProvider);
-    final strings = HudStrings(locale);
-    final isDark = ref.watch(themeModeProvider) == ThemeMode.dark;
+    final strings = HudStrings(locale, ref.watch(cvEnTranslationsProvider));
+    final themeMode = ref.watch(themeModeProvider);
 
     return Column(
       children: [
@@ -153,7 +154,7 @@ class _DesktopHudShellState extends ConsumerState<DesktopHudShell> {
                           ),
                         ),
                         const SizedBox(width: HudTokens.gutterSm),
-                        ThemeToggle(isDark: isDark),
+                        ThemeToggle(mode: themeMode, compact: compact),
                         const SizedBox(width: HudTokens.gutterSm),
                         LanguageToggle(locale: locale),
                         const SizedBox(width: HudTokens.gutterSm),

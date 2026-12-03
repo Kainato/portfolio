@@ -4,6 +4,7 @@ import 'package:kainato_portfolio/core/theme/hud_tokens.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/desktop/desktop_hud_shell.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/mobile/mobile_start_hub.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/portfolio_providers.dart';
+import 'package:kainato_portfolio/l10n/generated/app_localizations.dart';
 
 class PortfolioShellPage extends ConsumerWidget {
   const PortfolioShellPage({super.key});
@@ -11,6 +12,7 @@ class PortfolioShellPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profileAsync = ref.watch(cvProfileProvider);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       body: profileAsync.when(
@@ -29,7 +31,7 @@ class PortfolioShellPage extends ConsumerWidget {
           child: Padding(
             padding: const EdgeInsets.all(HudTokens.gutterMd),
             child: Text(
-              'Falha ao carregar o CV: $error',
+              l10n.cvLoadError(error.toString()),
               textAlign: TextAlign.center,
             ),
           ),

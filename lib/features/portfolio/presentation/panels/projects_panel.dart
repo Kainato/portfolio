@@ -5,6 +5,7 @@ import 'package:kainato_portfolio/core/localization/app_locale.dart';
 import 'package:kainato_portfolio/core/theme/hud_theme.dart';
 import 'package:kainato_portfolio/core/theme/hud_tokens.dart';
 import 'package:kainato_portfolio/features/portfolio/domain/entities/cv_profile.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/providers/portfolio_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/preferences_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/widgets/hud_cards.dart';
 
@@ -22,7 +23,10 @@ class ProjectsPanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.hudColors;
     final text = context.hudText;
-    final strings = HudStrings(ref.watch(localeProvider));
+    final strings = HudStrings(
+      ref.watch(localeProvider),
+      ref.watch(cvEnTranslationsProvider),
+    );
     final projects = profile.projects.take(5).toList();
 
     return Column(
@@ -61,9 +65,7 @@ class ProjectsPanel extends ConsumerWidget {
                   project.url,
                   project.title,
                 ),
-                onTap: project.url.isNotEmpty
-                    ? () => launchExternal(project.url)
-                    : null,
+                uri: project.url.isNotEmpty ? externalUri(project.url) : null,
               );
             }
 

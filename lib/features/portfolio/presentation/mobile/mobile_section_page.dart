@@ -7,6 +7,7 @@ import 'package:kainato_portfolio/features/portfolio/domain/entities/cv_profile.
 import 'package:kainato_portfolio/features/portfolio/presentation/helpers/section_labels.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/panels/section_panel.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/navigation_providers.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/providers/portfolio_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/preferences_providers.dart';
 
 class MobileSectionPage extends ConsumerWidget {
@@ -22,7 +23,7 @@ class MobileSectionPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final locale = ref.watch(localeProvider);
-    final strings = HudStrings(locale);
+    final strings = HudStrings(locale, ref.watch(cvEnTranslationsProvider));
     final colors = context.hudColors;
 
     return Scaffold(
@@ -37,7 +38,10 @@ class MobileSectionPage extends ConsumerWidget {
           IconButton(
             onPressed: () => ref.read(themeModeProvider.notifier).toggle(),
             icon: Icon(
-              ref.watch(themeModeProvider) == ThemeMode.dark
+              isDarkFor(
+                    ref.watch(themeModeProvider),
+                    MediaQuery.platformBrightnessOf(context),
+                  )
                   ? Icons.dark_mode
                   : Icons.light_mode,
             ),

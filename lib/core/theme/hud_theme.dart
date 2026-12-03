@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'hud_colors.dart';
 import 'hud_tokens.dart';
@@ -60,7 +59,7 @@ abstract final class HudTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: palette.background,
       dividerColor: palette.outlineVariant,
-      fontFamily: GoogleFonts.inter().fontFamily,
+      fontFamily: 'Inter',
       textTheme: baseTextTheme.copyWith(
         displayLarge: typography.displayLg,
         headlineLarge: typography.headlineLg,

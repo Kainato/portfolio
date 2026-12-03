@@ -8,6 +8,7 @@ import 'package:kainato_portfolio/features/portfolio/domain/entities/cv_profile.
 import 'package:kainato_portfolio/features/portfolio/presentation/helpers/section_labels.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/mobile/mobile_section_page.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/navigation_providers.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/providers/portfolio_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/preferences_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/widgets/hud_cards.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/widgets/hud_controls.dart';
@@ -22,8 +23,11 @@ class MobileStartHub extends ConsumerWidget {
     final colors = context.hudColors;
     final text = context.hudText;
     final locale = ref.watch(localeProvider);
-    final strings = HudStrings(locale);
-    final isDark = ref.watch(themeModeProvider) == ThemeMode.dark;
+    final strings = HudStrings(locale, ref.watch(cvEnTranslationsProvider));
+    final isDark = isDarkFor(
+      ref.watch(themeModeProvider),
+      MediaQuery.platformBrightnessOf(context),
+    );
 
     return SafeArea(
       child: Padding(

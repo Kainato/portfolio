@@ -7,9 +7,10 @@ import 'package:kainato_portfolio/features/portfolio/presentation/providers/navi
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/preferences_providers.dart';
 
 class ThemeToggle extends ConsumerWidget {
-  const ThemeToggle({super.key, required this.isDark});
+  const ThemeToggle({super.key, required this.mode, this.compact = false});
 
-  final bool isDark;
+  final ThemeMode mode;
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -18,16 +19,26 @@ class ThemeToggle extends ConsumerWidget {
         _SegmentButton(
           key: const ValueKey('theme-light'),
           label: 'LIGHT',
-          selected: !isDark,
+          icon: compact ? Icons.light_mode : null,
+          selected: mode == ThemeMode.light,
           onTap: () =>
               ref.read(themeModeProvider.notifier).setMode(ThemeMode.light),
         ),
         _SegmentButton(
           key: const ValueKey('theme-dark'),
           label: 'DARK',
-          selected: isDark,
+          icon: compact ? Icons.dark_mode : null,
+          selected: mode == ThemeMode.dark,
           onTap: () =>
               ref.read(themeModeProvider.notifier).setMode(ThemeMode.dark),
+        ),
+        _SegmentButton(
+          key: const ValueKey('theme-system'),
+          label: 'SYSTEM',
+          icon: compact ? Icons.brightness_auto : null,
+          selected: mode == ThemeMode.system,
+          onTap: () =>
+              ref.read(themeModeProvider.notifier).setMode(ThemeMode.system),
         ),
       ],
     );
@@ -81,7 +92,7 @@ class DesktopTabButton extends ConsumerWidget {
     final colors = context.hudColors;
     final text = context.hudText;
 
-    return InkWell(
+    final control = InkWell(
       key: ValueKey('desktop-tab-${section.name}'),
       borderRadius: BorderRadius.circular(HudTokens.radiusDefault),
       onTap: onTap,
@@ -110,6 +121,7 @@ class DesktopTabButton extends ConsumerWidget {
         ),
       ),
     );
+    return Semantics(button: true, selected: selected, child: control);
   }
 }
 
@@ -144,8 +156,9 @@ class CompactIconButton extends StatelessWidget {
         child: Icon(icon, size: 18),
       ),
     );
-    if (tooltip == null) return control;
-    return Tooltip(message: tooltip!, child: control);
+    final button = Semantics(button: true, label: tooltip, child: control);
+    if (tooltip == null) return button;
+    return Tooltip(message: tooltip!, child: button);
   }
 }
 
@@ -159,7 +172,7 @@ class CompactLocaleButton extends ConsumerWidget {
     final colors = context.hudColors;
     final text = context.hudText;
 
-    return InkWell(
+    final control = InkWell(
       key: const ValueKey('mobile-locale-toggle'),
       onTap: () {
         final next = locale == AppLocale.pt ? AppLocale.en : AppLocale.pt;
@@ -185,6 +198,7 @@ class CompactLocaleButton extends ConsumerWidget {
         ),
       ),
     );
+    return Semantics(button: true, child: control);
   }
 }
 
@@ -214,17 +228,19 @@ class _SegmentButton extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.icon,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.hudColors;
     final text = context.hudText;
-    return InkWell(
+    final control = InkWell(
       borderRadius: BorderRadius.circular(HudTokens.radiusSm),
       onTap: onTap,
       mouseCursor: SystemMouseCursors.click,
@@ -241,13 +257,22 @@ class _SegmentButton extends StatelessWidget {
           color: selected ? colors.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(HudTokens.radiusSm),
         ),
-        child: Text(
-          label,
-          style: text.monoSm.copyWith(
-            color: selected ? colors.onPrimary : colors.onSurfaceVariant,
-          ),
-        ),
+        child: icon == null
+            ? Text(
+                label,
+                style: text.monoSm.copyWith(
+                  color: selected ? colors.onPrimary : colors.onSurfaceVariant,
+                ),
+              )
+            : Icon(
+                icon,
+                size: 16,
+                color: selected ? colors.onPrimary : colors.onSurfaceVariant,
+              ),
       ),
     );
+    final button = Semantics(button: true, selected: selected, child: control);
+    if (icon == null) return button;
+    return Tooltip(message: label, child: button);
   }
 }
