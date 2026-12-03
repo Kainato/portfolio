@@ -125,6 +125,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get phoneLinkLabel => 'Telefone';
 
   @override
+  String get legalPrivacyLink => 'Política de Privacidade';
+
+  @override
+  String get legalTermsLink => 'Termos de Uso';
+
+  @override
+  String get legalLicensesLink => 'Licenças';
+
+  @override
   String get activeQuestLabel => 'ACTIVE QUEST';
 
   @override

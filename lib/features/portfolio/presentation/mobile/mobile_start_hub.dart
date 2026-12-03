@@ -4,6 +4,7 @@ import 'package:kainato_portfolio/core/external_links/external_links.dart';
 import 'package:kainato_portfolio/core/localization/app_locale.dart';
 import 'package:kainato_portfolio/core/theme/hud_theme.dart';
 import 'package:kainato_portfolio/core/theme/hud_tokens.dart';
+import 'package:kainato_portfolio/features/legal/presentation/legal_footer.dart';
 import 'package:kainato_portfolio/features/portfolio/domain/entities/cv_profile.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/helpers/section_labels.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/mobile/mobile_section_page.dart';
@@ -91,6 +92,8 @@ class MobileStartHub extends ConsumerWidget {
               onPressed: () => launchMail(profile.contact.email),
               child: Text(strings.contactCaioCta),
             ),
+            const SizedBox(height: HudTokens.gutterSm),
+            LegalFooter(profile: profile),
           ],
         ),
       ),

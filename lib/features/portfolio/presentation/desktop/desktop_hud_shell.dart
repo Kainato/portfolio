@@ -4,6 +4,7 @@ import 'package:kainato_portfolio/core/external_links/external_links.dart';
 import 'package:kainato_portfolio/core/localization/app_locale.dart';
 import 'package:kainato_portfolio/core/theme/hud_theme.dart';
 import 'package:kainato_portfolio/core/theme/hud_tokens.dart';
+import 'package:kainato_portfolio/features/legal/presentation/legal_footer.dart';
 import 'package:kainato_portfolio/features/portfolio/domain/entities/cv_profile.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/helpers/section_labels.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/panels/section_panel.dart';
@@ -88,10 +89,12 @@ class _DesktopHudShellState extends ConsumerState<DesktopHudShell> {
                         Expanded(
                           child: Row(
                             children: [
-                              const CircleAvatar(
-                                radius: 22,
-                                backgroundImage: AssetImage(
-                                  'assets/home/caio_portrait.jpg',
+                              ExcludeSemantics(
+                                child: CircleAvatar(
+                                  radius: 22,
+                                  backgroundImage: AssetImage(
+                                    'assets/home/caio_portrait.jpg',
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: HudTokens.gutterMd),
@@ -254,6 +257,8 @@ class _DesktopHudShellState extends ConsumerState<DesktopHudShell> {
                         isMobile: false,
                       ),
                     ),
+                    const SizedBox(height: HudTokens.gutterLg),
+                    LegalFooter(profile: widget.profile),
                   ],
                 ),
               ),

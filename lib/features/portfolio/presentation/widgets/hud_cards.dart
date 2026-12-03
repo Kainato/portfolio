@@ -82,9 +82,11 @@ class HeroDossierCard extends ConsumerWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const CircleAvatar(
-                radius: 34,
-                backgroundImage: AssetImage('assets/home/caio_portrait.jpg'),
+              ExcludeSemantics(
+                child: CircleAvatar(
+                  radius: 34,
+                  backgroundImage: AssetImage('assets/home/caio_portrait.jpg'),
+                ),
               ),
               const SizedBox(width: HudTokens.gutterMd),
               Expanded(
@@ -581,9 +583,11 @@ class MobilePlayerCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              const CircleAvatar(
-                radius: 22,
-                backgroundImage: AssetImage('assets/home/caio_portrait.jpg'),
+              ExcludeSemantics(
+                child: CircleAvatar(
+                  radius: 22,
+                  backgroundImage: AssetImage('assets/home/caio_portrait.jpg'),
+                ),
               ),
               const SizedBox(width: HudTokens.gutterSm),
               Expanded(

@@ -320,6 +320,24 @@ abstract class AppLocalizations {
   /// **'Telefone'**
   String get phoneLinkLabel;
 
+  /// No description provided for @legalPrivacyLink.
+  ///
+  /// In pt, this message translates to:
+  /// **'Política de Privacidade'**
+  String get legalPrivacyLink;
+
+  /// No description provided for @legalTermsLink.
+  ///
+  /// In pt, this message translates to:
+  /// **'Termos de Uso'**
+  String get legalTermsLink;
+
+  /// No description provided for @legalLicensesLink.
+  ///
+  /// In pt, this message translates to:
+  /// **'Licenças'**
+  String get legalLicensesLink;
+
   /// No description provided for @activeQuestLabel.
   ///
   /// In pt, this message translates to:
