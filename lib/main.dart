@@ -142,84 +142,88 @@ class _DesktopHudShellState extends ConsumerState<_DesktopHudShell> {
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final compact = constraints.maxWidth < 980;
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    return Row(
                       children: [
-                        Row(
-                          children: [
-                            const CircleAvatar(
-                              radius: 22,
-                              backgroundImage: AssetImage(
-                                'assets/home/caio_portrait.jpg',
+                        Expanded(
+                          child: Row(
+                            children: [
+                              const CircleAvatar(
+                                radius: 22,
+                                backgroundImage: AssetImage(
+                                  'assets/home/caio_portrait.jpg',
+                                ),
                               ),
-                            ),
-                            const SizedBox(width: HudTokens.gutterMd),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'CAIO CALADO',
-                                    overflow: TextOverflow.ellipsis,
-                                    style: text.titleLg.copyWith(
-                                      color: colors.onSurface,
-                                      fontWeight: FontWeight.w700,
+                              const SizedBox(width: HudTokens.gutterMd),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      'CAIO CALADO',
+                                      overflow: TextOverflow.ellipsis,
+                                      style: text.titleLg.copyWith(
+                                        color: colors.onSurface,
+                                        fontWeight: FontWeight.w700,
+                                      ),
                                     ),
-                                  ),
-                                  const SizedBox(height: HudTokens.gutterXs),
-                                  Wrap(
-                                    crossAxisAlignment:
-                                        WrapCrossAlignment.center,
-                                    spacing: HudTokens.gutterSm,
-                                    runSpacing: HudTokens.gutterXs,
-                                    children: [
-                                      _HudPill(
-                                        text: widget.profile.metrics.levelBadge,
-                                      ),
-                                      SizedBox(
-                                        width: compact ? 130 : 180,
-                                        child: ClipRRect(
-                                          borderRadius: BorderRadius.circular(
-                                            HudTokens.radiusSm,
-                                          ),
-                                          child: LinearProgressIndicator(
-                                            minHeight: 8,
-                                            value: 1,
-                                            backgroundColor:
-                                                colors.surfaceContainerHigh,
-                                            color: colors.hpEmerald,
+                                    const SizedBox(height: HudTokens.gutterXs),
+                                    Row(
+                                      children: [
+                                        _HudPill(
+                                          text:
+                                              widget.profile.metrics.levelBadge,
+                                        ),
+                                        const SizedBox(
+                                          width: HudTokens.gutterSm,
+                                        ),
+                                        SizedBox(
+                                          width: compact ? 120 : 180,
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(
+                                              HudTokens.radiusSm,
+                                            ),
+                                            child: LinearProgressIndicator(
+                                              minHeight: 8,
+                                              value: 1,
+                                              backgroundColor:
+                                                  colors.surfaceContainerHigh,
+                                              color: colors.hpEmerald,
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                      Text(
-                                        'FLUTTER • REMOTE',
-                                        style: text.monoSm.copyWith(
-                                          color: colors.onSurfaceVariant,
+                                        const SizedBox(
+                                          width: HudTokens.gutterSm,
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
+                                        Expanded(
+                                          child: Text(
+                                            'FLUTTER • REMOTE',
+                                            overflow: TextOverflow.ellipsis,
+                                            style: text.monoSm.copyWith(
+                                              color: colors.onSurfaceVariant,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                        const SizedBox(height: HudTokens.gutterSm),
-                        Wrap(
-                          spacing: HudTokens.gutterSm,
-                          runSpacing: HudTokens.gutterSm,
-                          children: [
-                            _ThemeToggle(isDark: isDark),
-                            _LanguageToggle(locale: locale),
-                            Tooltip(
-                              message: strings.contactCta,
-                              child: FilledButton.tonal(
-                                onPressed: () =>
-                                    _launchMail(widget.profile.contact.email),
-                                child: Text(strings.contactCta),
-                              ),
-                            ),
-                          ],
+                        const SizedBox(width: HudTokens.gutterSm),
+                        _ThemeToggle(isDark: isDark),
+                        const SizedBox(width: HudTokens.gutterSm),
+                        _LanguageToggle(locale: locale),
+                        const SizedBox(width: HudTokens.gutterSm),
+                        Tooltip(
+                          message: strings.contactCta,
+                          child: FilledButton.tonal(
+                            onPressed: () =>
+                                _launchMail(widget.profile.contact.email),
+                            child: Text(strings.contactCta),
+                          ),
                         ),
                       ],
                     );
