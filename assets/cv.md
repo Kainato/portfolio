@@ -27,10 +27,10 @@ Desenvolvedor Flutter com **mais de 6 anos** entregando apps Android, iOS e Web 
 - Evoluí os apps Flutter Mundos Mobile e Mundos Portaria (GetX e Dio), entregando a funcionalidade de anamneses integrada ao registro de evoluções terapêuticas, **usada em 9 unidades**.
 - Implementei deep links (App Links no Android e Universal Links no iOS) nos apps mobile da Clínica Mundos para **redirecionar usuários entre os aplicativos do ecossistema TeaTech**, integrando a experiência mobile à plataforma web.
 - Colaborei na implantação do TeaTech (Laravel e Filament), que **unificou 3 sistemas legados e substituiu processos em papel em 9 unidades, com mais de 3.000 perfis ativos**, **reduzindo a geração de relatórios de cerca de 1 semana para menos de 5 minutos**.
-- Desenvolvi views em Blade (HTML e CSS) e consultas SQL no MySQL para o TeaTech, trabalhando em ambiente com Docker.
+- Desenvolvi formulários de cadastro e popups (modais) de filtro no TeaTech com Laravel Filament, além de views em Blade (HTML e CSS) e consultas SQL no MySQL, em ambiente com Docker.
 - **Introduzi testes unitários nos apps Mundos Mobile e Mundos Portaria e realizei code review via pull requests**, mantendo padrões de SOLID e Clean Code nos projetos Flutter e Laravel.
 
-### Gerente de Projetos de TI | Amigo Tech / Clínica Mundos | 11/2024 – 07/2025
+### Gerente de Projetos de TI | Clínica Mundos | 11/2024 – 07/2025
 
 - Desenvolvi e entreguei o app Flutter Mundos Portaria, que **automatizou a consulta das listas diárias de pacientes e o registro de status de atendimento** (chegada, recepção, falta e pendência).
 - Entreguei os fluxos de autenticação, com sessão persistida via SharedPreferences, e de registro de evoluções terapêuticas do Mundos Mobile, app de uso diário nas unidades clínicas.
@@ -52,6 +52,35 @@ Desenvolvedor Flutter com **mais de 6 anos** entregando apps Android, iOS e Web 
 - Desenvolvi telas e fluxos em Flutter para plataforma clínica de atendimento a pessoas autistas, integrando APIs REST via Dio com tratamento de erros e estados de falha.
 - Estruturei operações de cadastro e manutenção de registros com Dart, Provider e MobX, em colaboração com equipes multidisciplinares.
 - Implementei formulários com regras de validação para evoluções terapêuticas, anamneses, prontuários, PDIs e planejamentos de terapia.
+
+## PROJETOS
+
+### Anti-UX Quest | Flutter, Dart, Clean Architecture | **kainato.github.io/anti_ux_quest/**
+
+Jogo que ensina usabilidade pelo contraste: cada fase é uma tarefa simples com uma interface propositalmente ruim, seguida de uma explicação sobre a boa prática.
+
+- 12 fases com desbloqueio progressivo e progresso persistido; tema claro/escuro com shared_preferences.
+- Clean Architecture por feature, com camada de domínio sem dependência do Flutter e factory de desafios que permite adicionar fases sem alterar o núcleo.
+
+### Portfólio interativo | Flutter Web | kainato.github.io/portfolio
+
+- Apresentação de projetos, habilidades e certificados, com tema claro/escuro e publicação automatizada via GitHub Actions.
+
+### PokédexOS | React 19, TypeScript, Vite | kainato.github.io/pokedex-os
+
+Pokédex web responsiva com os 1.025 Pokémon da Pokédex Nacional, consumindo a PokéAPI.
+
+- Cache em memória e no localStorage com expiração de 7 dias para reduzir chamadas à API.
+- Privacidade por design (consentimento, exportação e exclusão dos dados locais) e navegação acessível por teclado.
+- Deploy contínuo no GitHub Pages com GitHub Actions.
+
+### Bibliotech | Docusaurus, TypeScript, React | bibliotech-three.vercel.app
+
+- Base de conhecimento técnico que reúne PoCs, boilerplates de arquitetura e snippets reutilizáveis, com mais de 120 commits, mais de 100 deploys e releases versionadas na Vercel.
+
+### Dart Lab | Dart | github.com/Kainato/dart_lab
+
+- Resoluções de algoritmos do Beecrowd organizadas por nível, cada uma com teste unitário automatizado e documentação do raciocínio.
 
 ## COMPETÊNCIAS TÉCNICAS
 
