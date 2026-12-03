@@ -14,8 +14,11 @@ abstract final class HudTokens {
 
   // Layout constraints & breakpoints
   static const double maxContentWidth = 1200;
-  static const double desktopBreakpoint = 1024;
   static const double tabletBreakpoint = 768;
+  static const double profileCompactBreakpoint = 860;
+  static const double shellCompactBreakpoint = 980;
+  static const double gridBreakpoint = 980;
+  static const double desktopBreakpoint = 1024;
 
   // Border radii
   static const double radiusSm = 4;

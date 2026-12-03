@@ -5,7 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kainato_portfolio/core/localization/app_locale.dart';
 import 'package:kainato_portfolio/features/portfolio/data/cv_markdown_parser.dart';
-import 'package:kainato_portfolio/features/portfolio/presentation/providers/portfolio_providers.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/providers/navigation_providers.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/providers/preferences_providers.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('CvMarkdownParser with assets/cv.md', () {
@@ -133,17 +135,23 @@ void main() {
   });
 
   group('Portfolio Riverpod state providers', () {
-    test('toggles theme mode, locale, and selected section', () {
-      final container = ProviderContainer();
+    test('toggles theme mode, locale, and selected section', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final container = ProviderContainer(
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+      );
       addTearDown(container.dispose);
 
       expect(container.read(themeModeProvider), ThemeMode.light);
       container.read(themeModeProvider.notifier).toggle();
       expect(container.read(themeModeProvider), ThemeMode.dark);
+      expect(prefs.getString('theme_mode'), 'dark');
 
       expect(container.read(localeProvider), anyOf(AppLocale.pt, AppLocale.en));
       container.read(localeProvider.notifier).setLocale(AppLocale.en);
       expect(container.read(localeProvider), AppLocale.en);
+      expect(prefs.getString('locale'), 'en');
 
       expect(container.read(selectedSectionProvider), HudSection.profile);
       container

@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kainato_portfolio/app/app.dart';
 import 'package:kainato_portfolio/core/localization/app_locale.dart';
 import 'package:kainato_portfolio/features/portfolio/domain/entities/cv_profile.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/mobile/mobile_section_page.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/providers/navigation_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/portfolio_providers.dart';
-import 'package:kainato_portfolio/main.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/providers/preferences_providers.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _TestPtLocaleNotifier extends LocaleNotifier {
   @override
@@ -145,12 +149,15 @@ Future<void> _pumpPortfolioApp(
   WidgetTester tester, {
   required Size size,
 }) async {
+  SharedPreferences.setMockInitialValues({});
+  final prefs = await SharedPreferences.getInstance();
   await tester.binding.setSurfaceSize(size);
   addTearDown(() => tester.binding.setSurfaceSize(null));
 
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
         cvProfileProvider.overrideWith((ref) async => _sampleProfile()),
         localeProvider.overrideWith(_TestPtLocaleNotifier.new),
       ],
@@ -217,5 +224,86 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('LINK START'), findsOneWidget);
+  });
+
+  testWidgets('abre cada portal mobile na secao correspondente', (
+    tester,
+  ) async {
+    await _pumpPortfolioApp(tester, size: const Size(390, 844));
+
+    const portals = {
+      '1. Perfil & Contato': HudSection.profile,
+      '2. Quest Log (Experiência)': HudSection.quests,
+      '3. Inventory (Projetos)': HudSection.projects,
+      '4. Skill Tree & Certs': HudSection.skills,
+    };
+    for (final entry in portals.entries) {
+      await tester.tap(find.byKey(ValueKey('mobile-portal-${entry.key}')));
+      await tester.pumpAndSettle();
+
+      expect(
+        tester
+            .widget<MobileSectionPage>(find.byType(MobileSectionPage))
+            .section,
+        entry.value,
+      );
+
+      await tester.tap(find.byTooltip('Voltar ao Hub'));
+      await tester.pumpAndSettle();
+    }
+  });
+
+  testWidgets('troca tema e idioma no hub mobile', (tester) async {
+    await _pumpPortfolioApp(tester, size: const Size(390, 844));
+
+    await tester.tap(find.byKey(const ValueKey('mobile-theme-toggle')));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+      ThemeMode.dark,
+    );
+
+    expect(find.text('Contatar Caio'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('mobile-locale-toggle')));
+    await tester.pumpAndSettle();
+    expect(find.text('Contact Caio'), findsOneWidget);
+  });
+
+  testWidgets('sem overflow de layout em todas as larguras', (tester) async {
+    const sizes = [
+      Size(390, 844),
+      Size(700, 900),
+      Size(800, 900),
+      Size(900, 900),
+      Size(1100, 900),
+      Size(1280, 900),
+    ];
+    const portals = [
+      '1. Perfil & Contato',
+      '2. Quest Log (Experiência)',
+      '3. Inventory (Projetos)',
+      '4. Skill Tree & Certs',
+    ];
+
+    for (final size in sizes) {
+      await _pumpPortfolioApp(tester, size: size);
+      expect(tester.takeException(), isNull, reason: 'hub $size');
+
+      if (find.text('LINK START').evaluate().isEmpty) {
+        for (final section in HudSection.values) {
+          await tester.tap(find.byKey(ValueKey('desktop-tab-${section.name}')));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull, reason: '$section $size');
+        }
+      } else {
+        for (final portal in portals) {
+          await tester.tap(find.byKey(ValueKey('mobile-portal-$portal')));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull, reason: '$portal $size');
+          await tester.tap(find.byTooltip('Voltar ao Hub'));
+          await tester.pumpAndSettle();
+        }
+      }
+    }
   });
 }
