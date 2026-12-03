@@ -73,18 +73,53 @@ class PortfolioShellPage extends ConsumerWidget {
   }
 }
 
-class _DesktopHudShell extends ConsumerWidget {
+class _DesktopHudShell extends ConsumerStatefulWidget {
   const _DesktopHudShell({required this.profile});
 
   final CvProfile profile;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_DesktopHudShell> createState() => _DesktopHudShellState();
+}
+
+class _DesktopHudShellState extends ConsumerState<_DesktopHudShell> {
+  final ScrollController _scrollController = ScrollController();
+  late final Map<HudSection, GlobalKey> _sectionKeys = {
+    HudSection.profile: GlobalKey(),
+    HudSection.quests: GlobalKey(),
+    HudSection.projects: GlobalKey(),
+    HudSection.skills: GlobalKey(),
+  };
+
+  HudSection _activeQuickLink = HudSection.profile;
+
+  Future<void> _scrollToSection(HudSection section) async {
+    if (!mounted) return;
+    setState(() => _activeQuickLink = section);
+    ref.read(selectedSectionProvider.notifier).select(section);
+
+    final targetContext = _sectionKeys[section]?.currentContext;
+    if (targetContext == null) return;
+    await Scrollable.ensureVisible(
+      targetContext,
+      duration: HudTokens.surfaceEnterDuration,
+      curve: HudTokens.surfaceEnterCurve,
+      alignment: 0.02,
+    );
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final colors = context.hudColors;
     final text = context.hudText;
     final locale = ref.watch(localeProvider);
     final strings = HudStrings(locale);
-    final selected = ref.watch(selectedSectionProvider);
     final isDark = ref.watch(themeModeProvider) == ThemeMode.dark;
 
     return Column(
@@ -139,7 +174,7 @@ class _DesktopHudShell extends ConsumerWidget {
                                     runSpacing: HudTokens.gutterXs,
                                     children: [
                                       _HudPill(
-                                        text: profile.metrics.levelBadge,
+                                        text: widget.profile.metrics.levelBadge,
                                       ),
                                       SizedBox(
                                         width: compact ? 130 : 180,
@@ -180,7 +215,7 @@ class _DesktopHudShell extends ConsumerWidget {
                               message: strings.contactCta,
                               child: FilledButton.tonal(
                                 onPressed: () =>
-                                    _launchMail(profile.contact.email),
+                                    _launchMail(widget.profile.contact.email),
                                 child: Text(strings.contactCta),
                               ),
                             ),
@@ -216,8 +251,9 @@ class _DesktopHudShell extends ConsumerWidget {
                       .map(
                         (section) => _DesktopTabButton(
                           section: section,
-                          selected: selected == section,
+                          selected: _activeQuickLink == section,
                           label: _sectionLabel(strings, section),
+                          onTap: () => _scrollToSection(section),
                         ),
                       )
                       .toList(),
@@ -228,24 +264,52 @@ class _DesktopHudShell extends ConsumerWidget {
         ),
         Expanded(
           child: SingleChildScrollView(
+            controller: _scrollController,
             padding: const EdgeInsets.all(HudTokens.gutterLg),
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(
                   maxWidth: HudTokens.maxContentWidth,
                 ),
-                child: AnimatedSwitcher(
-                  duration: HudTokens.surfaceEnterDuration,
-                  switchInCurve: HudTokens.surfaceEnterCurve,
-                  switchOutCurve: HudTokens.surfaceExitCurve,
-                  child: KeyedSubtree(
-                    key: ValueKey(selected),
-                    child: _SectionPanel(
-                      profile: profile,
-                      section: selected,
-                      isMobile: false,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _DesktopSectionBlock(
+                      key: _sectionKeys[HudSection.profile],
+                      child: _SectionPanel(
+                        profile: widget.profile,
+                        section: HudSection.profile,
+                        isMobile: false,
+                      ),
                     ),
-                  ),
+                    const SizedBox(height: HudTokens.gutterLg),
+                    _DesktopSectionBlock(
+                      key: _sectionKeys[HudSection.quests],
+                      child: _SectionPanel(
+                        profile: widget.profile,
+                        section: HudSection.quests,
+                        isMobile: false,
+                      ),
+                    ),
+                    const SizedBox(height: HudTokens.gutterLg),
+                    _DesktopSectionBlock(
+                      key: _sectionKeys[HudSection.projects],
+                      child: _SectionPanel(
+                        profile: widget.profile,
+                        section: HudSection.projects,
+                        isMobile: false,
+                      ),
+                    ),
+                    const SizedBox(height: HudTokens.gutterLg),
+                    _DesktopSectionBlock(
+                      key: _sectionKeys[HudSection.skills],
+                      child: _SectionPanel(
+                        profile: widget.profile,
+                        section: HudSection.skills,
+                        isMobile: false,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -1218,11 +1282,13 @@ class _DesktopTabButton extends ConsumerWidget {
     required this.section,
     required this.selected,
     required this.label,
+    required this.onTap,
   });
 
   final HudSection section;
   final bool selected;
   final String label;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1232,7 +1298,7 @@ class _DesktopTabButton extends ConsumerWidget {
     return InkWell(
       key: ValueKey('desktop-tab-${section.name}'),
       borderRadius: BorderRadius.circular(HudTokens.radiusDefault),
-      onTap: () => ref.read(selectedSectionProvider.notifier).select(section),
+      onTap: onTap,
       mouseCursor: SystemMouseCursors.click,
       hoverColor: colors.primary.withValues(alpha: 0.08),
       focusColor: colors.primary.withValues(alpha: 0.14),
@@ -1257,6 +1323,26 @@ class _DesktopTabButton extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _DesktopSectionBlock extends StatelessWidget {
+  const _DesktopSectionBlock({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.hudColors;
+    return Container(
+      padding: const EdgeInsets.all(HudTokens.gutterMd),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(HudTokens.radiusDefault),
+        border: Border.all(color: colors.outlineVariant),
+      ),
+      child: child,
     );
   }
 }
