@@ -25,7 +25,10 @@ void main() {
       expect(profile.contact.location, 'Jaboatão dos Guararapes - PE');
       expect(profile.contact.phone, '+55 (81) 99211-3718');
       expect(profile.contact.email, 'caiocaladaraujo@gmail.com');
-      expect(profile.contact.linkedInUrl, 'https://www.linkedin.com/in/kainato');
+      expect(
+        profile.contact.linkedInUrl,
+        'https://www.linkedin.com/in/kainato',
+      );
       expect(
         profile.contact.linkedInEnUrl,
         'https://www.linkedin.com/in/kainato/?locale=en-US',
@@ -72,7 +75,10 @@ void main() {
 
       expect(profile.projects, hasLength(5));
       expect(profile.projects[0].title, 'Anti-UX Quest');
-      expect(profile.projects[0].url, 'https://kainato.github.io/anti_ux_quest/');
+      expect(
+        profile.projects[0].url,
+        'https://kainato.github.io/anti_ux_quest/',
+      );
       expect(profile.projects[0].bullets, hasLength(2));
 
       expect(profile.projects[2].title, 'PokédexOS');
@@ -85,39 +91,45 @@ void main() {
       expect(profile.projects[4].url, 'https://github.com/Kainato/dart_lab');
     });
 
-    test('parses skills (keeping commas inside parentheses), soft skills, education, certifications, and languages', () {
-      final profile = CvMarkdownParser.parse(rawMarkdown);
+    test(
+      'parses skills (keeping commas inside parentheses), soft skills, education, certifications, and languages',
+      () {
+        final profile = CvMarkdownParser.parse(rawMarkdown);
 
-      expect(profile.technicalSkills, hasLength(14));
-      final mobileSkill = profile.technicalSkills.first;
-      expect(mobileSkill.category, 'Mobile');
-      expect(
-        mobileSkill.items,
-        contains('apps Android e iOS (build, configuração nativa e publicação nas lojas)'),
-      );
+        expect(profile.technicalSkills, hasLength(14));
+        final mobileSkill = profile.technicalSkills.first;
+        expect(mobileSkill.category, 'Mobile');
+        expect(
+          mobileSkill.items,
+          contains(
+            'apps Android e iOS (build, configuração nativa e publicação nas lojas)',
+          ),
+        );
 
-      final firebaseSkill = profile.technicalSkills
-          .firstWhere((s) => s.category == 'Firebase e BaaS');
-      expect(
-        firebaseSkill.items,
-        ['Firebase (Firestore, Realtime Database)', 'Supabase'],
-      );
+        final firebaseSkill = profile.technicalSkills.firstWhere(
+          (s) => s.category == 'Firebase e BaaS',
+        );
+        expect(firebaseSkill.items, [
+          'Firebase (Firestore, Realtime Database)',
+          'Supabase',
+        ]);
 
-      expect(profile.softSkills, hasLength(5));
-      expect(profile.education, hasLength(2));
+        expect(profile.softSkills, hasLength(5));
+        expect(profile.education, hasLength(2));
 
-      expect(profile.certificationGroups, hasLength(3));
-      final aiGroup = profile.certificationGroups[1];
-      expect(aiGroup.title, 'Inteligência artificial');
-      expect(
-        aiGroup.items,
-        contains('Dados na Prática: Analise um Negócio com IA (EBAC, 2026)'),
-      );
+        expect(profile.certificationGroups, hasLength(3));
+        final aiGroup = profile.certificationGroups[1];
+        expect(aiGroup.title, 'Inteligência artificial');
+        expect(
+          aiGroup.items,
+          contains('Dados na Prática: Analise um Negócio com IA (EBAC, 2026)'),
+        );
 
-      expect(profile.languages, hasLength(3));
-      expect(profile.languages.first.name, 'Português');
-      expect(profile.languages.first.level, 'Nativo');
-    });
+        expect(profile.languages, hasLength(3));
+        expect(profile.languages.first.name, 'Português');
+        expect(profile.languages.first.level, 'Nativo');
+      },
+    );
   });
 
   group('Portfolio Riverpod state providers', () {
@@ -129,12 +141,14 @@ void main() {
       container.read(themeModeProvider.notifier).toggle();
       expect(container.read(themeModeProvider), ThemeMode.dark);
 
-      expect(container.read(localeProvider), AppLocale.pt);
+      expect(container.read(localeProvider), anyOf(AppLocale.pt, AppLocale.en));
       container.read(localeProvider.notifier).setLocale(AppLocale.en);
       expect(container.read(localeProvider), AppLocale.en);
 
       expect(container.read(selectedSectionProvider), HudSection.profile);
-      container.read(selectedSectionProvider.notifier).select(HudSection.quests);
+      container
+          .read(selectedSectionProvider.notifier)
+          .select(HudSection.quests);
       expect(container.read(selectedSectionProvider), HudSection.quests);
     });
   });

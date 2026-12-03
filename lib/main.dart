@@ -96,79 +96,99 @@ class _DesktopHudShell extends ConsumerWidget {
           ),
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: HudTokens.maxContentWidth),
+              constraints: const BoxConstraints(
+                maxWidth: HudTokens.maxContentWidth,
+              ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: HudTokens.gutterLg,
                   vertical: HudTokens.gutterMd,
                 ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Wrap(
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        spacing: HudTokens.gutterMd,
-                        runSpacing: HudTokens.gutterSm,
-                        children: [
-                          const CircleAvatar(
-                            radius: 22,
-                            backgroundImage: AssetImage(
-                              'assets/home/caio_portrait.jpg',
-                            ),
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'CAIO CALADO',
-                                style: text.titleLg.copyWith(
-                                  color: colors.onSurface,
-                                  fontWeight: FontWeight.w700,
-                                ),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final compact = constraints.maxWidth < 980;
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            const CircleAvatar(
+                              radius: 22,
+                              backgroundImage: AssetImage(
+                                'assets/home/caio_portrait.jpg',
                               ),
-                              const SizedBox(height: HudTokens.gutterXs),
-                              Row(
+                            ),
+                            const SizedBox(width: HudTokens.gutterMd),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  _HudPill(text: profile.metrics.levelBadge),
-                                  const SizedBox(width: HudTokens.gutterSm),
-                                  SizedBox(
-                                    width: 180,
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(
-                                        HudTokens.radiusSm,
-                                      ),
-                                      child: LinearProgressIndicator(
-                                        minHeight: 8,
-                                        value: 1,
-                                        backgroundColor: colors.surfaceContainerHigh,
-                                        color: colors.hpEmerald,
-                                      ),
+                                  Text(
+                                    'CAIO CALADO',
+                                    overflow: TextOverflow.ellipsis,
+                                    style: text.titleLg.copyWith(
+                                      color: colors.onSurface,
+                                      fontWeight: FontWeight.w700,
                                     ),
                                   ),
-                                  const SizedBox(width: HudTokens.gutterSm),
-                                  Text(
-                                    'FLUTTER • REMOTE',
-                                    style: text.monoSm.copyWith(
-                                      color: colors.onSurfaceVariant,
-                                    ),
+                                  const SizedBox(height: HudTokens.gutterXs),
+                                  Wrap(
+                                    crossAxisAlignment:
+                                        WrapCrossAlignment.center,
+                                    spacing: HudTokens.gutterSm,
+                                    runSpacing: HudTokens.gutterXs,
+                                    children: [
+                                      _HudPill(
+                                        text: profile.metrics.levelBadge,
+                                      ),
+                                      SizedBox(
+                                        width: compact ? 130 : 180,
+                                        child: ClipRRect(
+                                          borderRadius: BorderRadius.circular(
+                                            HudTokens.radiusSm,
+                                          ),
+                                          child: LinearProgressIndicator(
+                                            minHeight: 8,
+                                            value: 1,
+                                            backgroundColor:
+                                                colors.surfaceContainerHigh,
+                                            color: colors.hpEmerald,
+                                          ),
+                                        ),
+                                      ),
+                                      Text(
+                                        'FLUTTER • REMOTE',
+                                        style: text.monoSm.copyWith(
+                                          color: colors.onSurfaceVariant,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: HudTokens.gutterMd),
-                    _ThemeToggle(isDark: isDark),
-                    const SizedBox(width: HudTokens.gutterSm),
-                    _LanguageToggle(locale: locale),
-                    const SizedBox(width: HudTokens.gutterSm),
-                    FilledButton.tonal(
-                      onPressed: () => _launchMail(profile.contact.email),
-                      child: Text(strings.contactCta),
-                    ),
-                  ],
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: HudTokens.gutterSm),
+                        Wrap(
+                          spacing: HudTokens.gutterSm,
+                          runSpacing: HudTokens.gutterSm,
+                          children: [
+                            _ThemeToggle(isDark: isDark),
+                            _LanguageToggle(locale: locale),
+                            Tooltip(
+                              message: strings.contactCta,
+                              child: FilledButton.tonal(
+                                onPressed: () =>
+                                    _launchMail(profile.contact.email),
+                                child: Text(strings.contactCta),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),
@@ -181,7 +201,9 @@ class _DesktopHudShell extends ConsumerWidget {
           ),
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: HudTokens.maxContentWidth),
+              constraints: const BoxConstraints(
+                maxWidth: HudTokens.maxContentWidth,
+              ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: HudTokens.gutterLg,
@@ -209,11 +231,21 @@ class _DesktopHudShell extends ConsumerWidget {
             padding: const EdgeInsets.all(HudTokens.gutterLg),
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: HudTokens.maxContentWidth),
-                child: _SectionPanel(
-                  profile: profile,
-                  section: selected,
-                  isMobile: false,
+                constraints: const BoxConstraints(
+                  maxWidth: HudTokens.maxContentWidth,
+                ),
+                child: AnimatedSwitcher(
+                  duration: HudTokens.surfaceEnterDuration,
+                  switchInCurve: HudTokens.surfaceEnterCurve,
+                  switchOutCurve: HudTokens.surfaceExitCurve,
+                  child: KeyedSubtree(
+                    key: ValueKey(selected),
+                    child: _SectionPanel(
+                      profile: profile,
+                      section: selected,
+                      isMobile: false,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -255,8 +287,11 @@ class _MobileStartHub extends ConsumerWidget {
                   ),
                 ),
                 _CompactIconButton(
+                  key: const ValueKey('mobile-theme-toggle'),
                   icon: isDark ? Icons.dark_mode : Icons.light_mode,
-                  onPressed: () => ref.read(themeModeProvider.notifier).toggle(),
+                  onPressed: () =>
+                      ref.read(themeModeProvider.notifier).toggle(),
+                  tooltip: strings.pick('Alternar tema', 'Toggle theme'),
                 ),
                 const SizedBox(width: HudTokens.gutterXs),
                 _CompactLocaleButton(locale: locale),
@@ -270,7 +305,9 @@ class _MobileStartHub extends ConsumerWidget {
                 children: HudSection.values
                     .map(
                       (section) => Padding(
-                        padding: const EdgeInsets.only(bottom: HudTokens.gutterSm),
+                        padding: const EdgeInsets.only(
+                          bottom: HudTokens.gutterSm,
+                        ),
                         child: _MobilePortalTile(
                           label: _portalLabel(strings, section),
                           onTap: () {
@@ -302,10 +339,7 @@ class _MobileStartHub extends ConsumerWidget {
 }
 
 class _MobileSectionPage extends ConsumerWidget {
-  const _MobileSectionPage({
-    required this.profile,
-    required this.section,
-  });
+  const _MobileSectionPage({required this.profile, required this.section});
 
   final CvProfile profile;
   final HudSection section;
@@ -346,7 +380,19 @@ class _MobileSectionPage extends ConsumerWidget {
             ),
             child: Padding(
               padding: const EdgeInsets.all(HudTokens.gutterMd),
-              child: _SectionPanel(profile: profile, section: section, isMobile: true),
+              child: AnimatedSwitcher(
+                duration: HudTokens.surfaceEnterDuration,
+                switchInCurve: HudTokens.surfaceEnterCurve,
+                switchOutCurve: HudTokens.surfaceExitCurve,
+                child: KeyedSubtree(
+                  key: ValueKey(section),
+                  child: _SectionPanel(
+                    profile: profile,
+                    section: section,
+                    isMobile: true,
+                  ),
+                ),
+              ),
             ),
           ),
         ),
@@ -393,85 +439,68 @@ class _ProfilePanel extends ConsumerWidget {
     final text = context.hudText;
     final strings = HudStrings(ref.watch(localeProvider));
 
-    final stats = [
-      (strings.statYearsLabel, profile.metrics.yearsExperience),
-      (strings.statDownloadsLabel, profile.metrics.playStoreDownloads),
-      (strings.statClinicsLabel, profile.metrics.activeClinics),
-      (strings.statProfilesLabel, profile.metrics.activeProfiles),
-    ];
+    final titleStyle = text.titleLg.copyWith(color: colors.primary);
+    final stackCategory = profile.technicalSkills.firstWhere(
+      (skill) => skill.category.toLowerCase().contains('arquitetura'),
+      orElse: () => const CvSkillCategory(category: 'Arquitetura', items: []),
+    );
+    final coreStack = stackCategory.items.isNotEmpty
+        ? stackCategory.items.take(3).join(' • ')
+        : 'Flutter • Riverpod • Clean Architecture';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const CircleAvatar(
-              radius: 30,
-              backgroundImage: AssetImage('assets/home/caio_portrait.jpg'),
-            ),
-            const SizedBox(width: HudTokens.gutterMd),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    profile.fullName,
-                    style: text.headlineMd.copyWith(color: colors.onSurface),
-                  ),
-                  const SizedBox(height: HudTokens.gutterXs),
-                  Text(
-                    strings.heroSubtitle,
-                    style: text.bodyMd.copyWith(color: colors.onSurfaceVariant),
-                  ),
-                  const SizedBox(height: HudTokens.gutterSm),
-                  _HudPill(text: strings.availabilityBadge),
-                ],
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: HudTokens.gutterMd),
         Text(
-          strings.translateCvText(profile.summary),
-          style: text.bodyMd.copyWith(color: colors.onSurfaceVariant),
-        ),
-        const SizedBox(height: HudTokens.gutterMd),
-        Text(
-          strings.playerStatsTitle,
-          style: text.titleLg.copyWith(color: colors.primary),
+          strings.pick('PLAYER DOSSIER', 'PLAYER DOSSIER'),
+          style: titleStyle,
         ),
         const SizedBox(height: HudTokens.gutterSm),
-        GridView.builder(
-          itemCount: stats.length,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: isMobile ? 2 : 4,
-            crossAxisSpacing: HudTokens.gutterSm,
-            mainAxisSpacing: HudTokens.gutterSm,
-            childAspectRatio: 2,
-          ),
-          itemBuilder: (context, index) {
-            final item = stats[index];
-            return _StatTile(label: item.$1, value: item.$2);
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final compact = constraints.maxWidth < 860;
+            if (compact) {
+              return Column(
+                children: [
+                  _HeroDossierCard(profile: profile),
+                  const SizedBox(height: HudTokens.gutterSm),
+                  _StatusDossierCard(
+                    profile: profile,
+                    coreStack: coreStack,
+                    isMobile: true,
+                  ),
+                ],
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(flex: 3, child: _HeroDossierCard(profile: profile)),
+                const SizedBox(width: HudTokens.gutterSm),
+                Expanded(
+                  flex: 2,
+                  child: _StatusDossierCard(
+                    profile: profile,
+                    coreStack: coreStack,
+                    isMobile: false,
+                  ),
+                ),
+              ],
+            );
           },
         ),
         const SizedBox(height: HudTokens.gutterMd),
-        Text(
-          strings.softSkillsHeading,
-          style: text.titleLg.copyWith(color: colors.primary),
-        ),
+        Text(strings.softSkillsHeading, style: titleStyle),
         const SizedBox(height: HudTokens.gutterSm),
-        ...profile.softSkills.take(3).map(
-              (skill) => Padding(
-                padding: const EdgeInsets.only(bottom: HudTokens.gutterSm),
-                child: _InfoCard(
-                  title: strings.translateCvText(skill.title),
-                  body: strings.translateCvText(skill.description),
-                ),
-              ),
+        ...profile.softSkills.map(
+          (skill) => Padding(
+            padding: const EdgeInsets.only(bottom: HudTokens.gutterSm),
+            child: _InfoCard(
+              title: strings.translateCvText(skill.title),
+              body: strings.translateCvText(skill.description),
             ),
+          ),
+        ),
       ],
     );
   }
@@ -502,21 +531,24 @@ class _QuestsPanel extends ConsumerWidget {
           style: text.monoSm.copyWith(color: colors.onSurfaceVariant),
         ),
         const SizedBox(height: HudTokens.gutterMd),
-        ...profile.experiences.map(
-          (exp) => Padding(
+        ...profile.experiences.asMap().entries.map((entry) {
+          final index = entry.key;
+          final exp = entry.value;
+          final tags = _buildExperienceTags(exp);
+          return Padding(
             padding: const EdgeInsets.only(bottom: HudTokens.gutterSm),
-            child: _InfoCard(
+            child: _QuestLogCard(
+              order: index + 1,
+              isActive: exp.isActive,
               title:
                   '${strings.translateCvText(exp.role)} • ${strings.translateCvText(exp.company)}',
-              subtitle: strings.translateCvText(exp.period),
-              body: exp.bullets
-                  .take(isMobile ? 2 : 3)
-                  .map(strings.translateCvText)
-                  .join('\n• ')
-                  .replaceFirstMapped(RegExp(r'^'), (_) => '• '),
+              period: strings.translateCvText(exp.period),
+              tags: tags,
+              bullets: exp.bullets.map(strings.translateCvText).toList(),
+              maxBullets: isMobile ? 3 : 5,
             ),
-          ),
-        ),
+          );
+        }),
       ],
     );
   }
@@ -533,6 +565,7 @@ class _ProjectsPanel extends ConsumerWidget {
     final colors = context.hudColors;
     final text = context.hudText;
     final strings = HudStrings(ref.watch(localeProvider));
+    final projects = profile.projects.take(5).toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -543,25 +576,50 @@ class _ProjectsPanel extends ConsumerWidget {
         ),
         const SizedBox(height: HudTokens.gutterXs),
         Text(
-          strings.equippedItems(profile.projects.length),
+          strings.equippedItems(projects.length),
           style: text.monoSm.copyWith(color: colors.onSurfaceVariant),
         ),
         const SizedBox(height: HudTokens.gutterMd),
-        ...profile.projects.map(
-          (project) => Padding(
-            padding: const EdgeInsets.only(bottom: HudTokens.gutterSm),
-            child: _InfoCard(
-              title: strings.translateCvText(project.title),
-              subtitle: strings.translateCvText(project.stack),
-              body: strings.translateCvText(project.summary),
-              trailing: project.url.isNotEmpty
-                  ? OutlinedButton(
-                      onPressed: () => _launchExternal(project.url),
-                      child: Text(strings.projectActionLabel(project.url, project.title)),
-                    )
-                  : null,
-            ),
-          ),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.maxWidth;
+            final crossAxisCount = width >= 980
+                ? 3
+                : width >= 640
+                ? 2
+                : 1;
+
+            return GridView.builder(
+              itemCount: projects.length,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: crossAxisCount,
+                mainAxisSpacing: HudTokens.gutterSm,
+                crossAxisSpacing: HudTokens.gutterSm,
+                childAspectRatio: crossAxisCount == 1 ? 1.65 : 1.15,
+              ),
+              itemBuilder: (context, index) {
+                final project = projects[index];
+                return _InventoryCard(
+                  title: strings.translateCvText(project.title),
+                  stack: strings.translateCvText(project.stack),
+                  summary: strings.translateCvText(project.summary),
+                  bullets: project.bullets
+                      .take(2)
+                      .map(strings.translateCvText)
+                      .toList(),
+                  actionLabel: strings.projectActionLabel(
+                    project.url,
+                    project.title,
+                  ),
+                  onTap: project.url.isNotEmpty
+                      ? () => _launchExternal(project.url)
+                      : null,
+                );
+              },
+            );
+          },
         ),
       ],
     );
@@ -579,6 +637,14 @@ class _SkillsPanel extends ConsumerWidget {
     final colors = context.hudColors;
     final text = context.hudText;
     final strings = HudStrings(ref.watch(localeProvider));
+    final management = profile.technicalSkills
+        .where(
+          (category) =>
+              category.category.toLowerCase().contains('gest') ||
+              category.category.toLowerCase().contains('metod'),
+        )
+        .expand((category) => category.items)
+        .toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -588,39 +654,507 @@ class _SkillsPanel extends ConsumerWidget {
           style: text.headlineMd.copyWith(color: colors.primary),
         ),
         const SizedBox(height: HudTokens.gutterMd),
-        _InfoCard(
-          title: strings.techStackCardTitle,
-          body: profile.technicalSkills
-              .take(4)
-              .map(
-                (skill) =>
-                    '• ${strings.translateCvText(skill.category)}: ${skill.items.map(strings.translateCvText).join(', ')}',
-              )
-              .join('\n'),
-        ),
-        const SizedBox(height: HudTokens.gutterSm),
-        _InfoCard(
-          title: strings.educationCardTitle,
-          body: [
-            ...profile.education.map((e) => '• ${strings.translateCvText(e.rawText)}'),
-            ...profile.certificationGroups
-                .take(2)
-                .map((group) => '• ${strings.translateCvText(group.title)}'),
-          ].join('\n'),
-        ),
-        const SizedBox(height: HudTokens.gutterSm),
-        _InfoCard(
-          title: strings.languagesCardTitle,
-          body: profile.languages
-              .map(
-                (lang) =>
-                    '• ${strings.translateCvText(lang.name)}: ${strings.translateCvText(lang.level)}',
-              )
-              .join('\n'),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.maxWidth;
+            final crossAxisCount = width >= 1000
+                ? 3
+                : width >= 640
+                ? 2
+                : 1;
+            final cards = [
+              _InfoCard(
+                title: strings.techStackCardTitle,
+                body: profile.technicalSkills
+                    .take(6)
+                    .map(
+                      (skill) =>
+                          '• ${strings.translateCvText(skill.category)}: ${skill.items.take(4).map(strings.translateCvText).join(', ')}',
+                    )
+                    .join('\n'),
+              ),
+              _InfoCard(
+                title: strings.educationCardTitle,
+                body: [
+                  ...profile.education.map(
+                    (e) => '• ${strings.translateCvText(e.rawText)}',
+                  ),
+                  ...profile.certificationGroups.map(
+                    (group) =>
+                        '• ${strings.translateCvText(group.title)} (${group.items.length})',
+                  ),
+                ].join('\n'),
+              ),
+              _InfoCard(
+                title: strings.languagesCardTitle,
+                body: [
+                  ...profile.languages.map(
+                    (lang) =>
+                        '• ${strings.translateCvText(lang.name)}: ${strings.translateCvText(lang.level)}',
+                  ),
+                  if (management.isNotEmpty) ...[
+                    '• ${strings.pick('Gestão', 'Management')}: ${management.map(strings.translateCvText).join(', ')}',
+                  ],
+                ].join('\n'),
+              ),
+            ];
+
+            return GridView.builder(
+              itemCount: cards.length,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: crossAxisCount,
+                mainAxisSpacing: HudTokens.gutterSm,
+                crossAxisSpacing: HudTokens.gutterSm,
+                childAspectRatio: crossAxisCount == 1 ? 2.4 : 1.05,
+              ),
+              itemBuilder: (context, index) => cards[index],
+            );
+          },
         ),
       ],
     );
   }
+}
+
+class _HeroDossierCard extends ConsumerWidget {
+  const _HeroDossierCard({required this.profile});
+
+  final CvProfile profile;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = context.hudColors;
+    final text = context.hudText;
+    final strings = HudStrings(ref.watch(localeProvider));
+
+    return Container(
+      padding: const EdgeInsets.all(HudTokens.gutterMd),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(HudTokens.radiusDefault),
+        border: Border.all(color: colors.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const CircleAvatar(
+                radius: 34,
+                backgroundImage: AssetImage('assets/home/caio_portrait.jpg'),
+              ),
+              const SizedBox(width: HudTokens.gutterMd),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      profile.fullName,
+                      style: text.headlineMd.copyWith(color: colors.onSurface),
+                    ),
+                    const SizedBox(height: HudTokens.gutterXs),
+                    Text(
+                      strings.heroSubtitle,
+                      style: text.bodyMd.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: HudTokens.gutterSm),
+                    _HudPill(text: strings.availabilityBadge),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: HudTokens.gutterMd),
+          Text(
+            strings.translateCvText(profile.summary),
+            style: text.bodyMd.copyWith(color: colors.onSurfaceVariant),
+          ),
+          const SizedBox(height: HudTokens.gutterMd),
+          Text(
+            strings.pick('Links Rápidos', 'Quick Links'),
+            style: text.titleMd.copyWith(color: colors.primary),
+          ),
+          const SizedBox(height: HudTokens.gutterSm),
+          Wrap(
+            spacing: HudTokens.gutterSm,
+            runSpacing: HudTokens.gutterSm,
+            children: [
+              _QuickLinkButton(
+                label: 'LinkedIn',
+                icon: Icons.badge_outlined,
+                onTap: () => _launchExternal(profile.contact.linkedInUrl),
+              ),
+              _QuickLinkButton(
+                label: 'GitHub',
+                icon: Icons.code,
+                onTap: () => _launchExternal(profile.contact.githubUrl),
+              ),
+              _QuickLinkButton(
+                label: strings.pick('Portfólio', 'Portfolio'),
+                icon: Icons.public,
+                onTap: () => _launchExternal(profile.contact.portfolioUrl),
+              ),
+              _QuickLinkButton(
+                label: strings.pick('Telefone', 'Phone'),
+                icon: Icons.phone,
+                onTap: () => _launchPhone(profile.contact.phone),
+              ),
+              _QuickLinkButton(
+                label: 'E-mail',
+                icon: Icons.mail_outline,
+                onTap: () => _launchMail(profile.contact.email),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StatusDossierCard extends ConsumerWidget {
+  const _StatusDossierCard({
+    required this.profile,
+    required this.coreStack,
+    required this.isMobile,
+  });
+
+  final CvProfile profile;
+  final String coreStack;
+  final bool isMobile;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = context.hudColors;
+    final text = context.hudText;
+    final strings = HudStrings(ref.watch(localeProvider));
+
+    final stats = [
+      (strings.statYearsLabel, profile.metrics.yearsExperience),
+      (strings.statDownloadsLabel, profile.metrics.playStoreDownloads),
+      (strings.statClinicsLabel, profile.metrics.activeClinics),
+      (strings.statProfilesLabel, profile.metrics.activeProfiles),
+      ('CORE STACK', coreStack),
+    ];
+
+    return Container(
+      padding: const EdgeInsets.all(HudTokens.gutterMd),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(HudTokens.radiusDefault),
+        border: Border.all(color: colors.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            strings.playerStatsTitle,
+            style: text.titleLg.copyWith(color: colors.primary),
+          ),
+          const SizedBox(height: HudTokens.gutterSm),
+          ...stats.map((item) {
+            final isCore = item.$1 == 'CORE STACK';
+            return Padding(
+              padding: const EdgeInsets.only(bottom: HudTokens.gutterSm),
+              child: Container(
+                padding: const EdgeInsets.all(HudTokens.gutterSm),
+                decoration: BoxDecoration(
+                  color: colors.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(HudTokens.radiusSm),
+                ),
+                child: Row(
+                  crossAxisAlignment: isCore
+                      ? CrossAxisAlignment.start
+                      : CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        item.$1,
+                        style: text.monoSm.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: HudTokens.gutterSm),
+                    Expanded(
+                      flex: isCore ? 5 : 3,
+                      child: Text(
+                        item.$2,
+                        style: (isCore ? text.bodySm : text.titleMd).copyWith(
+                          color: colors.onSurface,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }),
+        ],
+      ),
+    );
+  }
+}
+
+class _QuickLinkButton extends StatelessWidget {
+  const _QuickLinkButton({
+    required this.label,
+    required this.icon,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.hudColors;
+    final text = context.hudText;
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(HudTokens.radiusSm),
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: HudTokens.gutterSm,
+          vertical: HudTokens.gutterSm,
+        ),
+        decoration: BoxDecoration(
+          color: colors.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(HudTokens.radiusSm),
+          border: Border.all(color: colors.outlineVariant),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 15, color: colors.primary),
+            const SizedBox(width: HudTokens.gutterXs),
+            Text(label, style: text.labelMd.copyWith(color: colors.onSurface)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _QuestLogCard extends ConsumerWidget {
+  const _QuestLogCard({
+    required this.order,
+    required this.isActive,
+    required this.title,
+    required this.period,
+    required this.tags,
+    required this.bullets,
+    required this.maxBullets,
+  });
+
+  final int order;
+  final bool isActive;
+  final String title;
+  final String period;
+  final List<String> tags;
+  final List<String> bullets;
+  final int maxBullets;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = context.hudColors;
+    final text = context.hudText;
+    final strings = HudStrings(ref.watch(localeProvider));
+
+    return Container(
+      padding: const EdgeInsets.all(HudTokens.gutterMd),
+      decoration: BoxDecoration(
+        color: isActive
+            ? colors.surfaceContainerHigh
+            : colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(HudTokens.radiusDefault),
+        border: Border.all(
+          color: isActive ? colors.primary : colors.outlineVariant,
+          width: isActive ? 1.4 : 1,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              _HudPill(
+                text: isActive
+                    ? strings.pick('ACTIVE QUEST', 'ACTIVE QUEST')
+                    : strings.pick('QUEST CLEARED', 'QUEST CLEARED'),
+              ),
+              const SizedBox(width: HudTokens.gutterSm),
+              Text(
+                '#$order',
+                style: text.monoSm.copyWith(color: colors.primary),
+              ),
+            ],
+          ),
+          const SizedBox(height: HudTokens.gutterSm),
+          Text(title, style: text.titleMd.copyWith(color: colors.onSurface)),
+          const SizedBox(height: HudTokens.gutterXs),
+          Text(
+            period,
+            style: text.monoSm.copyWith(color: colors.onSurfaceVariant),
+          ),
+          if (tags.isNotEmpty) ...[
+            const SizedBox(height: HudTokens.gutterSm),
+            Wrap(
+              spacing: HudTokens.gutterXs,
+              runSpacing: HudTokens.gutterXs,
+              children: tags
+                  .map(
+                    (tag) => Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: HudTokens.gutterSm,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colors.surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(HudTokens.radiusSm),
+                      ),
+                      child: Text(
+                        tag,
+                        style: text.monoSm.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ],
+          const SizedBox(height: HudTokens.gutterSm),
+          ...bullets
+              .take(maxBullets)
+              .map(
+                (bullet) => Padding(
+                  padding: const EdgeInsets.only(bottom: HudTokens.gutterXs),
+                  child: Text(
+                    '• $bullet',
+                    style: text.bodySm.copyWith(color: colors.onSurfaceVariant),
+                  ),
+                ),
+              ),
+        ],
+      ),
+    );
+  }
+}
+
+class _InventoryCard extends StatelessWidget {
+  const _InventoryCard({
+    required this.title,
+    required this.stack,
+    required this.summary,
+    required this.bullets,
+    required this.actionLabel,
+    required this.onTap,
+  });
+
+  final String title;
+  final String stack;
+  final String summary;
+  final List<String> bullets;
+  final String actionLabel;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.hudColors;
+    final text = context.hudText;
+
+    return Container(
+      padding: const EdgeInsets.all(HudTokens.gutterMd),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(HudTokens.radiusDefault),
+        border: Border.all(color: colors.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: text.titleMd.copyWith(color: colors.onSurface),
+          ),
+          const SizedBox(height: HudTokens.gutterXs),
+          Text(stack, style: text.monoSm.copyWith(color: colors.primary)),
+          const SizedBox(height: HudTokens.gutterSm),
+          Text(
+            summary,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: text.bodySm.copyWith(color: colors.onSurfaceVariant),
+          ),
+          if (bullets.isNotEmpty) ...[
+            const SizedBox(height: HudTokens.gutterSm),
+            ...bullets.map(
+              (bullet) => Padding(
+                padding: const EdgeInsets.only(bottom: HudTokens.gutterXs),
+                child: Text(
+                  '• $bullet',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: text.bodySm.copyWith(color: colors.onSurfaceVariant),
+                ),
+              ),
+            ),
+          ],
+          const Spacer(),
+          if (onTap != null)
+            Align(
+              alignment: Alignment.bottomRight,
+              child: OutlinedButton.icon(
+                onPressed: onTap,
+                icon: const Icon(Icons.open_in_new, size: 16),
+                label: Text(actionLabel),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+List<String> _buildExperienceTags(CvExperience exp) {
+  final source = '${exp.role} ${exp.company} ${exp.bullets.join(' ')}'
+      .toLowerCase();
+  final tags = <String>[];
+
+  void match(String key, String tag) {
+    if (source.contains(key) && !tags.contains(tag)) {
+      tags.add(tag);
+    }
+  }
+
+  match('flutter', 'Flutter');
+  match('dart', 'Dart');
+  match('riverpod', 'Riverpod');
+  match('mobx', 'MobX');
+  match('provider', 'Provider');
+  match('getx', 'GetX');
+  match('dio', 'Dio');
+  match('laravel', 'Laravel');
+  match('filament', 'Filament');
+  match('docker', 'Docker');
+  match('firebase', 'Firebase');
+  match('jira', 'Jira');
+  match('scrum', 'Scrum');
+  match('kanban', 'Kanban');
+  match('github actions', 'CI/CD');
+
+  return tags.take(5).toList();
 }
 
 class _ThemeToggle extends ConsumerWidget {
@@ -633,14 +1167,18 @@ class _ThemeToggle extends ConsumerWidget {
     return _SegmentedFrame(
       children: [
         _SegmentButton(
+          key: const ValueKey('theme-light'),
           label: 'LIGHT',
           selected: !isDark,
-          onTap: () => ref.read(themeModeProvider.notifier).setMode(ThemeMode.light),
+          onTap: () =>
+              ref.read(themeModeProvider.notifier).setMode(ThemeMode.light),
         ),
         _SegmentButton(
+          key: const ValueKey('theme-dark'),
           label: 'DARK',
           selected: isDark,
-          onTap: () => ref.read(themeModeProvider.notifier).setMode(ThemeMode.dark),
+          onTap: () =>
+              ref.read(themeModeProvider.notifier).setMode(ThemeMode.dark),
         ),
       ],
     );
@@ -657,14 +1195,18 @@ class _LanguageToggle extends ConsumerWidget {
     return _SegmentedFrame(
       children: [
         _SegmentButton(
+          key: const ValueKey('lang-pt'),
           label: 'PT',
           selected: locale == AppLocale.pt,
-          onTap: () => ref.read(localeProvider.notifier).setLocale(AppLocale.pt),
+          onTap: () =>
+              ref.read(localeProvider.notifier).setLocale(AppLocale.pt),
         ),
         _SegmentButton(
+          key: const ValueKey('lang-en'),
           label: 'EN',
           selected: locale == AppLocale.en,
-          onTap: () => ref.read(localeProvider.notifier).setLocale(AppLocale.en),
+          onTap: () =>
+              ref.read(localeProvider.notifier).setLocale(AppLocale.en),
         ),
       ],
     );
@@ -688,8 +1230,12 @@ class _DesktopTabButton extends ConsumerWidget {
     final text = context.hudText;
 
     return InkWell(
+      key: ValueKey('desktop-tab-${section.name}'),
       borderRadius: BorderRadius.circular(HudTokens.radiusDefault),
       onTap: () => ref.read(selectedSectionProvider.notifier).select(section),
+      mouseCursor: SystemMouseCursors.click,
+      hoverColor: colors.primary.withValues(alpha: 0.08),
+      focusColor: colors.primary.withValues(alpha: 0.14),
       child: AnimatedContainer(
         duration: HudTokens.stateChangeDuration,
         curve: HudTokens.stateChangeCurve,
@@ -737,6 +1283,7 @@ class _SegmentedFrame extends StatelessWidget {
 
 class _SegmentButton extends StatelessWidget {
   const _SegmentButton({
+    super.key,
     required this.label,
     required this.selected,
     required this.onTap,
@@ -753,6 +1300,9 @@ class _SegmentButton extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(HudTokens.radiusSm),
       onTap: onTap,
+      mouseCursor: SystemMouseCursors.click,
+      hoverColor: colors.primary.withValues(alpha: 0.08),
+      focusColor: colors.primary.withValues(alpha: 0.14),
       child: AnimatedContainer(
         duration: HudTokens.stateChangeDuration,
         curve: HudTokens.stateChangeCurve,
@@ -822,10 +1372,7 @@ class _StatTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(
-            value,
-            style: text.titleLg.copyWith(color: colors.onSurface),
-          ),
+          Text(value, style: text.titleLg.copyWith(color: colors.onSurface)),
           Text(
             label,
             maxLines: 1,
@@ -839,17 +1386,10 @@ class _StatTile extends StatelessWidget {
 }
 
 class _InfoCard extends StatelessWidget {
-  const _InfoCard({
-    required this.title,
-    this.subtitle,
-    required this.body,
-    this.trailing,
-  });
+  const _InfoCard({required this.title, required this.body});
 
   final String title;
-  final String? subtitle;
   final String body;
-  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -867,31 +1407,12 @@ class _InfoCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: text.titleMd.copyWith(color: colors.onSurface),
-                    ),
-                    if (subtitle case final subtitleText?) ...[
-                      const SizedBox(height: HudTokens.gutterXs),
-                      Text(
-                        subtitleText,
-                        style: text.monoSm.copyWith(color: colors.onSurfaceVariant),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              ...[trailing].whereType<Widget>(),
-            ],
-          ),
+          Text(title, style: text.titleMd.copyWith(color: colors.onSurface)),
           const SizedBox(height: HudTokens.gutterSm),
-          Text(body, style: text.bodyMd.copyWith(color: colors.onSurfaceVariant)),
+          Text(
+            body,
+            style: text.bodyMd.copyWith(color: colors.onSurfaceVariant),
+          ),
         ],
       ),
     );
@@ -985,8 +1506,12 @@ class _MobilePortalTile extends StatelessWidget {
     final text = context.hudText;
 
     return InkWell(
+      key: ValueKey('mobile-portal-$label'),
       borderRadius: BorderRadius.circular(HudTokens.radiusDefault),
       onTap: onTap,
+      mouseCursor: SystemMouseCursors.click,
+      hoverColor: colors.primary.withValues(alpha: 0.08),
+      focusColor: colors.primary.withValues(alpha: 0.14),
       child: Container(
         padding: const EdgeInsets.symmetric(
           horizontal: HudTokens.gutterMd,
@@ -1005,7 +1530,11 @@ class _MobilePortalTile extends StatelessWidget {
                 style: text.labelLg.copyWith(color: colors.onSurface),
               ),
             ),
-            Icon(Icons.arrow_forward_ios, size: 16, color: colors.onSurfaceVariant),
+            Icon(
+              Icons.arrow_forward_ios,
+              size: 16,
+              color: colors.onSurfaceVariant,
+            ),
           ],
         ),
       ),
@@ -1014,17 +1543,26 @@ class _MobilePortalTile extends StatelessWidget {
 }
 
 class _CompactIconButton extends StatelessWidget {
-  const _CompactIconButton({required this.icon, required this.onPressed});
+  const _CompactIconButton({
+    super.key,
+    required this.icon,
+    required this.onPressed,
+    this.tooltip,
+  });
 
   final IconData icon;
   final VoidCallback onPressed;
+  final String? tooltip;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.hudColors;
-    return InkWell(
+    final control = InkWell(
       borderRadius: BorderRadius.circular(HudTokens.radiusSm),
       onTap: onPressed,
+      mouseCursor: SystemMouseCursors.click,
+      hoverColor: colors.primary.withValues(alpha: 0.08),
+      focusColor: colors.primary.withValues(alpha: 0.14),
       child: Container(
         padding: const EdgeInsets.all(HudTokens.gutterXs),
         decoration: BoxDecoration(
@@ -1035,6 +1573,8 @@ class _CompactIconButton extends StatelessWidget {
         child: Icon(icon, size: 18),
       ),
     );
+    if (tooltip == null) return control;
+    return Tooltip(message: tooltip!, child: control);
   }
 }
 
@@ -1049,11 +1589,15 @@ class _CompactLocaleButton extends ConsumerWidget {
     final text = context.hudText;
 
     return InkWell(
+      key: const ValueKey('mobile-locale-toggle'),
       onTap: () {
         final next = locale == AppLocale.pt ? AppLocale.en : AppLocale.pt;
         ref.read(localeProvider.notifier).setLocale(next);
       },
       borderRadius: BorderRadius.circular(HudTokens.radiusSm),
+      mouseCursor: SystemMouseCursors.click,
+      hoverColor: colors.primary.withValues(alpha: 0.08),
+      focusColor: colors.primary.withValues(alpha: 0.14),
       child: Container(
         padding: const EdgeInsets.symmetric(
           horizontal: HudTokens.gutterSm,
@@ -1101,6 +1645,13 @@ String _portalLabel(HudStrings strings, HudSection section) {
 
 Future<void> _launchMail(String email) async {
   final uri = Uri(scheme: 'mailto', path: email);
+  await launchUrl(uri);
+}
+
+Future<void> _launchPhone(String rawPhone) async {
+  final digits = rawPhone.replaceAll(RegExp(r'[^0-9+]'), '');
+  if (digits.isEmpty) return;
+  final uri = Uri(scheme: 'tel', path: digits);
   await launchUrl(uri);
 }
 
