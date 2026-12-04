@@ -1,9 +1,9 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kainato_portfolio/core/theme/hud_theme.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/pages/portfolio_shell_page.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/preferences_providers.dart';
 import 'package:kainato_portfolio/l10n/generated/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Root widget for Caio Calado's Aincrad HUD Portfolio.
 class KainatoPortfolioApp extends ConsumerWidget {
@@ -20,7 +20,10 @@ class KainatoPortfolioApp extends ConsumerWidget {
       darkTheme: HudTheme.dark,
       themeMode: themeMode,
       locale: Locale(locale.name),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
       supportedLocales: AppLocalizations.supportedLocales,
       home: const SelectionArea(child: PortfolioShellPage()),
     );
