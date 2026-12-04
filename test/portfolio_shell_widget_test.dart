@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,11 +8,32 @@ import 'package:kainato_portfolio/features/portfolio/presentation/mobile/mobile_
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/navigation_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/portfolio_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/preferences_providers.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _TestPtLocaleNotifier extends LocaleNotifier {
   @override
   AppLocale build() => AppLocale.pt;
+}
+
+// Goldens are generated on Windows; CI (Linux) differs by sub-2% anti-aliasing.
+class _TolerantGoldenComparator extends LocalFileComparator {
+  _TolerantGoldenComparator(super.testFile, {this.tolerance = 0.02});
+
+  final double tolerance;
+
+  @override
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    final ComparisonResult result = await GoldenFileComparator.compareLists(
+      imageBytes,
+      await getGoldenBytes(golden),
+    );
+    final bool withinTolerance =
+        result.passed || result.diffPercent <= tolerance;
+    result.dispose();
+    if (withinTolerance) return true;
+    return super.compare(imageBytes, golden);
+  }
 }
 
 CvProfile _sampleProfile() {
@@ -190,6 +210,13 @@ Future<void> _loadBrandFonts() async {
 }
 
 void main() {
+  setUpAll(() {
+    final current = goldenFileComparator as LocalFileComparator;
+    goldenFileComparator = _TolerantGoldenComparator(
+      current.basedir.resolve('portfolio_shell_widget_test.dart'),
+    );
+  });
+
   testWidgets('troca de tema Light/Dark no desktop', (tester) async {
     await _pumpPortfolioApp(tester, size: const Size(1280, 900));
 
