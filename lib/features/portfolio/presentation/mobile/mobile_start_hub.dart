@@ -71,7 +71,10 @@ class MobileStartHub extends ConsumerWidget {
                         ),
                         child: MobilePortalTile(
                           label: portalLabel(strings, section),
-                          onTap: () {
+onTap: () {
+                            ref
+                                .read(selectedSectionProvider.notifier)
+                                .select(section);
                             Navigator.of(context).push(
                               MaterialPageRoute<void>(
                                 builder: (_) => MobileSectionPage(
