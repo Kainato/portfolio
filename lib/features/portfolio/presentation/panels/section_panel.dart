@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kainato_portfolio/features/portfolio/domain/entities/cv_profile.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/panels/profile_panel.dart';

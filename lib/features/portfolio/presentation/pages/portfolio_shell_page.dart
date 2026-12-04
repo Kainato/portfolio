@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kainato_portfolio/core/theme/hud_tokens.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/desktop/desktop_hud_shell.dart';

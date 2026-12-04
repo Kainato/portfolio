@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Exact color palette tokens from the Aincrad HUD HTML prototypes
 /// (Light Mode: Asuna Crimson; Dark Mode: Kirito Dark).
