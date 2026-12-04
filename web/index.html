@@ -1,62 +1,105 @@
 <!doctype html>
-<html>
+<html lang="pt-BR">
   <head>
-    <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-    <!-- <base href="$FLUTTER_BASE_HREF"> -->
+    <base href="$FLUTTER_BASE_HREF" />
 
     <meta charset="UTF-8" />
     <meta content="IE=Edge" http-equiv="X-UA-Compatible" />
     <meta
       name="description"
-      content="Portfólio de Caio Kainato Calado, gerente de projetos de TI e desenvolvedor Flutter para Android, iOS e Web."
+      content="Portfólio de Caio Calado, desenvolvedor Flutter com 6+ anos de experiência em apps Android, iOS e Web."
     />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#00B7F0" />
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Caio “Kainato” Calado — Gerente de Projetos de TI" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Caio Calado — Portfólio de Desenvolvedor Flutter"
+    />
     <meta
       property="og:description"
-      content="Experiência em projetos de tecnologia, desenvolvimento Flutter, produtos mobile e web para clínicas de saúde."
+      content="Portfólio de Caio Calado, desenvolvedor Flutter com 6+ anos de experiência em apps Android, iOS e Web."
     />
-    <meta property="og:type" content="website" />
     <meta property="og:url" content="https://kainato.github.io/portfolio/" />
     <meta
       property="og:image"
-      content="https://kainato.github.io/portfolio/kainato-logo.svg"
+      content="https://kainato.github.io/portfolio/assets/home/caio_portrait.jpg"
+    />
+    <meta property="og:locale" content="pt_BR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Caio Calado — Portfólio de Desenvolvedor Flutter"
+    />
+    <meta
+      name="twitter:description"
+      content="Portfólio de Caio Calado, desenvolvedor Flutter com 6+ anos de experiência em apps Android, iOS e Web."
+    />
+    <meta
+      name="twitter:image"
+      content="https://kainato.github.io/portfolio/assets/home/caio_portrait.jpg"
     />
 
     <!-- iOS meta tags & icons -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-    <meta name="apple-mobile-web-app-title" content="Caio Kainato Calado" />
+    <meta name="apple-mobile-web-app-title" content="Caio Calado — Portfólio" />
     <link rel="apple-touch-icon" href="icons/Icon-192.png" />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="kainato-logo.svg" />
-
-    <title>Caio “Kainato” Calado — Gerente de Projetos de TI</title>
+    <link rel="icon" type="image/png" href="icons/Icon-192.png" />
+    <title>Caio Calado — Portfólio de Desenvolvedor Flutter</title>
     <link rel="manifest" href="manifest.json" />
+    <style>
+      #app-loader {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #09101f;
+        z-index: 9999;
+        transition: opacity 0.3s ease;
+      }
+      #app-loader.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #app-loader .spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba(0, 183, 240, 0.2);
+        border-top-color: #00b7f0;
+        border-radius: 50%;
+        animation: app-loader-spin 0.9s linear infinite;
+      }
+      @keyframes app-loader-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
   </head>
   <body>
-    <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+    <div id="app-loader" aria-hidden="true">
+      <div class="spinner"></div>
+    </div>
+    <script>
+      window.addEventListener(
+        "flutter-first-frame",
+        function () {
+          var loader = document.getElementById("app-loader");
+          if (loader) {
+            loader.classList.add("hidden");
+            loader.addEventListener("transitionend", function () {
+              loader.remove();
+            });
+          }
+        },
+        { once: true },
+      );
+    </script>
     <script src="flutter_bootstrap.js" async></script>
   </body>
 </html>

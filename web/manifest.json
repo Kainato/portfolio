@@ -1,20 +1,14 @@
 {
-  "name": "Caio “Kainato” Calado — Gerente de Projetos de TI",
+  "name": "Caio Calado — Portfólio de Desenvolvedor Flutter",
   "short_name": "Caio Kainato",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#09101F",
   "theme_color": "#00B7F0",
-  "description": "Portfólio de Caio Kainato Calado, gerente de projetos de TI e desenvolvedor Flutter para Android, iOS e Web.",
-  "orientation": "portrait-primary",
+  "description": "Portfólio de Caio Calado, desenvolvedor Flutter com 6+ anos de experiência em apps Android, iOS e Web.",
+  "orientation": "any",
   "prefer_related_applications": false,
   "icons": [
-    {
-      "src": "kainato-logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
     {
       "src": "icons/Icon-192.png",
       "sizes": "192x192",

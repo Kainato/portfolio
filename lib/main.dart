@@ -1,11 +1,24 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
-import 'package:kainato_portfolio/app.dart';
+import 'package:kainato_portfolio/app/app.dart';
+import 'package:kainato_portfolio/core/localization/cv_en_translations.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/providers/portfolio_providers.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/providers/preferences_providers.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-/// ### O ponto de entrada da aplicação Flutter.
-///
-/// A função *[main]* é responsável por iniciar a execução do aplicativo, chamando a função *[runApp]* e passando uma instância do widget *[MainApp]* como argumento. Isso configura o ambiente necessário para renderizar a interface do usuário e iniciar o ciclo de vida do aplicativo.
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
-  runApp(const MainApp());
+  final prefs = await SharedPreferences.getInstance();
+  final cvEn = await loadCvEnTranslations();
+  runApp(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        cvEnTranslationsProvider.overrideWithValue(cvEn),
+      ],
+      child: const KainatoPortfolioApp(),
+    ),
+  );
 }

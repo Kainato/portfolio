@@ -45,3 +45,21 @@ app.*.map.json
 /android/app/release
 # Widget Preview related
 .widget_preview/
+devtools_options.yaml
+
+# Windows related
+Thumbs.db
+ehthumbs.db
+desktop.ini
+*.lnk
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+.venv/
+
+# Golden test diffs generated on failure
+/test/failures/

@@ -1,0 +1,68 @@
+{
+  "@@locale": "en",
+  "contactCta": "Contact",
+  "contactCaioCta": "Contact Caio",
+  "backToHub": "Back to Hub",
+  "tabProfile": "Profile",
+  "tabQuests": "Quests (Exp)",
+  "tabProjects": "Projects",
+  "tabSkills": "Skill Tree",
+  "portalProfile": "1. Profile & Contact",
+  "portalQuests": "2. Quest Log (Experience)",
+  "portalProjects": "3. Inventory (Projects)",
+  "portalSkills": "4. Skill Tree & Certs",
+  "availabilityBadge": "AVAILABLE • REMOTE / HYBRID",
+  "heroSubtitle": "Senior Flutter Developer • Architecture & Tech Leadership",
+  "playerStatsTitle": "PLAYER STATS",
+  "statYearsLabel": "Years in Flutter",
+  "statDownloadsLabel": "Play Store Downloads",
+  "statClinicsLabel": "Active Clinics",
+  "statProfilesLabel": "TeaTech Profiles",
+  "clinicsShortLabel": "Clinics",
+  "softSkillsHeading": "GUILD TRAITS — SOFT SKILLS",
+  "questLogTitle": "QUEST LOG — WORK EXPERIENCE",
+  "missionsCleared": "{count} MISSIONS CLEARED",
+  "@missionsCleared": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryTitle": "INVENTORY — FEATURED PROJECTS",
+  "equippedItems": "{count} EQUIPPED ITEMS",
+  "@equippedItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actionPlay": "Play",
+  "actionVisit": "Visit",
+  "actionOpen": "Open",
+  "skillTreeTitle": "SKILL TREE — TECH STACK, EDUCATION & LANGUAGES",
+  "techStackCardTitle": "Technical Stack",
+  "educationCardTitle": "Education & Certifications",
+  "languagesCardTitle": "Languages & Management",
+  "managementLabel": "Management",
+  "toggleThemeTooltip": "Toggle theme",
+  "playerDossierTitle": "PLAYER DOSSIER",
+  "quickLinksTitle": "Quick Links",
+  "portfolioLinkLabel": "Portfolio",
+  "phoneLinkLabel": "Phone",
+  "legalPrivacyLink": "Privacy Policy",
+  "legalTermsLink": "Terms of Use",
+  "legalLicensesLink": "Licenses",
+  "linkOpenFailed": "Could not open the link on this device. Copy the address manually.",
+  "activeQuestLabel": "ACTIVE QUEST",
+  "questClearedLabel": "QUEST CLEARED",
+  "cvLoadError": "Failed to load the CV: {error}",
+  "@cvLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
+}
