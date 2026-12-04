@@ -134,6 +134,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get legalLicensesLink => 'Licenças';
 
   @override
+  String get linkOpenFailed =>
+      'Não foi possível abrir o link neste dispositivo. Copie o endereço manualmente.';
+
+  @override
   String get activeQuestLabel => 'ACTIVE QUEST';
 
   @override

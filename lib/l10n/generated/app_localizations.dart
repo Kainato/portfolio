@@ -338,6 +338,12 @@ abstract class AppLocalizations {
   /// **'Licenças'**
   String get legalLicensesLink;
 
+  /// No description provided for @linkOpenFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível abrir o link neste dispositivo. Copie o endereço manualmente.'**
+  String get linkOpenFailed;
+
   /// No description provided for @activeQuestLabel.
   ///
   /// In pt, this message translates to:

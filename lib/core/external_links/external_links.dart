@@ -16,11 +16,12 @@ LinkTarget linkTargetFor(Uri? uri) {
   return isWeb ? LinkTarget.blank : LinkTarget.defaultTarget;
 }
 
-Future<void> launchMail(String email) async {
-  await launchUrl(mailUri(email));
-}
+/// Returns `true` when the platform reports that the link was opened.
+Future<bool> launchMail(String email) => launchUrl(mailUri(email));
 
-Future<void> launchPhone(String rawPhone) async {
+/// Returns `false` when the number is invalid or the platform cannot open it.
+Future<bool> launchPhone(String rawPhone) async {
   final uri = phoneUri(rawPhone);
-  if (uri != null) await launchUrl(uri);
+  if (uri == null) return false;
+  return launchUrl(uri);
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kainato_portfolio/core/external_links/external_links.dart';
+import 'package:kainato_portfolio/core/external_links/launch_feedback.dart';
 import 'package:kainato_portfolio/core/localization/app_locale.dart';
 import 'package:kainato_portfolio/core/theme/hud_theme.dart';
 import 'package:kainato_portfolio/core/theme/hud_tokens.dart';
@@ -92,7 +93,10 @@ class MobileStartHub extends ConsumerWidget {
             ),
             const SizedBox(height: HudTokens.gutterSm),
             FilledButton(
-              onPressed: () => launchMail(profile.contact.email),
+              onPressed: () => launchWithFeedback(
+                context,
+                () => launchMail(profile.contact.email),
+              ),
               child: Text(strings.contactCaioCta),
             ),
             const SizedBox(height: HudTokens.gutterSm),

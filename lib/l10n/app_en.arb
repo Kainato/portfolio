@@ -54,6 +54,7 @@
   "legalPrivacyLink": "Privacy Policy",
   "legalTermsLink": "Terms of Use",
   "legalLicensesLink": "Licenses",
+  "linkOpenFailed": "Could not open the link on this device. Copy the address manually.",
   "activeQuestLabel": "ACTIVE QUEST",
   "questClearedLabel": "QUEST CLEARED",
   "cvLoadError": "Failed to load the CV: {error}",

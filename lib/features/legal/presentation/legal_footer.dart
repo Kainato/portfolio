@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kainato_portfolio/core/external_links/external_links.dart';
+import 'package:kainato_portfolio/core/external_links/launch_feedback.dart';
 import 'package:kainato_portfolio/features/legal/legal_documents.dart';
 import 'package:kainato_portfolio/features/legal/presentation/legal_page.dart';
 import 'package:kainato_portfolio/features/portfolio/domain/entities/cv_profile.dart';
@@ -27,6 +29,21 @@ class LegalFooter extends ConsumerWidget {
         Wrap(
           alignment: WrapAlignment.center,
           children: [
+            TextButton(
+              onPressed: () => launchWithFeedback(
+                context,
+                () => launchMail(profile.contact.email),
+              ),
+              child: Text(profile.contact.email),
+            ),
+            if (profile.contact.phone.trim().isNotEmpty)
+              TextButton(
+                onPressed: () => launchWithFeedback(
+                  context,
+                  () => launchPhone(profile.contact.phone),
+                ),
+                child: Text(profile.contact.phone),
+              ),
             TextButton(
               onPressed: () => _open(context, LegalDocuments.privacy(locale)),
               child: Text(l10n.legalPrivacyLink),

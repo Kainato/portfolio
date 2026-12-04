@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kainato_portfolio/core/external_links/external_links.dart';
+import 'package:kainato_portfolio/core/external_links/launch_feedback.dart';
 import 'package:kainato_portfolio/core/localization/app_locale.dart';
 import 'package:kainato_portfolio/core/theme/hud_theme.dart';
 import 'package:kainato_portfolio/core/theme/hud_tokens.dart';
@@ -32,11 +33,8 @@ class _DesktopHudShellState extends ConsumerState<DesktopHudShell> {
     HudSection.skills: GlobalKey(),
   };
 
-  HudSection _activeQuickLink = HudSection.profile;
-
   Future<void> _scrollToSection(HudSection section) async {
     if (!mounted) return;
-    setState(() => _activeQuickLink = section);
     ref.read(selectedSectionProvider.notifier).select(section);
 
     final targetContext = _sectionKeys[section]?.currentContext;
@@ -62,6 +60,7 @@ class _DesktopHudShellState extends ConsumerState<DesktopHudShell> {
     final locale = ref.watch(localeProvider);
     final strings = HudStrings(locale, ref.watch(cvEnTranslationsProvider));
     final themeMode = ref.watch(themeModeProvider);
+    final activeSection = ref.watch(selectedSectionProvider);
 
     return Column(
       children: [
@@ -164,8 +163,10 @@ class _DesktopHudShellState extends ConsumerState<DesktopHudShell> {
                         Tooltip(
                           message: strings.contactCta,
                           child: FilledButton.tonal(
-                            onPressed: () =>
-                                launchMail(widget.profile.contact.email),
+                            onPressed: () => launchWithFeedback(
+                              context,
+                              () => launchMail(widget.profile.contact.email),
+                            ),
                             child: Text(strings.contactCta),
                           ),
                         ),
@@ -199,7 +200,7 @@ class _DesktopHudShellState extends ConsumerState<DesktopHudShell> {
                       .map(
                         (section) => DesktopTabButton(
                           section: section,
-                          selected: _activeQuickLink == section,
+                          selected: activeSection == section,
                           label: sectionLabel(strings, section),
                           onTap: () => _scrollToSection(section),
                         ),
