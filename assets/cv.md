@@ -130,6 +130,7 @@ Pokédex web responsiva com os 1.025 Pokémon da Pokédex Nacional, consumindo a
     - Sprint Design: Identidade Visual (EBAC, 2026)
     - Design Gráfico: Como Transformar seu Portfólio em Renda (EBAC, 2026)
     - Missão Portfólio Design no Behance (EBAC, 2026)
+    - UX/UI na Prática: Como Tomar Decisões Reais (Mesmo Sem Experiência) (EBAC, 2026)
 
 ## IDIOMAS
 

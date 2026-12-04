@@ -60,3 +60,6 @@ desktop.ini
 
 # Python virtual environment
 .venv/
+
+# Golden test diffs generated on failure
+/test/failures/
