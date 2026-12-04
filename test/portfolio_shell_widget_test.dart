@@ -18,9 +18,9 @@ class _TestPtLocaleNotifier extends LocaleNotifier {
 
 // Goldens are generated on Windows; CI (Linux) differs by sub-2% anti-aliasing.
 class _TolerantGoldenComparator extends LocalFileComparator {
-  _TolerantGoldenComparator(super.testFile, {this.tolerance = 0.02});
+  _TolerantGoldenComparator(super.testFile);
 
-  final double tolerance;
+  static const double _tolerance = 0.02;
 
   @override
   Future<bool> compare(Uint8List imageBytes, Uri golden) async {
@@ -29,7 +29,7 @@ class _TolerantGoldenComparator extends LocalFileComparator {
       await getGoldenBytes(golden),
     );
     final bool withinTolerance =
-        result.passed || result.diffPercent <= tolerance;
+        result.passed || result.diffPercent <= _tolerance;
     result.dispose();
     if (withinTolerance) return true;
     return super.compare(imageBytes, golden);

@@ -1,7 +1,7 @@
 name: kainato_portfolio
 description: "Portfólio de Caio Kainato Calado, desenvolvedor Flutter."
 publish_to: "none"
-version: 2.0.8
+version: 2.0.9
 
 environment:
   sdk: ^3.11.1
