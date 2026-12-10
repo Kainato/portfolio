@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Exact color palette tokens from the Aincrad HUD HTML prototypes
-/// (Light Mode: Asuna Crimson; Dark Mode: Kirito Dark).
+/// Editorial palette inspired by the Fluxo Digital prototypes.
+/// The dark theme uses near-black surfaces and the Kainato violet accent;
+/// the light theme remains a high-contrast neutral alternative.
 @immutable
 class HudColorScheme extends ThemeExtension<HudColorScheme> {
   const HudColorScheme({
@@ -84,82 +85,82 @@ class HudColorScheme extends ThemeExtension<HudColorScheme> {
 
   static const light = HudColorScheme(
     hpEmerald: Color(0xFF10B981),
-    asunaCrimson: Color(0xFFB91C1C),
-    kiritoCyan: Color(0xFF38BDF8),
-    primary: Color(0xFF93000B),
+    asunaCrimson: Color(0xFF24145F),
+    kiritoCyan: Color(0xFFB4ACFF),
+    primary: Color(0xFF24145F),
     onPrimary: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFFB91C1C),
-    onPrimaryContainer: Color(0xFFFFCDC7),
-    secondary: Color(0xFF9B4500),
+    primaryContainer: Color(0xFFE5E1FF),
+    onPrimaryContainer: Color(0xFF24145F),
+    secondary: Color(0xFF5E5874),
     onSecondary: Color(0xFFFFFFFF),
-    secondaryContainer: Color(0xFFFD8A42),
-    onSecondaryContainer: Color(0xFF682C00),
-    tertiary: Color(0xFF00497F),
+    secondaryContainer: Color(0xFFF0EFF4),
+    onSecondaryContainer: Color(0xFF34313D),
+    tertiary: Color(0xFF8B84C7),
     onTertiary: Color(0xFFFFFFFF),
-    tertiaryContainer: Color(0xFF0061A6),
-    onTertiaryContainer: Color(0xFFC1DBFF),
+    tertiaryContainer: Color(0xFFEAE8FA),
+    onTertiaryContainer: Color(0xFF4A4669),
     error: Color(0xFFBA1A1A),
     onError: Color(0xFFFFFFFF),
     errorContainer: Color(0xFFFFDAD6),
     onErrorContainer: Color(0xFF93000A),
-    background: Color(0xFFFFF8F8),
-    onBackground: Color(0xFF211A1C),
-    surface: Color(0xFFFFF8F8),
-    surfaceDim: Color(0xFFE5D7D9),
-    surfaceBright: Color(0xFFFFF8F8),
+    background: Color(0xFFF7F7F7),
+    onBackground: Color(0xFF09090A),
+    surface: Color(0xFFFFFFFF),
+    surfaceDim: Color(0xFFE7E7EA),
+    surfaceBright: Color(0xFFFFFFFF),
     surfaceContainerLowest: Color(0xFFFFFFFF),
-    surfaceContainerLow: Color(0xFFFFF0F2),
-    surfaceContainer: Color(0xFFF9EAED),
-    surfaceContainerHigh: Color(0xFFF3E5E7),
-    surfaceContainerHighest: Color(0xFFEEDFE1),
-    onSurface: Color(0xFF211A1C),
-    surfaceVariant: Color(0xFFFFDAD6),
-    onSurfaceVariant: Color(0xFF5B403D),
-    outline: Color(0xFF8F6F6C),
-    outlineVariant: Color(0xFFE4BEB9),
-    inverseSurface: Color(0xFF372E30),
-    inverseOnSurface: Color(0xFFFCEDF0),
-    inversePrimary: Color(0xFFFFB4AB),
+    surfaceContainerLow: Color(0xFFF5F5F6),
+    surfaceContainer: Color(0xFFF0F0F2),
+    surfaceContainerHigh: Color(0xFFEAEAEA),
+    surfaceContainerHighest: Color(0xFFE2E2E5),
+    onSurface: Color(0xFF09090A),
+    surfaceVariant: Color(0xFFE7E7EA),
+    onSurfaceVariant: Color(0xFF626268),
+    outline: Color(0xFF76767C),
+    outlineVariant: Color(0xFFD2D2D6),
+    inverseSurface: Color(0xFF18181A),
+    inverseOnSurface: Color(0xFFF7F7F7),
+    inversePrimary: Color(0xFFC8C2FF),
   );
 
   static const dark = HudColorScheme(
     hpEmerald: Color(0xFF10B981),
-    asunaCrimson: Color(0xFFB91C1C),
-    kiritoCyan: Color(0xFF38BDF8),
-    primary: Color(0xFF8ED5FF),
-    onPrimary: Color(0xFF00354A),
-    primaryContainer: Color(0xFF38BDF8),
-    onPrimaryContainer: Color(0xFF004965),
-    secondary: Color(0xFFB9C8DE),
-    onSecondary: Color(0xFF233143),
-    secondaryContainer: Color(0xFF39485A),
-    onSecondaryContainer: Color(0xFFA7B6CC),
-    tertiary: Color(0xFFFFC176),
-    onTertiary: Color(0xFF472A00),
-    tertiaryContainer: Color(0xFFF1A02B),
-    onTertiaryContainer: Color(0xFF613B00),
+    asunaCrimson: Color(0xFF24145F),
+    kiritoCyan: Color(0xFFB4ACFF),
+    primary: Color(0xFFB4ACFF),
+    onPrimary: Color(0xFF24145F),
+    primaryContainer: Color(0xFF24145F),
+    onPrimaryContainer: Color(0xFFE6E2FF),
+    secondary: Color(0xFFF7F7F7),
+    onSecondary: Color(0xFF18181A),
+    secondaryContainer: Color(0xFF17171A),
+    onSecondaryContainer: Color(0xFFF7F7F7),
+    tertiary: Color(0xFFC7C2FF),
+    onTertiary: Color(0xFF24145F),
+    tertiaryContainer: Color(0xFF34286F),
+    onTertiaryContainer: Color(0xFFE9E6FF),
     error: Color(0xFFFFB4AB),
     onError: Color(0xFF690005),
     errorContainer: Color(0xFF93000A),
     onErrorContainer: Color(0xFFFFDAD6),
-    background: Color(0xFF0B1326),
-    onBackground: Color(0xFFDAE2FD),
-    surface: Color(0xFF0B1326),
-    surfaceDim: Color(0xFF0B1326),
-    surfaceBright: Color(0xFF31394D),
-    surfaceContainerLowest: Color(0xFF060E20),
-    surfaceContainerLow: Color(0xFF131B2E),
-    surfaceContainer: Color(0xFF171F33),
-    surfaceContainerHigh: Color(0xFF222A3D),
-    surfaceContainerHighest: Color(0xFF2D3449),
-    onSurface: Color(0xFFDAE2FD),
-    surfaceVariant: Color(0xFF3E484F),
-    onSurfaceVariant: Color(0xFFBDC8D1),
-    outline: Color(0xFF87929A),
-    outlineVariant: Color(0xFF3E484F),
-    inverseSurface: Color(0xFFDAE2FD),
-    inverseOnSurface: Color(0xFF283044),
-    inversePrimary: Color(0xFF00668A),
+    background: Color(0xFF000000),
+    onBackground: Color(0xFFF7F7F7),
+    surface: Color(0xFF09090A),
+    surfaceDim: Color(0xFF050506),
+    surfaceBright: Color(0xFF18181A),
+    surfaceContainerLowest: Color(0xFF050506),
+    surfaceContainerLow: Color(0xFF0D0D10),
+    surfaceContainer: Color(0xFF111114),
+    surfaceContainerHigh: Color(0xFF17171A),
+    surfaceContainerHighest: Color(0xFF222226),
+    onSurface: Color(0xFFF7F7F7),
+    surfaceVariant: Color(0xFF222226),
+    onSurfaceVariant: Color(0xFFB5B5BC),
+    outline: Color(0xFFB5B5BC),
+    outlineVariant: Color(0x33FFFFFF),
+    inverseSurface: Color(0xFFF7F7F7),
+    inverseOnSurface: Color(0xFF09090A),
+    inversePrimary: Color(0xFF24145F),
   );
 
   @override
@@ -246,7 +247,10 @@ class HudColorScheme extends ThemeExtension<HudColorScheme> {
   }
 
   @override
-  HudColorScheme lerp(covariant ThemeExtension<HudColorScheme>? other, double t) {
+  HudColorScheme lerp(
+    covariant ThemeExtension<HudColorScheme>? other,
+    double t,
+  ) {
     if (other is! HudColorScheme) return this;
     return HudColorScheme(
       hpEmerald: Color.lerp(hpEmerald, other.hpEmerald, t)!,
@@ -254,47 +258,93 @@ class HudColorScheme extends ThemeExtension<HudColorScheme> {
       kiritoCyan: Color.lerp(kiritoCyan, other.kiritoCyan, t)!,
       primary: Color.lerp(primary, other.primary, t)!,
       onPrimary: Color.lerp(onPrimary, other.onPrimary, t)!,
-      primaryContainer: Color.lerp(primaryContainer, other.primaryContainer, t)!,
-      onPrimaryContainer:
-          Color.lerp(onPrimaryContainer, other.onPrimaryContainer, t)!,
+      primaryContainer: Color.lerp(
+        primaryContainer,
+        other.primaryContainer,
+        t,
+      )!,
+      onPrimaryContainer: Color.lerp(
+        onPrimaryContainer,
+        other.onPrimaryContainer,
+        t,
+      )!,
       secondary: Color.lerp(secondary, other.secondary, t)!,
       onSecondary: Color.lerp(onSecondary, other.onSecondary, t)!,
-      secondaryContainer:
-          Color.lerp(secondaryContainer, other.secondaryContainer, t)!,
-      onSecondaryContainer:
-          Color.lerp(onSecondaryContainer, other.onSecondaryContainer, t)!,
+      secondaryContainer: Color.lerp(
+        secondaryContainer,
+        other.secondaryContainer,
+        t,
+      )!,
+      onSecondaryContainer: Color.lerp(
+        onSecondaryContainer,
+        other.onSecondaryContainer,
+        t,
+      )!,
       tertiary: Color.lerp(tertiary, other.tertiary, t)!,
       onTertiary: Color.lerp(onTertiary, other.onTertiary, t)!,
-      tertiaryContainer:
-          Color.lerp(tertiaryContainer, other.tertiaryContainer, t)!,
-      onTertiaryContainer:
-          Color.lerp(onTertiaryContainer, other.onTertiaryContainer, t)!,
+      tertiaryContainer: Color.lerp(
+        tertiaryContainer,
+        other.tertiaryContainer,
+        t,
+      )!,
+      onTertiaryContainer: Color.lerp(
+        onTertiaryContainer,
+        other.onTertiaryContainer,
+        t,
+      )!,
       error: Color.lerp(error, other.error, t)!,
       onError: Color.lerp(onError, other.onError, t)!,
       errorContainer: Color.lerp(errorContainer, other.errorContainer, t)!,
-      onErrorContainer:
-          Color.lerp(onErrorContainer, other.onErrorContainer, t)!,
+      onErrorContainer: Color.lerp(
+        onErrorContainer,
+        other.onErrorContainer,
+        t,
+      )!,
       background: Color.lerp(background, other.background, t)!,
       onBackground: Color.lerp(onBackground, other.onBackground, t)!,
       surface: Color.lerp(surface, other.surface, t)!,
       surfaceDim: Color.lerp(surfaceDim, other.surfaceDim, t)!,
       surfaceBright: Color.lerp(surfaceBright, other.surfaceBright, t)!,
-      surfaceContainerLowest:
-          Color.lerp(surfaceContainerLowest, other.surfaceContainerLowest, t)!,
-      surfaceContainerLow:
-          Color.lerp(surfaceContainerLow, other.surfaceContainerLow, t)!,
-      surfaceContainer: Color.lerp(surfaceContainer, other.surfaceContainer, t)!,
-      surfaceContainerHigh:
-          Color.lerp(surfaceContainerHigh, other.surfaceContainerHigh, t)!,
-      surfaceContainerHighest:
-          Color.lerp(surfaceContainerHighest, other.surfaceContainerHighest, t)!,
+      surfaceContainerLowest: Color.lerp(
+        surfaceContainerLowest,
+        other.surfaceContainerLowest,
+        t,
+      )!,
+      surfaceContainerLow: Color.lerp(
+        surfaceContainerLow,
+        other.surfaceContainerLow,
+        t,
+      )!,
+      surfaceContainer: Color.lerp(
+        surfaceContainer,
+        other.surfaceContainer,
+        t,
+      )!,
+      surfaceContainerHigh: Color.lerp(
+        surfaceContainerHigh,
+        other.surfaceContainerHigh,
+        t,
+      )!,
+      surfaceContainerHighest: Color.lerp(
+        surfaceContainerHighest,
+        other.surfaceContainerHighest,
+        t,
+      )!,
       onSurface: Color.lerp(onSurface, other.onSurface, t)!,
       surfaceVariant: Color.lerp(surfaceVariant, other.surfaceVariant, t)!,
-      onSurfaceVariant: Color.lerp(onSurfaceVariant, other.onSurfaceVariant, t)!,
+      onSurfaceVariant: Color.lerp(
+        onSurfaceVariant,
+        other.onSurfaceVariant,
+        t,
+      )!,
       outline: Color.lerp(outline, other.outline, t)!,
       outlineVariant: Color.lerp(outlineVariant, other.outlineVariant, t)!,
       inverseSurface: Color.lerp(inverseSurface, other.inverseSurface, t)!,
-      inverseOnSurface: Color.lerp(inverseOnSurface, other.inverseOnSurface, t)!,
+      inverseOnSurface: Color.lerp(
+        inverseOnSurface,
+        other.inverseOnSurface,
+        t,
+      )!,
       inversePrimary: Color.lerp(inversePrimary, other.inversePrimary, t)!,
     );
   }

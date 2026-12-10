@@ -4,8 +4,7 @@ import 'hud_colors.dart';
 import 'hud_tokens.dart';
 import 'hud_typography.dart';
 
-/// Builds Light ("Asuna Crimson") and Dark ("Kirito Dark") Material [ThemeData]
-/// instances backed by [HudColorScheme] and [HudTypography] extensions.
+/// Builds the light and dark Fluxo Digital themes backed by HUD design tokens.
 abstract final class HudTheme {
   static ThemeData get light => _build(Brightness.light, HudColorScheme.light);
   static ThemeData get dark => _build(Brightness.dark, HudColorScheme.dark);
@@ -81,6 +80,26 @@ abstract final class HudTheme {
           borderRadius: BorderRadius.circular(HudTokens.radiusDefault),
           side: BorderSide(color: palette.outlineVariant),
         ),
+      ),
+      appBarTheme: AppBarTheme(
+        backgroundColor: palette.background,
+        foregroundColor: palette.onBackground,
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
+        centerTitle: false,
+      ),
+      iconTheme: IconThemeData(color: palette.onSurfaceVariant),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: palette.onSurface,
+          side: BorderSide(color: palette.outlineVariant),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(HudTokens.radiusMd),
+          ),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(foregroundColor: palette.onSurface),
       ),
       extensions: [palette, typography],
     );

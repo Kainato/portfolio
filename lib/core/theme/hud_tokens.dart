@@ -10,7 +10,10 @@ abstract final class HudTokens {
   static const double gutterLg = 24;
   static const double gutterXl = 32;
   static const double section = 48;
-  static const double pageMargin = 24;
+  static const double pageMargin = 72;
+  static const double pageMarginMobile = 18;
+  static const double heroTitleMax = 116;
+  static const double brandMarkDefaultSize = 96;
 
   // Layout constraints & breakpoints
   static const double maxContentWidth = 1200;

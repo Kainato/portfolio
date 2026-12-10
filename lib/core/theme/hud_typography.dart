@@ -1,9 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Typography scale matching the HTML Tailwind config:
-/// - Rajdhani for display & headline tokens
-/// - Inter for title, body & label tokens
-/// - JetBrains Mono for technical/numeric mono tokens
+/// Typography scale aligned with the editorial Fluxo Digital composition.
+/// Uses the fonts already registered in pubspec: Rajdhani, Inter and JetBrains Mono.
 @immutable
 class HudTypography extends ThemeExtension<HudTypography> {
   const HudTypography({
@@ -47,24 +45,24 @@ class HudTypography extends ThemeExtension<HudTypography> {
     return HudTypography(
       displayLg: TextStyle(
         fontFamily: 'Rajdhani',
-        fontSize: 44,
-        height: 48 / 44,
-        letterSpacing: -0.5,
+        fontSize: 64,
+        height: 68 / 64,
+        letterSpacing: -0.8,
         fontWeight: FontWeight.w700,
         color: onSurface,
       ),
       displayLgMobile: TextStyle(
         fontFamily: 'Rajdhani',
-        fontSize: 30,
-        height: 34 / 30,
-        letterSpacing: -0.25,
+        fontSize: 42,
+        height: 46 / 42,
+        letterSpacing: -0.4,
         fontWeight: FontWeight.w700,
         color: onSurface,
       ),
       headlineLg: TextStyle(
         fontFamily: 'Rajdhani',
-        fontSize: 32,
-        height: 36 / 32,
+        fontSize: 36,
+        height: 40 / 36,
         letterSpacing: 0,
         fontWeight: FontWeight.w700,
         color: onSurface,
