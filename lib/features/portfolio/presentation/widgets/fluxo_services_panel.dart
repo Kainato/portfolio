@@ -68,22 +68,35 @@ class _FluxoServicesPanelState extends State<FluxoServicesPanel> {
         button: true,
         selected: selected,
         label: services[index].label,
-        child: ChoiceChip(
-          key: ValueKey('service-chip-$index'),
-          label: Text(services[index].label),
-          selected: selected,
-          onSelected: (_) => setState(() => _selectedIndex = index),
-          selectedColor: colors.primaryContainer,
-          backgroundColor: colors.surfaceContainerLow,
-          side: BorderSide(
-            color: selected ? colors.primary : colors.outlineVariant,
-          ),
-          labelStyle: text.labelMd.copyWith(
-            color: selected ? colors.onPrimaryContainer : colors.onSurface,
-          ),
-          showCheckmark: false,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(HudTokens.radiusMd),
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          child: GestureDetector(
+            onTap: () => setState(() => _selectedIndex = index),
+            child: AnimatedContainer(
+              key: ValueKey('service-chip-$index'),
+              duration: HudTokens.surfaceEnterDuration,
+              padding: const EdgeInsets.symmetric(
+                horizontal: HudTokens.gutterMd,
+                vertical: 8,
+              ),
+              decoration: BoxDecoration(
+                color: selected
+                    ? colors.primaryContainer
+                    : colors.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(HudTokens.radiusMd),
+                border: Border.all(
+                  color: selected ? colors.primary : colors.outlineVariant,
+                ),
+              ),
+              child: Text(
+                services[index].label,
+                style: text.labelMd.copyWith(
+                  color: selected
+                      ? colors.onPrimaryContainer
+                      : colors.onSurface,
+                ),
+              ),
+            ),
           ),
         ),
       );
@@ -164,38 +177,32 @@ class _FluxoServicesPanelState extends State<FluxoServicesPanel> {
           ),
         );
 
-        if (compact) return content;
+        if (compact) {
+          return Material(type: MaterialType.transparency, child: content);
+        }
 
-        return ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 520),
-          child: Stack(
-            children: [
-              Positioned.fill(
-                left: 0,
-                child: IgnorePointer(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: RadialGradient(
-                        center: const Alignment(-0.9, 0.15),
-                        radius: 1,
-                        colors: [
-                          colors.primaryContainer.withValues(alpha: 0.38),
-                          colors.background,
-                        ],
-                      ),
-                    ),
-                  ),
+        return Material(
+          type: MaterialType.transparency,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 520),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: const Alignment(-0.9, 0.15),
+                  radius: 1,
+                  colors: [
+                    colors.primaryContainer.withValues(alpha: 0.38),
+                    colors.background,
+                  ],
                 ),
               ),
-              Positioned.fill(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HudTokens.gutterLg,
-                  ),
-                  child: content,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: HudTokens.gutterLg,
                 ),
+                child: content,
               ),
-            ],
+            ),
           ),
         );
       },

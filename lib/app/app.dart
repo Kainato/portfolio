@@ -25,7 +25,7 @@ class KainatoPortfolioApp extends ConsumerWidget {
         ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const SelectionArea(child: PortfolioShellPage()),
+      home: const PortfolioShellPage(),
     );
   }
 }

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:kainato_portfolio/core/theme/hud_theme.dart';
 import 'package:kainato_portfolio/core/theme/hud_tokens.dart';
@@ -82,7 +80,7 @@ class FluxoDestinationNav extends StatelessWidget {
   }
 }
 
-class FluxoShellFooter extends StatefulWidget {
+class FluxoShellFooter extends StatelessWidget {
   const FluxoShellFooter({
     super.key,
     required this.profile,
@@ -93,34 +91,12 @@ class FluxoShellFooter extends StatefulWidget {
   final bool compact;
 
   @override
-  State<FluxoShellFooter> createState() => _FluxoShellFooterState();
-}
-
-class _FluxoShellFooterState extends State<FluxoShellFooter> {
-  late Timer _timer;
-  late DateTime _now;
-
-  @override
-  void initState() {
-    super.initState();
-    _now = DateTime.now();
-    _timer = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (mounted) setState(() => _now = DateTime.now());
-    });
-  }
-
-  @override
-  void dispose() {
-    _timer.cancel();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final colors = context.hudColors;
     final text = context.hudText;
     final l10n = AppLocalizations.of(context)!;
-    final brasilia = _now.toUtc().subtract(const Duration(hours: 3));
+    final now = DateTime.now();
+    final brasilia = now.toUtc().subtract(const Duration(hours: 3));
     final time =
         'BRT ${brasilia.hour.toString().padLeft(2, '0')}:${brasilia.minute.toString().padLeft(2, '0')}';
 
@@ -136,7 +112,7 @@ class _FluxoShellFooterState extends State<FluxoShellFooter> {
       ],
     );
 
-    final legal = LegalFooter(profile: widget.profile);
+    final legal = LegalFooter(profile: profile);
 
     final signature = Text(
       '© 2026\nFLUXO DIGITAL',
@@ -144,7 +120,7 @@ class _FluxoShellFooterState extends State<FluxoShellFooter> {
       style: text.labelSm.copyWith(color: colors.onSurface),
     );
 
-    if (widget.compact) {
+    if (compact) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
