@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <title>Caio Luz — Fluxo Digital</title>
+    <meta
+      name="description"
+      content="Portfólio experimental de design e código criativo, com cenas interativas e estudos visuais."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23b4acff'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@1,500&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f7f7f7;
+        --muted: #b5b5bc;
+        --line: #ffffff28;
+        --g: clamp(18px, 3.75vw, 72px);
+        --mono: "JetBrains Mono", monospace;
+        --display: Anton, Impact, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: #000;
+        color: var(--ink);
+      }
+      body {
+        margin: 0;
+        font: 400 13px/1.5 var(--mono);
+        min-width: 0;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 2px solid #bab0ff;
+        outline-offset: 4px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        background: #000;
+        pointer-events: none;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+      }
+      .gl canvas {
+        opacity: 1;
+      }
+      .fallback {
+        position: absolute;
+        width: min(39.5svh, 64vw);
+        aspect-ratio: 1;
+        left: 50%;
+        top: 50%;
+        translate: -50% -50%;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 45% 44%, transparent, #fff6 68%, white 73%),
+          repeating-linear-gradient(
+            135deg,
+            #eee 0%,
+            #aee9f2 16%,
+            #bba4ee 21%,
+            #ef8fc6 28%,
+            #faf4eb 35%
+          );
+        box-shadow: 0 0 32px #d7d7f933;
+      }
+      .gl .fallback {
+        display: none;
+      }
+      body[data-page="projetos"] .fallback,
+      body[data-page="servicos"] .fallback {
+        left: 90%;
+        width: min(80vw, 130svh);
+        opacity: 0.4;
+        background: radial-gradient(circle, #201752, #100b3a 60%, #3a40ad);
+      }
+      body[data-page="servicos"] .fallback {
+        left: 10%;
+      }
+      .header {
+        position: relative;
+        z-index: 3;
+        display: grid;
+        grid-template-columns: 21% 40% 21% 18%;
+        padding: 23px var(--g) 16px;
+      }
+      .mark,
+      .stamp {
+        font: 400 15px/1.2 var(--display);
+        letter-spacing: 0.025em;
+      }
+      .header .availability,
+      .tools {
+        color: var(--muted);
+      }
+      .header .availability a {
+        text-decoration: underline;
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .header nav {
+        display: grid;
+        justify-items: start;
+        gap: 2px;
+      }
+      .header nav a {
+        color: var(--muted);
+      }
+      .header nav a[aria-current] {
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .header nav a[aria-current]::after {
+        content: " ✣";
+      }
+      body:not([data-page="inicio"]) .header .availability,
+      body:not([data-page="inicio"]) .header .tools {
+        visibility: hidden;
+      }
+      main {
+        position: relative;
+      }
+      .home {
+        min-height: calc(100svh - 96px);
+        display: grid;
+        align-items: center;
+        position: relative;
+        padding: 0 var(--g) 85px;
+      }
+      .home-content {
+        display: grid;
+        grid-template-columns: 35% 33% 32%;
+        align-items: center;
+      }
+      .home h1 {
+        font: 400 clamp(54px, 6.9vw, 116px)/1.02 var(--display);
+        text-transform: uppercase;
+        letter-spacing: 0.025em;
+      }
+      .home h1 em {
+        display: block;
+        font:
+          italic 500 clamp(60px, 8.3vw, 140px)/1.05 "Playfair Display",
+          Georgia,
+          serif;
+        letter-spacing: -0.085em;
+        text-transform: none;
+        margin-left: -0.05em;
+      }
+      .bio {
+        grid-column: 3;
+        padding-left: 4%;
+        max-width: 355px;
+        color: var(--muted);
+        text-shadow: 0 2px 12px #000;
+      }
+      .bio p + p {
+        margin-top: 15px;
+      }
+      .bio strong {
+        color: var(--ink);
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 9px 15px;
+        border: 1px solid #ffffff45;
+        border-radius: 8px;
+        background: #ffffff12;
+        font-weight: 700;
+        transition:
+          background 0.25s,
+          transform 0.25s;
+      }
+      .button:hover:not(:disabled) {
+        background: #ffffff28;
+        transform: translateY(-2px);
+      }
+      .button.light {
+        background: #fff;
+        color: #09090a;
+        border-color: #d2b5ff;
+        box-shadow:
+          -1px 1px 0 #eb86c0,
+          1px 1px 0 #8250f3;
+      }
+      .bio .button {
+        margin-top: 28px;
+      }
+      .footer {
+        position: absolute;
+        inset: auto var(--g) 25px;
+        display: grid;
+        grid-template-columns: 21% 61% 18%;
+        align-items: end;
+        color: var(--muted);
+      }
+      .footer a:hover {
+        color: #fff;
+      }
+      .footer nav {
+        display: grid;
+        justify-items: start;
+      }
+      .footer strong {
+        display: block;
+        color: #eee;
+      }
+      .stamp {
+        font-size: 12px;
+        color: #fff;
+      }
+      .panel {
+        margin: 0 var(--g);
+        padding: 9px 0 23px;
+      }
+      .label {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-weight: 700;
+        font-size: 15px;
+        margin-bottom: 22px;
+      }
+      .label::before {
+        content: "";
+        width: 4px;
+        height: 4px;
+        background: #fff;
+      }
+      .label::after {
+        content: "";
+        height: 1px;
+        background: var(--line);
+        flex: 1;
+      }
+      .project-layout {
+        display: grid;
+        grid-template-columns: 36% minmax(0, 1fr);
+        gap: 4%;
+        align-items: stretch;
+      }
+      .project-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        background: linear-gradient(90deg, #000b, transparent);
+      }
+      .project-copy h1 {
+        font-size: clamp(23px, 2.4vw, 39px);
+        line-height: 1.2;
+        margin: 0 0 17px;
+      }
+      .project-copy p {
+        color: var(--muted);
+        max-width: 47ch;
+      }
+      .project-copy h2 {
+        font-size: 15px;
+        margin: 24px 0 4px;
+      }
+      .project-copy ul {
+        padding-left: 19px;
+        color: #ddd;
+        margin-bottom: 24px;
+      }
+      .project-copy .button {
+        margin-top: auto;
+        background: #11132c;
+        box-shadow: inset 0 0 13px #8385ff52;
+      }
+      .gallery {
+        min-width: 0;
+        background: #111;
+      }
+      .view {
+        position: relative;
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: #10101b;
+        overflow: hidden;
+        aspect-ratio: 1.65;
+        cursor: zoom-in;
+      }
+      .view img,
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        transform-origin: 56% 46%;
+      }
+      [data-detail="true"] img {
+        transform: scale(1.75);
+      }
+      .caption {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        translate: -50% 0;
+        padding: 5px 11px;
+        background: #0008;
+        backdrop-filter: blur(12px);
+        border: 1px solid #fff3;
+        border-radius: 50px;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .thumbs {
+        display: flex;
+        gap: 5px;
+        padding: 5px;
+      }
+      .thumb {
+        width: 68px;
+        height: 38px;
+        background: #1c1c1c;
+        border: 1px solid #fff1;
+        padding: 0;
+        overflow: hidden;
+        opacity: 0.65;
+      }
+      .thumb[aria-pressed="true"] {
+        opacity: 1;
+        border-color: #fff;
+      }
+      .project-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        border-top: 1px solid var(--line);
+        margin-top: 20px;
+        padding-top: 15px;
+      }
+      .dots {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .dots button {
+        width: 16px;
+        height: 23px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        background: none;
+        border: 0;
+      }
+      .dots button::after {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: #888;
+      }
+      .dots button[aria-current]::after {
+        width: 12px;
+        background: #fff;
+      }
+      .services {
+        display: grid;
+        justify-content: end;
+        align-items: center;
+        min-height: calc(100svh - 110px);
+        padding: 35px var(--g) 70px;
+      }
+      .service-copy {
+        width: min(490px, 45vw);
+      }
+      .service-copy h1,
+      .service-copy h2 {
+        font: 400 clamp(20px, 2vw, 29px)/1.2 var(--display);
+        text-transform: uppercase;
+        margin: 0 0 20px;
+      }
+      .service-copy h2 {
+        margin-top: 30px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .tags button {
+        border: 1px solid #ffffff4a;
+        background: #0007;
+        border-radius: 8px;
+        padding: 8px 13px;
+      }
+      .tags button:hover,
+      .tags button[aria-pressed="true"] {
+        border-color: #b4acff;
+        background: #1c1748;
+      }
+      .service-detail {
+        margin-top: 20px;
+        padding: 14px 0;
+        min-height: 76px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+      }
+      .service-detail strong {
+        color: #fff;
+      }
+      .screen {
+        animation: appear 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      dialog {
+        width: min(960px, calc(100% - 24px));
+        max-height: 92svh;
+        background: #101018;
+        color: #fff;
+        border: 1px solid #fff4;
+        border-radius: 10px;
+        padding: 12px;
+      }
+      dialog::backdrop {
+        background: #000b;
+        backdrop-filter: blur(9px);
+      }
+      dialog header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 0 10px;
+        gap: 10px;
+      }
+      dialog .view {
+        cursor: grab;
+        max-height: 68svh;
+        touch-action: none;
+      }
+      dialog .view:active {
+        cursor: grabbing;
+      }
+      dialog .view img {
+        pointer-events: none;
+        transition: none;
+      }
+      dialog footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 10px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      @media (max-width: 760px) {
+        .header {
+          grid-template-columns: 1fr auto;
+          padding-top: 17px;
+        }
+        .header .availability,
+        .header .tools {
+          display: none;
+        }
+        .header nav {
+          justify-items: end;
+        }
+        .home {
+          min-height: calc(100svh - 90px);
+          align-items: start;
+          padding-bottom: 84px;
+        }
+        .home-content {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+          padding-top: 5px;
+        }
+        .home h1 {
+          font-size: clamp(45px, 11vw, 76px);
+        }
+        .home h1 em {
+          font-size: clamp(49px, 12vw, 85px);
+        }
+        .bio {
+          padding: 0;
+          margin-top: clamp(208px, 33svh, 300px);
+          max-width: 100%;
+          font-size: 12px;
+        }
+        .bio .button {
+          margin-top: 14px;
+        }
+        .footer {
+          grid-template-columns: 1fr 1fr 1fr;
+          bottom: 15px;
+          font-size: 10px;
+        }
+        .footer nav {
+          justify-items: center;
+        }
+        .stamp {
+          text-align: right;
+        }
+        .project-layout {
+          grid-template-columns: 1fr;
+          gap: 17px;
+        }
+        .gallery {
+          grid-row: 1;
+        }
+        .project-copy h1 {
+          margin-bottom: 8px;
+        }
+        .project-copy h2 {
+          margin-top: 12px;
+        }
+        .project-copy ul {
+          margin-top: 4px;
+          margin-bottom: 14px;
+        }
+        .project-nav {
+          gap: 3px;
+        }
+        .project-nav .button {
+          padding: 7px;
+          font-size: 10px;
+          gap: 4px;
+        }
+        .dots {
+          gap: 1px;
+        }
+        .services {
+          display: block;
+          padding-top: clamp(175px, 28svh, 255px);
+        }
+        .service-copy {
+          width: 100%;
+          background: linear-gradient(transparent, #0009 24%);
+        }
+        .service-copy h1,
+        .service-copy h2 {
+          font-size: 22px;
+        }
+        .fallback {
+          top: 40%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body data-page="inicio">
+    <div class="bg" aria-hidden="true">
+      <div class="fallback"></div>
+      <canvas id="scene"></canvas>
+    </div>
+    <header class="header">
+      <a class="mark" href="#inicio" aria-label="Caio Luz, início"
+        >CAIO<br />LUZ</a
+      >
+      <p class="availability">
+        Disponível para projetos<br /><a href="mailto:oi@fluxodigital.example"
+          >oi@fluxodigital.example</a
+        >
+      </p>
+      <p class="tools">
+        <strong>Direção de arte</strong><br />WebGL, Three.js, GLSL<br />Design
+        e prototipagem
+      </p>
+      <nav aria-label="Menu principal">
+        <a href="#inicio" aria-current="page">Início</a
+        ><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a>
+      </nav>
+    </header>
+    <main>
+      <section class="home screen" id="inicio" aria-labelledby="title">
+        <div class="home-content">
+          <h1 id="title"><em>Código</em>Criativo.</h1>
+          <div class="bio">
+            <p>
+              Oi, eu sou Caio Luz. Crio
+              <strong>experiências digitais</strong> em que design e código
+              dividem a mesma cena.
+            </p>
+            <p>
+              No Fluxo Digital, exploro luz, materiais e movimento para
+              construir sites que dão vontade de investigar.
+            </p>
+            <a class="button light" href="#projetos">Ver meus projetos ✣</a>
+          </div>
+        </div>
+        <footer class="footer">
+          <div>Hora local <strong id="clock">Brasília</strong></div>
+          <nav aria-label="Atalhos">
+            <a href="#projetos">Experimentos</a><a href="#servicos">Serviços</a
+            ><a href="/">Hub V2 ↗</a>
+          </nav>
+          <span class="stamp">© 2026<br />FLUXO DIGITAL</span>
+        </footer>
+      </section>
+      <section class="panel screen" id="projetos" aria-label="Projetos" hidden>
+        <p class="label">Projetos recentes</p>
+        <div class="project-layout">
+          <div class="project-copy">
+            <h1 id="project-title"></h1>
+            <p id="project-description"></p>
+            <h2>Direção visual</h2>
+            <ul id="project-list"></ul>
+            <button class="button" id="open-art">Explorar cena ✣</button>
+          </div>
+          <figure class="gallery">
+            <button
+              type="button"
+              class="view"
+              id="view"
+              aria-label="Ampliar imagem do projeto"
+            >
+              <img alt="" /><span class="caption">Ampliar ↗</span>
+            </button>
+            <div class="thumbs">
+              <button
+                type="button"
+                class="thumb"
+                aria-label="Vista geral"
+                aria-pressed="true"
+              >
+                <img alt="" /></button
+              ><button
+                type="button"
+                class="thumb"
+                data-detail="true"
+                aria-label="Detalhe"
+                aria-pressed="false"
+              >
+                <img alt="" />
+              </button>
+            </div>
+          </figure>
+        </div>
+        <div class="project-nav">
+          <button class="button" type="button" id="prev">‹ Anterior</button>
+          <div class="dots" aria-label="Escolher projeto"></div>
+          <button class="button" type="button" id="next">Próximo ›</button>
+        </div>
+      </section>
+      <section
+        class="services screen"
+        id="servicos"
+        aria-label="Serviços"
+        hidden
+      >
+        <div class="service-copy">
+          <h1>Design e direção de arte</h1>
+          <div class="tags">
+            <button type="button" data-service="0" aria-pressed="false">
+              Design de sites</button
+            ><button type="button" data-service="1" aria-pressed="false">
+              Interfaces</button
+            ><button type="button" data-service="2" aria-pressed="false">
+              Cenas 3D</button
+            ><button type="button" data-service="3" aria-pressed="false">
+              Protótipos
+            </button>
+          </div>
+          <h2>Desenvolvimento criativo</h2>
+          <div class="tags">
+            <button type="button" data-service="4" aria-pressed="false">
+              Sites interativos</button
+            ><button type="button" data-service="5" aria-pressed="false">
+              Shaders WebGL</button
+            ><button type="button" data-service="6" aria-pressed="false">
+              Animação</button
+            ><button type="button" data-service="7" aria-pressed="false">
+              Integração de conteúdo</button
+            ><button type="button" data-service="8" aria-pressed="false">
+              Otimização
+            </button>
+          </div>
+          <p class="service-detail" aria-live="polite">
+            Selecione um serviço para ver como funciona.
+          </p>
+        </div>
+      </section>
+    </main>
+    <dialog id="art" aria-labelledby="art-title">
+      <header>
+        <strong id="art-title"></strong>
+        <form method="dialog">
+          <button class="button" aria-label="Fechar visualização">
+            Fechar ×
+          </button>
+        </form>
+      </header>
+      <div class="view" id="pan"><img alt="" /></div>
+      <footer>
+        <span>Amplie e arraste para explorar.</span
+        ><label
+          >Zoom
+          <input id="zoom" type="range" min="1" max="2.5" step=".05" value="1"
+        /></label>
+      </footer>
+    </dialog>
+    <script>
+      const projects = [
+        [
+          "patio",
+          "Casa Pátio",
+          "Uma casa em que a luz atravessa a madeira e muda a leitura do concreto ao longo do dia.",
+          [
+            "Visualização de interiores",
+            "Luz natural e materiais",
+            "Composição arquitetônica",
+          ],
+          "Sala de madeira e concreto aberta para um pátio ensolarado",
+        ],
+        [
+          "corrente",
+          "Corrente Azul",
+          "Um estudo de movimento coletivo. O cardume se dobra em espiral conforme atravessa um feixe de luz.",
+          [
+            "Direção de arte subaquática",
+            "Composição de partículas",
+            "Luz volumétrica",
+          ],
+          "Cardume prateado em espiral no fundo do mar",
+        ],
+        [
+          "relevo",
+          "Relevo Vivo",
+          "Uma paisagem de cubos escuros atravessada por uma onda de luz violeta e âmbar.",
+          ["Geometria modular", "Visualização de ondas", "Cor e profundidade"],
+          "Terreno de cubos com uma onda violeta e laranja",
+        ],
+        [
+          "orvalho",
+          "Orvalho Óptico",
+          "Uma escultura líquida suspensa sobre basalto, com luz ciano refratada nas bordas.",
+          [
+            "Estudo de refração",
+            "Materiais translúcidos",
+            "Iluminação de estúdio",
+          ],
+          "Escultura de vidro azul sobre uma base de basalto",
+        ],
+      ];
+      const screens = ["inicio", "projetos", "servicos"];
+      let page = "inicio",
+        active = 0;
+      const $ = (selector) => document.querySelector(selector);
+      const reduced = matchMedia("(prefers-reduced-motion:reduce)");
+      function route() {
+        const hash = location.hash.slice(1);
+        page = screens.includes(hash) ? hash : "inicio";
+        document.body.dataset.page = page;
+        screens.forEach((id) => {
+          document.getElementById(id).hidden = id !== page;
+        });
+        document.querySelectorAll(".header nav a").forEach((a) => {
+          if (a.hash === "#" + page) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
+        scrollTo(0, 0);
+      }
+      addEventListener("hashchange", route);
+      route();
+      function updateClock() {
+        $("#clock").textContent =
+          "BRT " +
+          new Intl.DateTimeFormat("pt-BR", {
+            timeZone: "America/Sao_Paulo",
+            hour: "2-digit",
+            minute: "2-digit",
+          }).format();
+      }
+      updateClock();
+      setInterval(updateClock, 15000);
+      const dots = $(".dots");
+      const thumbs = [...document.querySelectorAll(".thumb")];
+      const view = $("#view");
+      function selectView(detail) {
+        view.dataset.detail = detail;
+        thumbs.forEach((thumb, i) =>
+          thumb.setAttribute("aria-pressed", String(Boolean(i) === detail)),
+        );
+      }
+      thumbs.forEach(
+        (thumb, i) => (thumb.onclick = () => selectView(Boolean(i))),
+      );
+      projects.forEach((entry, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", entry[1]);
+        b.onclick = () => showProject(i);
+        dots.append(b);
+      });
+      function showProject(index) {
+        active = index;
+        const [file, title, description, details, alt] = projects[index];
+        $("#project-title").textContent = title;
+        $("#project-description").textContent = description;
+        $("#project-list").replaceChildren(
+          ...details.map((detail) => {
+            const li = document.createElement("li");
+            li.textContent = detail;
+            return li;
+          }),
+        );
+        view.querySelector("img").alt = alt;
+        [
+          view.querySelector("img"),
+          ...thumbs.map((b) => b.querySelector("img")),
+        ].forEach((img) => (img.src = file + ".webp"));
+        selectView(false);
+        [...dots.children].forEach((button, i) => {
+          if (i === index) button.setAttribute("aria-current", "true");
+          else button.removeAttribute("aria-current");
+        });
+        $("#prev").disabled = index === 0;
+        $("#next").disabled = index === projects.length - 1;
+      }
+      $("#prev").onclick = () => showProject(active - 1);
+      $("#next").onclick = () => showProject(active + 1);
+      showProject(0);
+      const art = $("#art"),
+        pan = $("#pan"),
+        zoom = $("#zoom");
+      let px = 0,
+        py = 0,
+        drag = null;
+      function positionArt() {
+        const scale = Number(zoom.value),
+          maxX = (pan.clientWidth * (scale - 1)) / 2,
+          maxY = (pan.clientHeight * (scale - 1)) / 2;
+        px = Math.min(maxX, Math.max(-maxX, px));
+        py = Math.min(maxY, Math.max(-maxY, py));
+        pan.querySelector("img").style.transform =
+          "translate(" + px + "px," + py + "px) scale(" + scale + ")";
+      }
+      function openArt() {
+        const [file, title, , , alt] = projects[active];
+        $("#art-title").textContent = title;
+        const img = pan.querySelector("img");
+        img.src = file + ".webp";
+        img.alt = alt;
+        px = py = 0;
+        zoom.value = view.dataset.detail === "true" ? 1.75 : 1;
+        art.showModal();
+        positionArt();
+      }
+      $("#open-art").onclick = view.onclick = openArt;
+      zoom.oninput = positionArt;
+      pan.onpointerdown = (e) => {
+        drag = { x: e.clientX - px, y: e.clientY - py };
+        pan.setPointerCapture(e.pointerId);
+      };
+      pan.onpointermove = (e) => {
+        if (!drag) return;
+        px = e.clientX - drag.x;
+        py = e.clientY - drag.y;
+        positionArt();
+      };
+      pan.onlostpointercapture = () => {
+        drag = null;
+      };
+      const details = [
+        "Páginas com direção de arte, hierarquia visual e conteúdo que funciona do celular ao desktop.",
+        "Interfaces para produtos digitais, com navegação clara e estados pensados desde o protótipo.",
+        "Modelagem de cenas e estudos de luz, materiais e composição para experiências digitais.",
+        "Protótipos navegáveis para testar a estrutura antes do desenvolvimento.",
+        "Sites que respondem ao scroll, ao toque e ao cursor.",
+        "Materiais e efeitos gráficos em tempo real, como reflexos, ondas e partículas.",
+        "Animações para guiar a leitura, revelar elementos e conectar telas.",
+        "Estrutura de conteúdo para publicar e atualizar o site com autonomia.",
+        "Ajustes de tamanho, renderização e carregamento para telas e dispositivos diferentes.",
+      ];
+      document.querySelectorAll("[data-service]").forEach(
+        (button) =>
+          (button.onclick = () => {
+            document
+              .querySelectorAll("[data-service]")
+              .forEach((b) =>
+                b.setAttribute("aria-pressed", String(b === button)),
+              );
+            $(".service-detail").textContent = details[button.dataset.service];
+          }),
+      );
+    </script>
+    <script>
+      (() => {
+        const canvas = document.querySelector("#scene");
+        const gl = canvas.getContext("webgl", {
+          alpha: false,
+          antialias: false,
+          powerPreference: "low-power",
+        });
+        if (!gl) return;
+        const frag = `
+precision highp float;
+uniform vec2 size,mouse;
+uniform float time,mode,phone;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){
+ vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);
+}
+float terrain(vec2 p){return .58*noise(p)+.26*noise(p*2.31)+.16*noise(p*5.4);}
+vec3 pearl(vec3 n){
+ float t=time*.22;
+ vec2 p=n.xy+mouse*.22;
+ float warp=sin(p.x*4.+p.y*2.4+t)+.42*sin(p.y*7.-p.x*4.-t*1.4)+n.z*.8;
+ float ribbon=sin(8.8*(p.x*.64+p.y*.72)+warp*2.5+t);
+ float secondary=sin(11.*(p.y-p.x*.21)+warp*2.9-t*.78);
+ float bands=pow(.5+.5*ribbon,5.);
+ vec3 tint=.56+.42*cos(6.283*(vec3(.92,.58,.27)+secondary*.30+warp*.10));
+ vec3 nacre=mix(vec3(.78,.77,.83),tint,.22+.68*bands);
+ float rim=pow(1.-n.z,2.3);
+ float light=clamp(.64+dot(n,vec3(-.29,.66,.44))*.48,0.,1.);
+ float spec=pow(max(dot(n,normalize(vec3(-.29,.65,.9))),0.),17.);
+ return mix(nacre*light+spec*.22,vec3(1.,.995,1.),rim*.94);
+}
+vec3 orbitDots(vec2 p,float aspect){
+ vec2 center=vec2(mix(.47,-.48,clamp(mode-1.,0.,1.))*aspect,phone>.5?.19:0.);
+ vec2 q=(p-center)/.64;
+ float d=length(q);
+ vec3 color=vec3(0.);
+ if(d<1.){
+  float z=sqrt(1.-d*d);
+  for(int i=0;i<2;i++){
+   float side=i==0?1.:-1.;
+   vec3 n=vec3(q,z*side);
+   float a=time*.13+mouse.x*.32;
+   n.xz=mat2(cos(a),sin(a),-sin(a),cos(a))*n.xz;
+   vec2 grid=vec2(atan(n.z,n.x)*87.,asin(clamp(n.y,-1.,1.))*90.);
+   grid.x+=floor(grid.y)*.5;
+   float spot=1.-smoothstep(.13,.43,length(fract(grid)-.5));
+   float sparkle=.42+.58*hash(floor(grid));
+   color+=vec3(.20,.19,.93)*spot*sparkle*(.24+.72*pow(d,2.))*(i==0?1.:.32);
+  }
+  color+=vec3(.07,.075,.24)*pow(d,7.)*.65;
+ }
+ vec2 grid=(p+vec2(0.,time*.003))*125.;
+ float seed=hash(floor(grid));
+ float dotStar=(1.-smoothstep(.04,.22,length(fract(grid)-vec2(.3+.4*seed,.53))))*step(.955,seed);
+ color+=vec3(.20,.19,.76)*dotStar*exp(-abs(d-1.)*3.)*.6;
+ return color;
+}
+void main(){
+ vec2 p=(gl_FragCoord.xy-size*.5)/size.y;
+ float aspect=size.x/size.y;
+ if(mode>.5){gl_FragColor=vec4(orbitDots(p,aspect),1.);return;}
+ vec2 center=vec2(mouse.x*(phone>.5?.025:.075),(phone>.5?.101:0.)+mouse.y*.046);
+ float radius=phone>.5?.143:.197;
+ vec2 q=(p-center)/radius;
+ vec3 color=vec3(0.);
+ // Keep the floor in place while the reflected image slides over it.
+ float ground=(phone>.5?.101:0.)-radius-.037;
+ if(p.y<ground+.07){
+  float depth=max(.018,ground+.10-p.y);
+  vec2 uv=vec2(p.x/depth*.83,1.25/depth);
+  vec2 tile=uv*2.1+vec2(terrain(uv*3.),terrain(uv*2.5+5.))*.47;
+  vec2 joint=abs(fract(tile)-.5);
+  float seam=smoothstep(.42,.495,max(joint.x,joint.y));
+  float rock=terrain(uv*9.);
+  float rough=terrain(uv*27.);
+  float foreground=smoothstep(0.,.30,ground-p.y);
+  float sweep=mouse.x*mix(.16,.60,foreground);
+  float pool=exp(-pow((p.x-sweep)*4.1,2.))*smoothstep(0.,.11,depth);
+  color=vec3(.095,.111,.126)*(.24+rock*1.45)*(1.-seam*.78)*pool;
+  float ripple=sin(p.y*70.+rock*3.-time*1.45+mouse.y*5.);
+  float bend=(rock-.5)*.034+ripple*(.004+foreground*.011);
+  vec2 mirror=vec2(p.x-sweep+bend,ground+(ground-p.y)*1.53+(rough-.5)*.022+mouse.y*.115);
+  vec2 reflected=(mirror-center)/radius;
+  reflected.x*=mix(.96,.75,foreground);
+  float r=length(reflected);
+  if(r<1.06){
+   vec3 n=vec3(reflected,sqrt(max(0.,1.-r*r)));
+   float surface=(.52+rough*.46)*(1.-seam*.91);
+   float rim=1.-smoothstep(.92,1.035,r);
+   float fade=smoothstep(.002,.048,ground-p.y);
+   color+=pearl(n)*surface*rim*fade*pool*.92;
+  }
+  color*=smoothstep(0.,.105,ground+.07-p.y);
+ }
+
+ float d=length(q);
+ if(d<1.01){
+  vec3 n=vec3(q,sqrt(max(0.,1.-d*d)));
+  color=mix(color,pearl(n),1.-smoothstep(1.-2./size.y/radius,1.005,d));
+ }
+ gl_FragColor=vec4(color,1.);
+}`;
+        function compile(type, source) {
+          const shader = gl.createShader(type);
+          gl.shaderSource(shader, source);
+          gl.compileShader(shader);
+          if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+            console.error(gl.getShaderInfoLog(shader));
+            return null;
+          }
+          return shader;
+        }
+        const vs = compile(
+          gl.VERTEX_SHADER,
+          "attribute vec2 pos; void main(){gl_Position=vec4(pos,0.,1.);}",
+        );
+        const fs = compile(gl.FRAGMENT_SHADER, frag);
+        if (!vs || !fs) return;
+        const program = gl.createProgram();
+        gl.attachShader(program, vs);
+        gl.attachShader(program, fs);
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+        gl.useProgram(program);
+        const buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(
+          gl.ARRAY_BUFFER,
+          new Float32Array([-1, -1, 3, -1, -1, 3]),
+          gl.STATIC_DRAW,
+        );
+        const pos = gl.getAttribLocation(program, "pos");
+        gl.enableVertexAttribArray(pos);
+        gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+        const uniforms = Object.fromEntries(
+          ["size", "mouse", "time", "mode", "phone"].map((key) => [
+            key,
+            gl.getUniformLocation(program, key),
+          ]),
+        );
+        function resize() {
+          const ratio = Math.min(
+            devicePixelRatio,
+            innerWidth <= 760 ? 1.15 : 1.35,
+          );
+          canvas.width = Math.round(innerWidth * ratio);
+          canvas.height = Math.round(innerHeight * ratio);
+          gl.viewport(0, 0, canvas.width, canvas.height);
+          gl.uniform2f(uniforms.size, canvas.width, canvas.height);
+          gl.uniform1f(uniforms.phone, innerWidth <= 760 ? 1 : 0);
+        }
+        resize();
+        addEventListener("resize", resize);
+        let mx = 0,
+          my = 0,
+          tx = 0,
+          ty = 0,
+          view = 0,
+          previous = 0,
+          elapsed = 0;
+        addEventListener(
+          "pointermove",
+          (e) => {
+            tx = e.clientX / innerWidth - 0.5;
+            ty = 0.5 - e.clientY / innerHeight;
+          },
+          { passive: true },
+        );
+        document.documentElement.addEventListener("pointerleave", () => {
+          tx = 0;
+          ty = 0;
+        });
+        addEventListener("blur", () => {
+          tx = 0;
+          ty = 0;
+        });
+        canvas.addEventListener("webglcontextlost", () =>
+          document.documentElement.classList.remove("gl"),
+        );
+        function frame(ms) {
+          requestAnimationFrame(frame);
+          if (document.hidden || gl.isContextLost()) return;
+          if (!reduced.matches) {
+            mx += (tx - mx) * 0.05;
+            my += (ty - my) * 0.05;
+            elapsed += Math.min(0.05, (ms - previous) / 1000);
+          } else {
+            mx = my = 0;
+          }
+          previous = ms;
+          const current = screens.indexOf(page);
+          view = reduced.matches ? current : view + (current - view) * 0.16;
+          gl.uniform2f(uniforms.mouse, mx, my);
+          gl.uniform1f(uniforms.time, elapsed);
+          gl.uniform1f(uniforms.mode, view);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+          document.documentElement.classList.add("gl");
+        }
+        requestAnimationFrame(frame);
+      })();
+    </script>
+  </body>
+</html>
