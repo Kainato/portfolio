@@ -166,4 +166,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get heroViewProjects => 'View projects';
+
+  @override
+  String get servicesDesignCategory => 'Design & art direction';
+
+  @override
+  String get servicesDevelopmentCategory => 'Creative development';
+
+  @override
+  String get servicesInitialPrompt => 'Select a service to view details.';
+
+  @override
+  String get servicesWebsiteDesign => 'Website design';
+
+  @override
+  String get servicesWebsiteDesignDescription =>
+      'Visual direction and page structure for clear, coherent digital experiences.';
+
+  @override
+  String get servicesInterfaces => 'Interfaces';
+
+  @override
+  String get servicesInterfacesDescription =>
+      'Interface prototypes and components with hierarchy, states and accessibility in focus.';
+
+  @override
+  String get services3dScenes => '3D scenes';
+
+  @override
+  String get services3dScenesDescription =>
+      'Visual studies with geometry, light and materials for controlled digital compositions.';
+
+  @override
+  String get servicesPrototypes => 'Prototypes';
+
+  @override
+  String get servicesPrototypesDescription =>
+      'Navigable prototypes to validate flow, content and behavior before implementation.';
+
+  @override
+  String get servicesInteractiveSites => 'Interactive websites';
+
+  @override
+  String get servicesInteractiveSitesDescription =>
+      'Responsive experiences with predictable interaction across desktop, mobile and keyboard.';
+
+  @override
+  String get servicesShaders => 'WebGL shaders';
+
+  @override
+  String get servicesShadersDescription =>
+      'Real-time graphics experiences developed with attention to performance and device support.';
+
+  @override
+  String get servicesAnimation => 'Animation';
+
+  @override
+  String get servicesAnimationDescription =>
+      'Discreet motion to guide reading and indicate states while respecting reduced motion.';
+
+  @override
+  String get servicesContentIntegration => 'Content integration';
+
+  @override
+  String get servicesContentIntegrationDescription =>
+      'Structuring and integration of existing content into editable or static interfaces.';
+
+  @override
+  String get servicesOptimization => 'Optimization';
+
+  @override
+  String get servicesOptimizationDescription =>
+      'Review of loading, layout and code to improve stability and efficiency across screen sizes.';
 }

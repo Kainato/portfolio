@@ -167,4 +167,77 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get heroViewProjects => 'Ver meus projetos';
+
+  @override
+  String get servicesDesignCategory => 'Design e direção de arte';
+
+  @override
+  String get servicesDevelopmentCategory => 'Desenvolvimento criativo';
+
+  @override
+  String get servicesInitialPrompt =>
+      'Selecione um serviço para ver os detalhes.';
+
+  @override
+  String get servicesWebsiteDesign => 'Design de sites';
+
+  @override
+  String get servicesWebsiteDesignDescription =>
+      'Direção visual e estrutura de páginas para experiências digitais claras e coerentes.';
+
+  @override
+  String get servicesInterfaces => 'Interfaces';
+
+  @override
+  String get servicesInterfacesDescription =>
+      'Protótipos e componentes de interface com hierarquia, estados e acessibilidade em foco.';
+
+  @override
+  String get services3dScenes => 'Cenas 3D';
+
+  @override
+  String get services3dScenesDescription =>
+      'Estudos visuais com geometria, luz e materiais para composições digitais controladas.';
+
+  @override
+  String get servicesPrototypes => 'Protótipos';
+
+  @override
+  String get servicesPrototypesDescription =>
+      'Protótipos navegáveis para validar fluxo, conteúdo e comportamento antes da implementação.';
+
+  @override
+  String get servicesInteractiveSites => 'Sites interativos';
+
+  @override
+  String get servicesInteractiveSitesDescription =>
+      'Experiências responsivas com interação previsível para desktop, celular e teclado.';
+
+  @override
+  String get servicesShaders => 'Shaders WebGL';
+
+  @override
+  String get servicesShadersDescription =>
+      'Experiências gráficas em tempo real desenvolvidas com atenção a desempenho e suporte do dispositivo.';
+
+  @override
+  String get servicesAnimation => 'Animação';
+
+  @override
+  String get servicesAnimationDescription =>
+      'Movimento discreto para orientar a leitura e indicar estados, respeitando redução de movimento.';
+
+  @override
+  String get servicesContentIntegration => 'Integração de conteúdo';
+
+  @override
+  String get servicesContentIntegrationDescription =>
+      'Estruturação e integração de conteúdo existente em interfaces editáveis ou estáticas.';
+
+  @override
+  String get servicesOptimization => 'Otimização';
+
+  @override
+  String get servicesOptimizationDescription =>
+      'Revisão de carregamento, layout e código para melhorar estabilidade e eficiência em diferentes telas.';
 }

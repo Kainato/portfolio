@@ -403,6 +403,132 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Ver meus projetos'**
   String get heroViewProjects;
+
+  /// No description provided for @servicesDesignCategory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Design e direção de arte'**
+  String get servicesDesignCategory;
+
+  /// No description provided for @servicesDevelopmentCategory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desenvolvimento criativo'**
+  String get servicesDevelopmentCategory;
+
+  /// No description provided for @servicesInitialPrompt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecione um serviço para ver os detalhes.'**
+  String get servicesInitialPrompt;
+
+  /// No description provided for @servicesWebsiteDesign.
+  ///
+  /// In pt, this message translates to:
+  /// **'Design de sites'**
+  String get servicesWebsiteDesign;
+
+  /// No description provided for @servicesWebsiteDesignDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Direção visual e estrutura de páginas para experiências digitais claras e coerentes.'**
+  String get servicesWebsiteDesignDescription;
+
+  /// No description provided for @servicesInterfaces.
+  ///
+  /// In pt, this message translates to:
+  /// **'Interfaces'**
+  String get servicesInterfaces;
+
+  /// No description provided for @servicesInterfacesDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Protótipos e componentes de interface com hierarquia, estados e acessibilidade em foco.'**
+  String get servicesInterfacesDescription;
+
+  /// No description provided for @services3dScenes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cenas 3D'**
+  String get services3dScenes;
+
+  /// No description provided for @services3dScenesDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estudos visuais com geometria, luz e materiais para composições digitais controladas.'**
+  String get services3dScenesDescription;
+
+  /// No description provided for @servicesPrototypes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Protótipos'**
+  String get servicesPrototypes;
+
+  /// No description provided for @servicesPrototypesDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Protótipos navegáveis para validar fluxo, conteúdo e comportamento antes da implementação.'**
+  String get servicesPrototypesDescription;
+
+  /// No description provided for @servicesInteractiveSites.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sites interativos'**
+  String get servicesInteractiveSites;
+
+  /// No description provided for @servicesInteractiveSitesDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Experiências responsivas com interação previsível para desktop, celular e teclado.'**
+  String get servicesInteractiveSitesDescription;
+
+  /// No description provided for @servicesShaders.
+  ///
+  /// In pt, this message translates to:
+  /// **'Shaders WebGL'**
+  String get servicesShaders;
+
+  /// No description provided for @servicesShadersDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Experiências gráficas em tempo real desenvolvidas com atenção a desempenho e suporte do dispositivo.'**
+  String get servicesShadersDescription;
+
+  /// No description provided for @servicesAnimation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Animação'**
+  String get servicesAnimation;
+
+  /// No description provided for @servicesAnimationDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Movimento discreto para orientar a leitura e indicar estados, respeitando redução de movimento.'**
+  String get servicesAnimationDescription;
+
+  /// No description provided for @servicesContentIntegration.
+  ///
+  /// In pt, this message translates to:
+  /// **'Integração de conteúdo'**
+  String get servicesContentIntegration;
+
+  /// No description provided for @servicesContentIntegrationDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estruturação e integração de conteúdo existente em interfaces editáveis ou estáticas.'**
+  String get servicesContentIntegrationDescription;
+
+  /// No description provided for @servicesOptimization.
+  ///
+  /// In pt, this message translates to:
+  /// **'Otimização'**
+  String get servicesOptimization;
+
+  /// No description provided for @servicesOptimizationDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Revisão de carregamento, layout e código para melhorar estabilidade e eficiência em diferentes telas.'**
+  String get servicesOptimizationDescription;
 }
 
 class _AppLocalizationsDelegate

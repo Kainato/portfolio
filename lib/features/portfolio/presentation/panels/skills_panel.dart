@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kainato_portfolio/core/localization/app_locale.dart';
 import 'package:kainato_portfolio/core/theme/hud_theme.dart';
@@ -6,7 +5,9 @@ import 'package:kainato_portfolio/core/theme/hud_tokens.dart';
 import 'package:kainato_portfolio/features/portfolio/domain/entities/cv_profile.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/portfolio_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/preferences_providers.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/widgets/fluxo_services_panel.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/widgets/hud_cards.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SkillsPanel extends ConsumerWidget {
   const SkillsPanel({super.key, required this.profile, required this.isMobile});
@@ -34,6 +35,8 @@ class SkillsPanel extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const FluxoServicesPanel(),
+        const SizedBox(height: HudTokens.section),
         Text(
           strings.skillTreeTitle,
           style: text.headlineMd.copyWith(color: colors.primary),
