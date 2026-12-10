@@ -359,8 +359,8 @@ abstract class AppLocalizations {
   /// No description provided for @cvLoadError.
   ///
   /// In pt, this message translates to:
-  /// **'Falha ao carregar o CV: {error}'**
-  String cvLoadError(String error);
+  /// **'Não foi possível carregar o currículo. Tente novamente.'**
+  String get cvLoadError;
 }
 
 class _AppLocalizationsDelegate

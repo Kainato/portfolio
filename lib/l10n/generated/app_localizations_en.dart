@@ -144,7 +144,5 @@ class AppLocalizationsEn extends AppLocalizations {
   String get questClearedLabel => 'QUEST CLEARED';
 
   @override
-  String cvLoadError(String error) {
-    return 'Failed to load the CV: $error';
-  }
+  String get cvLoadError => 'Could not load the CV. Please try again.';
 }

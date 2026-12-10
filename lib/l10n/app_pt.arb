@@ -57,12 +57,6 @@
   "linkOpenFailed": "Não foi possível abrir o link neste dispositivo. Copie o endereço manualmente.",
   "activeQuestLabel": "ACTIVE QUEST",
   "questClearedLabel": "QUEST CLEARED",
-  "cvLoadError": "Falha ao carregar o CV: {error}",
-  "@cvLoadError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  }
+  "cvLoadError": "Não foi possível carregar o currículo. Tente novamente.",
+  "@cvLoadError": {}
 }

@@ -57,12 +57,6 @@
   "linkOpenFailed": "Could not open the link on this device. Copy the address manually.",
   "activeQuestLabel": "ACTIVE QUEST",
   "questClearedLabel": "QUEST CLEARED",
-  "cvLoadError": "Failed to load the CV: {error}",
-  "@cvLoadError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  }
+  "cvLoadError": "Could not load the CV. Please try again.",
+  "@cvLoadError": {}
 }

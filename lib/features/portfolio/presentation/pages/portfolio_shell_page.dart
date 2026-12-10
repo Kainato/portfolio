@@ -1,10 +1,10 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kainato_portfolio/core/theme/hud_tokens.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/desktop/desktop_hud_shell.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/mobile/mobile_start_hub.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/portfolio_providers.dart';
 import 'package:kainato_portfolio/l10n/generated/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PortfolioShellPage extends ConsumerWidget {
   const PortfolioShellPage({super.key});
@@ -30,10 +30,7 @@ class PortfolioShellPage extends ConsumerWidget {
         error: (error, stack) => Center(
           child: Padding(
             padding: const EdgeInsets.all(HudTokens.gutterMd),
-            child: Text(
-              l10n.cvLoadError(error.toString()),
-              textAlign: TextAlign.center,
-            ),
+            child: Text(l10n.cvLoadError, textAlign: TextAlign.center),
           ),
         ),
       ),

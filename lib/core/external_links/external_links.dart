@@ -9,7 +9,13 @@ Uri? phoneUri(String rawPhone) {
   return Uri(scheme: 'tel', path: digits);
 }
 
-Uri? externalUri(String url) => Uri.tryParse(url);
+Uri? externalUri(String url) {
+  final uri = Uri.tryParse(url.trim());
+  if (uri == null) return null;
+  if (!uri.isScheme('http') && !uri.isScheme('https')) return null;
+  if (!uri.hasAuthority) return null;
+  return uri;
+}
 
 LinkTarget linkTargetFor(Uri? uri) {
   final isWeb = uri != null && (uri.isScheme('http') || uri.isScheme('https'));
