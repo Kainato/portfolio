@@ -85,6 +85,11 @@ class HudStrings {
   String get navServicos => _l10n.navServicos;
   String get localTimeLabel => _l10n.localTimeLabel;
 
+  // Hero section labels
+  String get heroCodeWord => _l10n.heroCodeWord;
+  String get heroCreativeWord => _l10n.heroCreativeWord;
+  String get heroViewProjects => _l10n.heroViewProjects;
+
   /// Returns [ptText] verbatim when [AppLocale.pt] is active (guaranteeing
   /// `assets/cv.md` fidelity), or a matching English rendering when [AppLocale.en]
   /// is selected.

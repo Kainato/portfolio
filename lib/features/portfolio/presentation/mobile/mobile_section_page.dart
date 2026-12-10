@@ -77,6 +77,21 @@ class MobileSectionPage extends ConsumerWidget {
                     profile: profile,
                     section: section,
                     isMobile: true,
+                    onViewProjects: section == HudSection.profile
+                        ? () {
+                            ref
+                                .read(selectedSectionProvider.notifier)
+                                .select(HudSection.projects);
+                            Navigator.of(context).pushReplacement(
+                              MaterialPageRoute<void>(
+                                builder: (_) => MobileSectionPage(
+                                  profile: profile,
+                                  section: HudSection.projects,
+                                ),
+                              ),
+                            );
+                          }
+                        : null,
                   ),
                 ),
               ),

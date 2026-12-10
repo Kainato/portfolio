@@ -167,6 +167,8 @@ class _DesktopHudShellState extends ConsumerState<DesktopHudShell> {
                         profile: widget.profile,
                         section: HudSection.profile,
                         isMobile: false,
+                        onViewProjects: () =>
+                            _selectDestination(ShellDestination.projetos),
                       ),
                     ),
                     const SizedBox(height: HudTokens.gutterLg),

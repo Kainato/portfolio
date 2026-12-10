@@ -158,4 +158,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get localTimeLabel => 'Hora local';
+
+  @override
+  String get heroCodeWord => 'Código';
+
+  @override
+  String get heroCreativeWord => 'Criativo.';
+
+  @override
+  String get heroViewProjects => 'Ver meus projetos';
 }

@@ -62,5 +62,8 @@
   "navInicio": "Início",
   "navProjetos": "Projetos",
   "navServicos": "Serviços",
-  "localTimeLabel": "Hora local"
+  "localTimeLabel": "Hora local",
+  "heroCodeWord": "Código",
+  "heroCreativeWord": "Criativo.",
+  "heroViewProjects": "Ver meus projetos"
 }

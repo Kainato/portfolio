@@ -385,6 +385,24 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Hora local'**
   String get localTimeLabel;
+
+  /// No description provided for @heroCodeWord.
+  ///
+  /// In pt, this message translates to:
+  /// **'Código'**
+  String get heroCodeWord;
+
+  /// No description provided for @heroCreativeWord.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criativo.'**
+  String get heroCreativeWord;
+
+  /// No description provided for @heroViewProjects.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver meus projetos'**
+  String get heroViewProjects;
 }
 
 class _AppLocalizationsDelegate

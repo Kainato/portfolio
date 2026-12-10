@@ -157,4 +157,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localTimeLabel => 'Local time';
+
+  @override
+  String get heroCodeWord => 'Creative';
+
+  @override
+  String get heroCreativeWord => 'Code.';
+
+  @override
+  String get heroViewProjects => 'View projects';
 }
