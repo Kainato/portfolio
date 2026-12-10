@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kainato_portfolio/core/external_links/external_links.dart';
 import 'package:kainato_portfolio/core/localization/app_locale.dart';
@@ -7,7 +6,9 @@ import 'package:kainato_portfolio/core/theme/hud_tokens.dart';
 import 'package:kainato_portfolio/features/portfolio/domain/entities/cv_profile.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/portfolio_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/preferences_providers.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/widgets/fluxo_project_gallery.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/widgets/hud_cards.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ProjectsPanel extends ConsumerWidget {
   const ProjectsPanel({
@@ -23,15 +24,15 @@ class ProjectsPanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.hudColors;
     final text = context.hudText;
-    final strings = HudStrings(
-      ref.watch(localeProvider),
-      ref.watch(cvEnTranslationsProvider),
-    );
+    final locale = ref.watch(localeProvider);
+    final strings = HudStrings(locale, ref.watch(cvEnTranslationsProvider));
     final projects = profile.projects.take(5).toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        FluxoProjectGallery(isEnglish: locale == AppLocale.en),
+        const SizedBox(height: HudTokens.section),
         Text(
           strings.inventoryTitle,
           style: text.headlineMd.copyWith(color: colors.primary),
@@ -44,10 +45,10 @@ class ProjectsPanel extends ConsumerWidget {
         const SizedBox(height: HudTokens.gutterMd),
         LayoutBuilder(
           builder: (context, constraints) {
-            final width = constraints.maxWidth;
-            final crossAxisCount = width >= HudTokens.gridBreakpoint
+            final crossAxisCount =
+                constraints.maxWidth >= HudTokens.gridBreakpoint
                 ? 3
-                : width >= 640
+                : constraints.maxWidth >= 640
                 ? 2
                 : 1;
 

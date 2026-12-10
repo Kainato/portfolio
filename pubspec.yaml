@@ -33,6 +33,7 @@ flutter:
     - assets/cv.md
     - assets/cv_en.json
     - assets/home/
+    - assets/fluxo_studies/
   fonts:
     - family: Rajdhani
       fonts:
