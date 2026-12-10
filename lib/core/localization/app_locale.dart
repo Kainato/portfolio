@@ -79,6 +79,12 @@ class HudStrings {
   String get activeQuestLabel => _l10n.activeQuestLabel;
   String get questClearedLabel => _l10n.questClearedLabel;
 
+  // New labels
+  String get navInicio => _l10n.navInicio;
+  String get navProjetos => _l10n.navProjetos;
+  String get navServicos => _l10n.navServicos;
+  String get localTimeLabel => _l10n.localTimeLabel;
+
   /// Returns [ptText] verbatim when [AppLocale.pt] is active (guaranteeing
   /// `assets/cv.md` fidelity), or a matching English rendering when [AppLocale.en]
   /// is selected.

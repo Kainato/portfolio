@@ -145,4 +145,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cvLoadError => 'Could not load the CV. Please try again.';
+
+  @override
+  String get navInicio => 'Home';
+
+  @override
+  String get navProjetos => 'Projects';
+
+  @override
+  String get navServicos => 'Services';
+
+  @override
+  String get localTimeLabel => 'Local time';
 }

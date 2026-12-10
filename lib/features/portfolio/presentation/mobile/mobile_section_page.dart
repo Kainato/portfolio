@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kainato_portfolio/core/localization/app_locale.dart';
 import 'package:kainato_portfolio/core/theme/hud_theme.dart';
@@ -9,6 +8,8 @@ import 'package:kainato_portfolio/features/portfolio/presentation/panels/section
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/navigation_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/portfolio_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/preferences_providers.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/widgets/fluxo_shell_navigation.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MobileSectionPage extends ConsumerWidget {
   const MobileSectionPage({
@@ -28,7 +29,14 @@ class MobileSectionPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(sectionLabel(strings, section)),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const FluxoBrandHeader(compact: true),
+            const SizedBox(width: HudTokens.gutterSm),
+            Flexible(child: Text(sectionLabel(strings, section))),
+          ],
+        ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),

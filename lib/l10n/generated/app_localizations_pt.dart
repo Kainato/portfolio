@@ -146,4 +146,16 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get cvLoadError =>
       'Não foi possível carregar o currículo. Tente novamente.';
+
+  @override
+  String get navInicio => 'Início';
+
+  @override
+  String get navProjetos => 'Projetos';
+
+  @override
+  String get navServicos => 'Serviços';
+
+  @override
+  String get localTimeLabel => 'Hora local';
 }

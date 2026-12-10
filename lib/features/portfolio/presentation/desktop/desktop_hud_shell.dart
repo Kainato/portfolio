@@ -1,19 +1,18 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kainato_portfolio/core/external_links/external_links.dart';
 import 'package:kainato_portfolio/core/external_links/launch_feedback.dart';
 import 'package:kainato_portfolio/core/localization/app_locale.dart';
 import 'package:kainato_portfolio/core/theme/hud_theme.dart';
 import 'package:kainato_portfolio/core/theme/hud_tokens.dart';
-import 'package:kainato_portfolio/features/legal/presentation/legal_footer.dart';
 import 'package:kainato_portfolio/features/portfolio/domain/entities/cv_profile.dart';
-import 'package:kainato_portfolio/features/portfolio/presentation/helpers/section_labels.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/panels/section_panel.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/navigation_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/portfolio_providers.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/providers/preferences_providers.dart';
+import 'package:kainato_portfolio/features/portfolio/presentation/widgets/fluxo_shell_navigation.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/widgets/hud_cards.dart';
 import 'package:kainato_portfolio/features/portfolio/presentation/widgets/hud_controls.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DesktopHudShell extends ConsumerStatefulWidget {
   const DesktopHudShell({super.key, required this.profile});
@@ -32,6 +31,14 @@ class _DesktopHudShellState extends ConsumerState<DesktopHudShell> {
     HudSection.projects: GlobalKey(),
     HudSection.skills: GlobalKey(),
   };
+
+  Future<void> _selectDestination(ShellDestination destination) {
+    return switch (destination) {
+      ShellDestination.inicio => _scrollToSection(HudSection.profile),
+      ShellDestination.projetos => _scrollToSection(HudSection.projects),
+      ShellDestination.servicos => _scrollToSection(HudSection.skills),
+    };
+  }
 
   Future<void> _scrollToSection(HudSection section) async {
     if (!mounted) return;
@@ -81,131 +88,62 @@ class _DesktopHudShellState extends ConsumerState<DesktopHudShell> {
                 ),
                 child: LayoutBuilder(
                   builder: (context, constraints) {
-                    final compact =
-                        constraints.maxWidth < HudTokens.shellCompactBreakpoint;
+                    final compact = constraints.maxWidth < 1250;
+                    final destination = switch (activeSection) {
+                      HudSection.projects => ShellDestination.projetos,
+                      HudSection.skills => ShellDestination.servicos,
+                      HudSection.profile ||
+                      HudSection.quests => ShellDestination.inicio,
+                    };
                     return Row(
                       children: [
-                        Expanded(
-                          child: Row(
+                        const Expanded(child: FluxoBrandHeader()),
+                        if (!compact) ...[
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
                             children: [
-                              ExcludeSemantics(
-                                child: CircleAvatar(
-                                  radius: 22,
-                                  backgroundImage: AssetImage(
-                                    'assets/home/caio_portrait.jpg',
-                                  ),
+                              Text(
+                                strings.availabilityBadge,
+                                style: text.monoSm.copyWith(
+                                  color: colors.onSurfaceVariant,
                                 ),
                               ),
-                              const SizedBox(width: HudTokens.gutterMd),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      'CAIO CALADO',
-                                      overflow: TextOverflow.ellipsis,
-                                      style: text.titleLg.copyWith(
-                                        color: colors.onSurface,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
-                                    const SizedBox(height: HudTokens.gutterXs),
-                                    Row(
-                                      children: [
-                                        HudPill(
-                                          text:
-                                              widget.profile.metrics.levelBadge,
-                                        ),
-                                        const SizedBox(
-                                          width: HudTokens.gutterSm,
-                                        ),
-                                        SizedBox(
-                                          width: compact ? 120 : 180,
-                                          child: ClipRRect(
-                                            borderRadius: BorderRadius.circular(
-                                              HudTokens.radiusSm,
-                                            ),
-                                            child: LinearProgressIndicator(
-                                              minHeight: 8,
-                                              value: 1,
-                                              backgroundColor:
-                                                  colors.surfaceContainerHigh,
-                                              color: colors.hpEmerald,
-                                            ),
-                                          ),
-                                        ),
-                                        const SizedBox(
-                                          width: HudTokens.gutterSm,
-                                        ),
-                                        Expanded(
-                                          child: Text(
-                                            'FLUTTER • REMOTE',
-                                            overflow: TextOverflow.ellipsis,
-                                            style: text.monoSm.copyWith(
-                                              color: colors.onSurfaceVariant,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
+                              TextButton(
+                                onPressed: () => launchWithFeedback(
+                                  context,
+                                  () =>
+                                      launchMail(widget.profile.contact.email),
+                                ),
+                                style: TextButton.styleFrom(
+                                  padding: EdgeInsets.zero,
+                                  minimumSize: Size.zero,
+                                  tapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
+                                ),
+                                child: Text(
+                                  widget.profile.contact.email,
+                                  style: text.labelMd.copyWith(
+                                    color: colors.onSurface,
+                                  ),
                                 ),
                               ),
                             ],
                           ),
+                          const SizedBox(width: HudTokens.gutterLg),
+                        ],
+                        FluxoDestinationNav(
+                          active: destination,
+                          compact: compact,
+                          onSelected: _selectDestination,
                         ),
                         const SizedBox(width: HudTokens.gutterSm),
                         ThemeToggle(mode: themeMode, compact: compact),
                         const SizedBox(width: HudTokens.gutterSm),
                         LanguageToggle(locale: locale),
-                        const SizedBox(width: HudTokens.gutterSm),
-                        Tooltip(
-                          message: strings.contactCta,
-                          child: FilledButton.tonal(
-                            onPressed: () => launchWithFeedback(
-                              context,
-                              () => launchMail(widget.profile.contact.email),
-                            ),
-                            child: Text(strings.contactCta),
-                          ),
-                        ),
                       ],
                     );
                   },
-                ),
-              ),
-            ),
-          ),
-        ),
-        Container(
-          decoration: BoxDecoration(
-            color: colors.surfaceContainerLow,
-            border: Border(bottom: BorderSide(color: colors.outlineVariant)),
-          ),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: HudTokens.maxContentWidth,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HudTokens.gutterLg,
-                  vertical: HudTokens.gutterSm,
-                ),
-                child: Wrap(
-                  spacing: HudTokens.gutterSm,
-                  runSpacing: HudTokens.gutterSm,
-                  children: HudSection.values
-                      .map(
-                        (section) => DesktopTabButton(
-                          section: section,
-                          selected: activeSection == section,
-                          label: sectionLabel(strings, section),
-                          onTap: () => _scrollToSection(section),
-                        ),
-                      )
-                      .toList(),
                 ),
               ),
             ),
@@ -259,7 +197,7 @@ class _DesktopHudShellState extends ConsumerState<DesktopHudShell> {
                       ),
                     ),
                     const SizedBox(height: HudTokens.gutterLg),
-                    LegalFooter(profile: widget.profile),
+                    FluxoShellFooter(profile: widget.profile),
                   ],
                 ),
               ),

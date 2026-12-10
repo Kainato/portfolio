@@ -361,6 +361,30 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Não foi possível carregar o currículo. Tente novamente.'**
   String get cvLoadError;
+
+  /// No description provided for @navInicio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Início'**
+  String get navInicio;
+
+  /// No description provided for @navProjetos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Projetos'**
+  String get navProjetos;
+
+  /// No description provided for @navServicos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Serviços'**
+  String get navServicos;
+
+  /// No description provided for @localTimeLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hora local'**
+  String get localTimeLabel;
 }
 
 class _AppLocalizationsDelegate

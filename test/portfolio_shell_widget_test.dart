@@ -241,26 +241,26 @@ void main() {
     expect(find.text('Projects'), findsOneWidget);
   });
 
-  testWidgets('navegacao por abas no desktop', (tester) async {
+  testWidgets('navegacao por destinos no desktop', (tester) async {
     await _pumpPortfolioApp(tester, size: const Size(1280, 900));
 
-    expect(find.text('PLAYER DOSSIER'), findsOneWidget);
+    expect(find.byKey(const ValueKey('shell-nav-inicio')), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('desktop-tab-quests')));
-    await tester.pumpAndSettle();
-
-    expect(find.textContaining('QUEST LOG'), findsOneWidget);
-
-    await tester.tap(find.byKey(const ValueKey('desktop-tab-projects')));
+    await tester.tap(find.byKey(const ValueKey('shell-nav-projetos')));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('INVENTORY'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('shell-nav-servicos')));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('SKILL TREE'), findsOneWidget);
   });
 
   testWidgets('navegacao por portais no mobile', (tester) async {
     await _pumpPortfolioApp(tester, size: const Size(390, 844));
 
-    expect(find.text('LINK START'), findsOneWidget);
+    expect(find.byKey(const ValueKey('shell-nav-inicio')), findsOneWidget);
 
     await tester.tap(
       find.byKey(const ValueKey('mobile-portal-2. Quest Log (Experiência)')),
@@ -272,7 +272,7 @@ void main() {
     await tester.tap(find.byTooltip('Voltar ao Hub'));
     await tester.pumpAndSettle();
 
-    expect(find.text('LINK START'), findsOneWidget);
+    expect(find.byKey(const ValueKey('shell-nav-inicio')), findsOneWidget);
   });
 
   testWidgets('abre cada portal mobile na secao correspondente', (
@@ -338,19 +338,22 @@ void main() {
       await _pumpPortfolioApp(tester, size: size);
       expect(tester.takeException(), isNull, reason: 'hub $size');
 
-      if (find.text('LINK START').evaluate().isEmpty) {
-        for (final section in HudSection.values) {
-          await tester.tap(find.byKey(ValueKey('desktop-tab-${section.name}')));
-          await tester.pumpAndSettle();
-          expect(tester.takeException(), isNull, reason: '$section $size');
-        }
-      } else {
+      if (find
+          .byKey(const ValueKey('mobile-portal-1. Perfil & Contato'))
+          .evaluate()
+          .isNotEmpty) {
         for (final portal in portals) {
           await tester.tap(find.byKey(ValueKey('mobile-portal-$portal')));
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull, reason: '$portal $size');
           await tester.tap(find.byTooltip('Voltar ao Hub'));
           await tester.pumpAndSettle();
+        }
+      } else {
+        for (final destination in const ['inicio', 'projetos', 'servicos']) {
+          await tester.tap(find.byKey(ValueKey('shell-nav-$destination')));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull, reason: '$destination $size');
         }
       }
     }

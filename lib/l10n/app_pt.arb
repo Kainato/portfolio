@@ -58,5 +58,9 @@
   "activeQuestLabel": "ACTIVE QUEST",
   "questClearedLabel": "QUEST CLEARED",
   "cvLoadError": "Não foi possível carregar o currículo. Tente novamente.",
-  "@cvLoadError": {}
+  "@cvLoadError": {},
+  "navInicio": "Início",
+  "navProjetos": "Projetos",
+  "navServicos": "Serviços",
+  "localTimeLabel": "Hora local"
 }
