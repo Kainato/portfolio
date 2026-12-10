@@ -1,6 +1,6 @@
 # Política de Privacidade
 
-Última atualização: 2026-12-03
+Última atualização: 2026-12-10
 
 ## 1. Quem mantém o site
 
@@ -12,21 +12,23 @@ O site não tem formulários, cadastro, login ou compra. Não coletamos nome, e-
 
 ## 3. Dados guardados no seu navegador
 
-Para lembrar suas escolhas, o site guarda no armazenamento local do navegador o tema (claro ou escuro), o idioma (PT ou EN) e a última seção visitada. Esses dados ficam somente no seu dispositivo e não são enviados a servidores do autor.
+Para lembrar suas escolhas, o site guarda no armazenamento local do navegador o tema (claro ou escuro), o idioma (PT ou EN) e a última seção visitada. Essas preferências permanecem no seu dispositivo e não são enviadas a servidores do autor. Você pode apagá-las nas configurações de dados do site no navegador.
 
 ## 4. Cookies e rastreadores
 
-Não usamos cookies de publicidade, ferramentas de análise de acesso (analytics), píxeis de anúncios nem mapas de calor. Nenhum script de rastreamento é carregado.
+Não usamos cookies de publicidade, ferramentas de análise de acesso (analytics), píxeis de anúncios nem mapas de calor. Nenhum script de rastreamento é carregado na versão publicada em Flutter.
+
+Fontes e recursos do aplicativo são carregados a partir dos arquivos publicados no próprio site. O HTML de referência contido no repositório pode usar recursos externos, mas não faz parte da versão Flutter publicada.
 
 Se isso mudar, esta política será atualizada e o consentimento será solicitado antes de qualquer rastreador ser ativado.
 
 ## 5. Hospedagem
 
-O site é hospedado no GitHub Pages. Como qualquer servidor, o GitHub pode registrar dados técnicos de acesso, como endereço IP e tipo de navegador, conforme a política de privacidade do próprio GitHub.
+O site é hospedado no GitHub Pages. Como qualquer servidor, o GitHub pode registrar dados técnicos de acesso, como endereço IP e tipo de navegador, conforme a política de privacidade do próprio GitHub. Esses registros do provedor são distintos das preferências locais armazenadas pelo aplicativo.
 
 ## 6. Links externos
 
-Os links para LinkedIn, GitHub e portfólio, além dos atalhos de e-mail e telefone, abrem serviços de terceiros que têm políticas próprias.
+Os links para LinkedIn, GitHub e outros portfólios, além dos atalhos de e-mail e telefone, podem abrir serviços ou aplicativos de terceiros que têm políticas próprias. Ao utilizar esses links, o tratamento realizado pelo terceiro segue as regras desse serviço.
 
 ## 7. Por quanto tempo os dados ficam guardados
 

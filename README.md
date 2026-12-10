@@ -55,7 +55,7 @@ Os mesmos textos aparecem no rodapé do site. Ao alterá-los, atualize o arquivo
 
 - Framework: Flutter (Dart, SDK ^3.11.1)
 - Estado: `flutter_riverpod`
-- Fontes: `google_fonts` (Rajdhani, Inter e JetBrains Mono)
+- Fontes: arquivos locais (Rajdhani, Inter e JetBrains Mono), licenciados pela SIL OFL 1.1
 - Persistência: `shared_preferences`
 - Links: `url_launcher`
 - Localização: `flutter_localizations` com `gen-l10n`

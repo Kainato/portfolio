@@ -24,7 +24,8 @@ class LegalDocument {
 class LegalDocuments {
   const LegalDocuments._();
 
-  static const _updated = '2026-12-03';
+  static const _privacyUpdated = '2026-12-10';
+  static const _termsUpdated = '2026-12-03';
 
   static LegalDocument privacy(AppLocale locale) =>
       locale == AppLocale.en ? _privacyEn : _privacyPt;
@@ -34,7 +35,7 @@ class LegalDocuments {
 
   static const _privacyPt = LegalDocument(
     title: 'Política de Privacidade',
-    updatedLabel: 'Última atualização: $_updated',
+    updatedLabel: 'Última atualização: $_privacyUpdated',
     sections: [
       LegalSection(
         heading: '1. Quem mantém o site',
@@ -51,26 +52,27 @@ class LegalDocuments {
       LegalSection(
         heading: '3. Dados guardados no seu navegador',
         paragraphs: [
-          'Para lembrar suas escolhas, o site guarda no armazenamento local do navegador o tema (claro ou escuro), o idioma (PT ou EN) e a última seção visitada. Esses dados ficam somente no seu dispositivo e não são enviados a servidores do autor.',
+          'Para lembrar suas escolhas, o site guarda no armazenamento local do navegador o tema (claro ou escuro), o idioma (PT ou EN) e a última seção visitada. Essas preferências permanecem no seu dispositivo e não são enviadas a servidores do autor. Você pode apagá-las nas configurações de dados do site no navegador.',
         ],
       ),
       LegalSection(
         heading: '4. Cookies e rastreadores',
         paragraphs: [
-          'Não usamos cookies de publicidade, ferramentas de análise de acesso (analytics), píxeis de anúncios nem mapas de calor. Nenhum script de rastreamento é carregado.',
+          'Não usamos cookies de publicidade, ferramentas de análise de acesso (analytics), píxeis de anúncios nem mapas de calor. Nenhum script de rastreamento é carregado na versão publicada em Flutter.',
+          'Fontes e recursos do aplicativo são carregados a partir dos arquivos publicados no próprio site. O HTML de referência contido no repositório pode usar recursos externos, mas não faz parte da versão Flutter publicada.',
           'Se isso mudar, esta política será atualizada e o consentimento será solicitado antes de qualquer rastreador ser ativado.',
         ],
       ),
       LegalSection(
         heading: '5. Hospedagem',
         paragraphs: [
-          'O site é hospedado no GitHub Pages. Como qualquer servidor, o GitHub pode registrar dados técnicos de acesso, como endereço IP e tipo de navegador, conforme a política de privacidade do próprio GitHub.',
+          'O site é hospedado no GitHub Pages. Como qualquer servidor, o GitHub pode registrar dados técnicos de acesso, como endereço IP e tipo de navegador, conforme a política de privacidade do próprio GitHub. Esses registros do provedor são distintos das preferências locais armazenadas pelo aplicativo.',
         ],
       ),
       LegalSection(
         heading: '6. Links externos',
         paragraphs: [
-          'Os links para LinkedIn, GitHub e portfólio, além dos atalhos de e-mail e telefone, abrem serviços de terceiros que têm políticas próprias.',
+          'Os links para LinkedIn, GitHub e outros portfólios, além dos atalhos de e-mail e telefone, podem abrir serviços ou aplicativos de terceiros que têm políticas próprias. Ao utilizar esses links, o tratamento realizado pelo terceiro segue as regras desse serviço.',
         ],
       ),
       LegalSection(
@@ -103,7 +105,7 @@ class LegalDocuments {
 
   static const _privacyEn = LegalDocument(
     title: 'Privacy Policy',
-    updatedLabel: 'Last updated: $_updated',
+    updatedLabel: 'Last updated: $_privacyUpdated',
     sections: [
       LegalSection(
         heading: '1. Who runs this site',
@@ -120,26 +122,27 @@ class LegalDocuments {
       LegalSection(
         heading: '3. Data stored in your browser',
         paragraphs: [
-          'To remember your choices, the site stores your theme (light or dark), your language (PT or EN) and the last section you visited in the browser’s local storage. This data stays on your device and is not sent to the author’s servers.',
+          'To remember your choices, the site stores your theme (light or dark), your language (PT or EN) and the last section you visited in browser local storage. These preferences stay on your device and are not sent to the author’s servers. You can delete them in the site-data settings of your browser.',
         ],
       ),
       LegalSection(
         heading: '4. Cookies and trackers',
         paragraphs: [
-          'We do not use advertising cookies, analytics tools, ad pixels or heatmaps. No tracking script is loaded.',
+          'We do not use advertising cookies, analytics tools, ad pixels or heatmaps. No tracking script is loaded in the published Flutter version.',
+          'The app’s fonts and resources are loaded from files published with the site. The reference HTML contained in the repository may use external resources, but it is not part of the published Flutter version.',
           'If this changes, this policy will be updated and consent will be requested before any tracker is enabled.',
         ],
       ),
       LegalSection(
         heading: '5. Hosting',
         paragraphs: [
-          'The site is hosted on GitHub Pages. Like any server, GitHub may log technical access data, such as IP address and browser type, under GitHub’s own privacy policy.',
+          'The site is hosted on GitHub Pages. Like any server, GitHub may log technical access data, such as IP address and browser type, under GitHub’s own privacy policy. These provider logs are separate from the preferences stored locally by the app.',
         ],
       ),
       LegalSection(
         heading: '6. External links',
         paragraphs: [
-          'The LinkedIn, GitHub and portfolio links, and the email and phone shortcuts, open third-party services that have their own policies.',
+          'Links to LinkedIn, GitHub and other portfolios, and email and phone shortcuts, may open third-party services or applications with their own policies. When you use these links, processing performed by the third party is governed by that service’s rules.',
         ],
       ),
       LegalSection(
@@ -172,7 +175,7 @@ class LegalDocuments {
 
   static const _termsPt = LegalDocument(
     title: 'Termos de Uso',
-    updatedLabel: 'Última atualização: $_updated',
+    updatedLabel: 'Última atualização: $_termsUpdated',
     sections: [
       LegalSection(
         heading: '1. Objeto',
@@ -227,7 +230,7 @@ class LegalDocuments {
 
   static const _termsEn = LegalDocument(
     title: 'Terms of Use',
-    updatedLabel: 'Last updated: $_updated',
+    updatedLabel: 'Last updated: $_termsUpdated',
     sections: [
       LegalSection(
         heading: '1. Purpose',

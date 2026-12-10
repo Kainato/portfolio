@@ -26,4 +26,22 @@ void main() {
     expect(pt.join(' '), contains('Nenhum script de rastreamento'));
     expect(en.join(' '), contains('No tracking script'));
   });
+
+  test('privacy policy distinguishes local preferences and provider logs', () {
+    final pt = LegalDocuments.privacy(AppLocale.pt);
+    final en = LegalDocuments.privacy(AppLocale.en);
+
+    expect(pt.updatedLabel, 'Última atualização: 2026-12-10');
+    expect(en.updatedLabel, 'Last updated: 2026-12-10');
+
+    final ptText = pt.sections.map((s) => s.paragraphs.join(' ')).join(' ');
+    final enText = en.sections.map((s) => s.paragraphs.join(' ')).join(' ');
+
+    expect(ptText, contains('armazenamento local'));
+    expect(ptText, contains('registros do provedor'));
+    expect(ptText, contains('serviços ou aplicativos de terceiros'));
+    expect(enText, contains('browser local storage'));
+    expect(enText, contains('provider logs'));
+    expect(enText, contains('third-party services or applications'));
+  });
 }
